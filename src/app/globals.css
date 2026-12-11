@@ -56,7 +56,7 @@ body {
 
 .container-x {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px; /* 1272px content + 24px side padding */
   margin-inline: auto;
   padding-inline: 24px;
 }
@@ -149,3 +149,14 @@ html.lenis { scroll-behavior: auto; }
 
 /* About: Promise + Process headings, hidden until their GSAP reveal */
 .motion .rv-fade, .motion .rv-letters, .motion .rv-lines { visibility: hidden; }
+
+/* Hero: subtle dotted grain over the section background */
+.hero-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image: radial-gradient(rgba(12, 11, 10, .045) 1px, transparent 1px);
+  background-size: 4px 4px;
+}

@@ -5,8 +5,8 @@ import { images } from "@/lib/images";
 
 export default function Hero() {
   return (
-    <section className="bg-cream pb-24 pt-14">
-      <div className="container-x">
+    <section className="hero-grain relative overflow-hidden bg-cream pb-24 pt-14">
+      <div className="container-x relative">
         <span data-reveal className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-2 text-[12px] font-semibold uppercase leading-[14.4px] tracking-[1.44px] text-ink shadow-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           Furnishow · Handcrafted Furniture
