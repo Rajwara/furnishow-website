@@ -1,0 +1,83 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUp, Lock, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import Logo from "./Logo";
+
+const perks = [
+  { icon: Truck, label: "Free white-glove delivery" },
+  { icon: ShieldCheck, label: "10-year warranty" },
+  { icon: RotateCcw, label: "30-day easy returns" },
+  { icon: Lock, label: "Secure checkout" },
+];
+
+const cols = [
+  { title: "Shop", links: ["All Products", "Living Room", "Bedroom", "Dining Room", "Storage"] },
+  { title: "Company", links: ["Home", "About Us", "Contact Us", "Blog"] },
+  { title: "Utility Pages", links: ["Password Protected", "Page Not Found", "Style Guide", "Changelog", "Licenses"] },
+];
+
+const socials = ["IG", "PN", "IN", "X"];
+
+export default function Footer() {
+  return (
+    <footer id="contact" className="bg-ink text-white">
+      <div className="container-x">
+        <ul className="grid grid-cols-2 gap-4 border-b border-white/10 py-5 md:grid-cols-4">
+          {perks.map((p, i) => (
+            <li key={p.label} className={`flex items-center gap-2 text-[11px] font-medium ${i === 3 ? "md:justify-end" : ""}`}>
+              <p.icon className="h-3.5 w-3.5 text-accent" /> {p.label}
+            </li>
+          ))}
+        </ul>
+
+        <div className="grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Logo dark />
+            <p className="mt-4 max-w-[240px] text-[11px] leading-relaxed text-white/55">
+              Handcrafted furniture designed to bring warmth, character and lasting quality to every home.
+            </p>
+            <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.15em]">Join our newsletter</p>
+            <form className="mt-3 flex max-w-[240px] items-center rounded-full bg-white/10 p-1 pl-4">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="w-full bg-transparent text-[11px] placeholder:text-white/40 focus:outline-none"
+              />
+              <button type="submit" aria-label="Subscribe" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-ink">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </form>
+            <div className="mt-6 flex gap-2">
+              {socials.map((s) => (
+                <a key={s} href="#" className="grid h-7 w-7 place-items-center rounded-full border border-white/15 text-[8px] font-semibold text-white/70 hover:bg-white/10">
+                  {s}
+                </a>
+              ))}
+            </div>
+          </div>
+          {cols.map((c) => (
+            <div key={c.title}>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-white/50">{c.title}</p>
+              <ul className="mt-4 space-y-2.5">
+                {c.links.map((l) => (
+                  <li key={l}>
+                    <Link href="#" className="text-[12px] text-white/75 hover:text-white">{l}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-white/10 py-5 text-[10px] text-white/50">
+          <p>© 2026 Furnishow — All rights reserved.</p>
+          <a href="#" className="flex items-center gap-2 text-white/70 hover:text-white">
+            Back to top
+            <span className="grid h-6 w-6 place-items-center rounded-full border border-white/20">
+              <ArrowUp className="h-3 w-3" />
+            </span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
