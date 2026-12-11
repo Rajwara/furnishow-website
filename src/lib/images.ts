@@ -20,12 +20,17 @@ export const images = {
   product7: "",
   product8: "",
   collection: "",
-  journalFeatured: "",
-  journal1: "",
-  journal2: "",
-  journal3: "",
   cta: "",
   avatar1: "",
   avatar2: "",
   avatar3: "",
+};
+
+/** About page images — same rules as above. */
+export const aboutImages = {
+  hero: "",
+  numbers: "",
+  step1: "",
+  step2: "",
+  step3: "",
 };

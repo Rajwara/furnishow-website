@@ -34,8 +34,8 @@ export default function Cta() {
               generations.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="#products" variant="light" className="text-[11px]">Shop Collection</Button>
-              <Button href="#products" variant="outline-dark" className="text-[11px]">Browse New Arrivals</Button>
+              <Button href="/#products" variant="light" className="text-[11px]">Shop Collection</Button>
+              <Button href="/#products" variant="outline-dark" className="text-[11px]">Browse New Arrivals</Button>
             </div>
             <div className="mt-8 flex items-center gap-3">
               <div className="flex -space-x-2">

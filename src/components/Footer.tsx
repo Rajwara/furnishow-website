@@ -10,9 +10,9 @@ const perks = [
 ];
 
 const cols = [
-  { title: "Shop", links: ["All Products", "Living Room", "Bedroom", "Dining Room", "Storage"] },
-  { title: "Company", links: ["Home", "About Us", "Contact Us", "Blog"] },
-  { title: "Utility Pages", links: ["Password Protected", "Page Not Found", "Style Guide", "Changelog", "Licenses"] },
+  { title: "Shop", links: [["All Products", "/#products"], ["Living Room", "/#spaces"], ["Bedroom", "/#spaces"], ["Dining Room", "/#spaces"], ["Storage", "/#spaces"]] },
+  { title: "Company", links: [["Home", "/"], ["About Us", "/about"], ["Contact Us", "#contact"], ["Blog", "/blog"]] },
+  { title: "Utility Pages", links: [["Password Protected", "#"], ["Page Not Found", "#"], ["Style Guide", "#"], ["Changelog", "#"], ["Licenses", "#"]] },
 ];
 
 const socials = ["IG", "PN", "IN", "X"];
@@ -58,9 +58,9 @@ export default function Footer() {
             <div key={c.title}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-white/50">{c.title}</p>
               <ul className="mt-4 space-y-2.5">
-                {c.links.map((l) => (
+                {c.links.map(([l, href]) => (
                   <li key={l}>
-                    <Link href="#" className="text-[12px] text-white/75 hover:text-white">{l}</Link>
+                    <Link href={href} className="text-[12px] text-white/75 hover:text-white">{l}</Link>
                   </li>
                 ))}
               </ul>

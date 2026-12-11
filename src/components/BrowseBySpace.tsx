@@ -6,7 +6,7 @@ import { images } from "@/lib/images";
 type Space = { n: string; name: string; desc: string; img: string; ratio: string };
 
 const SpaceCard = ({ s }: { s: Space }) => (
-  <Link href="#products" className="group block">
+  <Link href="/#products" className="group block">
     <div className={`relative overflow-hidden rounded-2xl ${s.ratio}`}>
       <Photo src={s.img} alt={s.name} sizes="(min-width:768px) 33vw, 100vw" className="transition-transform duration-700 group-hover:scale-105" />
     </div>

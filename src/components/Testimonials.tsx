@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star } from "lucide-react";
 import { Eyebrow } from "./SectionHeading";
@@ -69,9 +70,9 @@ export default function Testimonials() {
                 <p className="text-[10px] text-muted">{r.place}</p>
               </div>
             </div>
-            <a href="#products" className="inline-flex items-center gap-1 rounded-full bg-cream px-3 py-1.5 text-[10px] font-semibold">
+            <Link href="/#products" className="inline-flex items-center gap-1 rounded-full bg-cream px-3 py-1.5 text-[10px] font-semibold">
               View the product <ArrowUpRight className="h-3 w-3" />
-            </a>
+            </Link>
           </figcaption>
         </figure>
       </div>

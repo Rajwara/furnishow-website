@@ -53,7 +53,7 @@ export default function Collections() {
                       <div className="max-w-sm">
                         <p className="text-[12px] leading-relaxed text-muted">{c.desc}</p>
                         <div className="mt-5 flex items-center gap-4">
-                          <Button href="#products" className="text-[11px]">Explore Collection</Button>
+                          <Button href="/#products" className="text-[11px]">Explore Collection</Button>
                           <span className="text-[10px] text-muted">{c.meta}</span>
                         </div>
                       </div>

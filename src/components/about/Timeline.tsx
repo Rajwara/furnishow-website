@@ -1,0 +1,49 @@
+
+const milestones = [
+  { year: "2010", title: "One maker, one bench", text: "Furnishow begins in a small London garage — a set of hand tools and a single oak dining table, built for a friend who wanted something that would outlive them both." },
+  { year: "2014", title: "Our first studio", text: "We outgrow the garage and open our own workshop, bringing five master artisans in-house rather than outsourcing a single joint." },
+  { year: "2018", title: "Beyond borders", text: "Our first international order ships overseas. Word travels quietly — the way it tends to when something is made properly." },
+  { year: "2022", title: "Closing the loop", text: "Every frame moves to certified sustainable timber and we launch a free repair service, because “lasts a lifetime” has to mean something." },
+  { year: "Today", title: "Still the same bench", text: "Twenty-four thousand pieces later, nothing about the way we make has changed — only how many homes get to live with it." },
+];
+
+export default function Timeline() {
+  return (
+    <section className="bg-ink py-24 text-white">
+      <div className="container-x grid gap-14 md:grid-cols-[1fr_1.4fr]">
+        <div className="md:sticky md:top-28 md:self-start">
+          <span className="eyebrow !text-white/60">
+            <span className="num">03</span>
+            <span className="bar" /> Our Story
+          </span>
+          <h2 className="heading mt-4 text-3xl sm:text-4xl">
+            Sixteen Years, One
+            <br />
+            Obsession.
+          </h2>
+          <p className="mt-5 max-w-xs text-[12px] leading-relaxed text-white/70">
+            From a single bench in a London garage to 24,000 homes across 40 countries — made the same slow, careful
+            way the entire time.
+          </p>
+          <div className="mt-8 inline-block rounded-xl bg-white/[0.06] px-5 py-4">
+            <p className="text-2xl font-semibold tracking-tight text-[#e2c49d]">24,000+</p>
+            <p className="mt-1 text-[10px] text-white/50">Homes furnished to date</p>
+          </div>
+        </div>
+
+        <ol className="relative border-l border-white/10">
+          {milestones.map((m) => (
+            <li key={m.year} className="relative grid gap-2 border-b border-white/[0.06] py-8 pl-8 last:border-b-0 sm:grid-cols-[90px_1fr] sm:gap-6">
+              <span className="absolute -left-[4px] top-10 h-2 w-2 rounded-full bg-accent ring-4 ring-accent/20" />
+              <span className="pt-1 text-xl font-semibold tracking-tight text-white/35">{m.year}</span>
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">{m.title}</h3>
+                <p className="mt-2 max-w-md text-[12px] leading-relaxed text-white/55">{m.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

@@ -46,7 +46,7 @@ export default function Hero() {
             <p className="text-sm font-semibold">Signature</p>
             <p className="mt-2 text-[8px] font-semibold uppercase tracking-widest text-muted">Released</p>
             <p className="text-sm font-semibold">2026</p>
-            <Link href="#products" className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold">
+            <Link href="/#products" className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold">
               View Product <ArrowUpRight className="h-3 w-3" />
             </Link>
           </div>

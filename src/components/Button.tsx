@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-type Variant = "dark" | "light" | "outline-dark";
+type Variant = "dark" | "light" | "outline-dark" | "outline";
 
 const styles: Record<Variant, string> = {
   dark: "bg-ink text-white hover:bg-ink-soft",
   light: "bg-white text-ink hover:bg-cream",
   "outline-dark": "border border-white/20 text-white hover:bg-white/10",
+  outline: "border border-line bg-white/60 text-ink hover:bg-white",
 };
 
 export default function Button({
