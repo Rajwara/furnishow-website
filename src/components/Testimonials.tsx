@@ -34,7 +34,7 @@ export default function Testimonials() {
             Around the World.
           </h2>
           <p className="mt-4 max-w-xs text-[11px] leading-relaxed text-muted">
-            Thousands of people have made a Furnishow piece part of their home — here's what a few of them had to say.
+            Thousands of people have made a Furnishow piece part of their home — here&rsquo;s what a few of them had to say.
           </p>
           <div className="mt-5 flex items-center gap-3">
             <span className="text-3xl font-semibold tracking-tight">4.9</span>
