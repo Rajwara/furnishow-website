@@ -44,7 +44,7 @@ export default function Navbar() {
         <ul className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <li key={l.label} className="group relative">
-              <Link href={l.href} className={`flex items-center gap-1 text-[13px] font-medium hover:text-ink ${isActive(l.href) ? "text-ink" : "text-ink/80"}`}
+              <Link href={l.href} className={`flex items-center gap-1 text-[14px] font-semibold leading-[16.8px] tracking-[-0.14px] hover:text-ink text-ink ${isActive(l.href) ? "underline decoration-accent decoration-2 underline-offset-[6px]" : ""}`}
                 aria-current={isActive(l.href) ? "page" : undefined}>
                 {l.label}
                 {l.dropdown && <ChevronDown className="h-3.5 w-3.5" />}
@@ -71,7 +71,7 @@ export default function Navbar() {
           </button>
           <button aria-label="Cart" className="relative text-ink/80 hover:text-ink">
             <ShoppingBag className="h-[18px] w-[18px]" />
-            <span className="absolute -right-1.5 -top-1.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-accent text-[8px] font-bold text-white">
+            <span className="absolute -right-1.5 -top-1.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-accent text-[8px] font-medium text-white">
               2
             </span>
           </button>

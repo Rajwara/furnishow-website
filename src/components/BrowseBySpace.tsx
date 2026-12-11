@@ -27,12 +27,12 @@ const SpaceCard = ({ s }: { s: Space }) => (
       </span>
     </span>
     <div className="mt-5 flex items-start gap-3.5">
-      <span className="mt-3.5 text-[12px] font-bold tracking-[0.04em] text-accent">{s.n}</span>
+      <span className="mt-3.5 font-heading text-[12px] font-bold leading-[13.2px] tracking-[0.48px] text-accent">{s.n}</span>
       <div className="relative flex-1 border-b border-ink/[0.09] pb-4">
-        <h3 className="text-[26px] font-bold leading-[1.1] tracking-tight transition-colors duration-500 ease-[cubic-bezier(.5,1,.89,1)] group-hover:text-accent">
+        <h3 className="font-heading text-[length:var(--heading-3)] font-bold leading-[1.1] transition-colors duration-500 ease-[cubic-bezier(.5,1,.89,1)] group-hover:text-accent">
           {s.name}
         </h3>
-        <p className="mt-2.5 text-[13px] leading-[1.2] text-muted">{s.desc}</p>
+        <p className="mt-2.5 text-[14px] leading-[16.8px] text-body">{s.desc}</p>
         <span className="absolute -bottom-px left-0 h-px w-0 bg-accent transition-[width] duration-500 ease-[cubic-bezier(.5,1,.89,1)] group-hover:w-full" />
       </div>
     </div>
@@ -90,13 +90,13 @@ export default function BrowseBySpace() {
       <div className="container-x">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="bs-eyebrow bs-reveal eyebrow">
+            <span className="bs-eyebrow bs-reveal eyebrow t-subtitle">
               <span className="num">02</span>
               <span className="bar" /> Categories
             </span>
-            <h2 className="bs-title bs-reveal heading mt-3 text-[36px] md:text-[44px] lg:text-[52px]">Browse by Space</h2>
+            <h2 className="bs-title bs-reveal t-h2 mt-3.5">Browse by Space</h2>
           </div>
-          <p className="bs-intro bs-reveal max-w-[240px] text-[14px] leading-6 text-muted md:text-right">
+          <p className="bs-intro bs-reveal max-w-[240px] t-body md:text-right">
             Carefully curated furniture for every room in your home.
           </p>
         </div>

@@ -28,7 +28,7 @@ export default function Button({
     <Link
       {...rest}
       href={href}
-      className={`group/btn inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[13px] font-semibold transition-colors ${styles[variant]} ${className}`}
+      className={`group/btn inline-flex items-center gap-1.5 rounded-full px-5 py-3 t-btn transition-colors ${styles[variant]} ${className}`}
     >
       {children}
       {arrow && <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" strokeWidth={2.25} />}

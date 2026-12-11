@@ -15,9 +15,9 @@ export default function Journal() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <Eyebrow num="07">From the Journal</Eyebrow>
-            <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">Stories &amp; Inspiration</h2>
+            <h2 data-split className="t-h2 mt-3.5">Stories &amp; Inspiration</h2>
           </div>
-          <Button href="/blog" className="text-[11px]">View All Articles</Button>
+          <Button href="/blog">View All Articles</Button>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -26,18 +26,18 @@ export default function Journal() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
               <div className="max-w-sm">
-                <span className="rounded-full bg-white/15 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-widest backdrop-blur">
+                <span className="rounded-full bg-white/15 px-3 py-1.5 text-[12px] font-medium uppercase leading-[14.4px] tracking-[0.48px] backdrop-blur">
                   {featured.category}
                 </span>
-                <h3 className="mt-3 text-xl font-semibold leading-tight tracking-tight">
+                <h3 className="mt-3 font-heading text-[length:var(--heading-3)] font-bold leading-[1.1] tracking-[-1.12px]">
                   {featured.title}
                 </h3>
-                <p className="mt-2 text-[11px] text-white/70">{featured.excerpt}</p>
-                <div className="mt-4 flex items-center gap-2 text-[10px]">
+                <p className="mt-3 text-[16px] leading-6 text-white/[0.88]">{featured.excerpt}</p>
+                <div className="mt-5 flex items-center gap-2.5 text-[12px] leading-[18px]">
                   <span className="grid h-6 w-6 place-items-center rounded-full bg-white/20 text-[9px] font-semibold">
                     {featured.author.split(" ").map((n) => n[0]).join("")}
                   </span>
-                  <span>{featured.author} · {formatDate(featured.date)}</span>
+                  <span><b className="text-[16px] font-bold leading-[19.2px]">{featured.author}</b> · {formatDate(featured.date)}</span>
                 </div>
               </div>
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink">
@@ -53,9 +53,9 @@ export default function Journal() {
                   <Photo src={p.image} alt={p.title} sizes="144px" className="transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <div>
-                  <span className="text-[8px] font-semibold uppercase tracking-widest text-accent">{p.category}</span>
-                  <h3 className="mt-1 text-[14px] font-semibold leading-snug tracking-tight group-hover:underline">{p.title}</h3>
-                  <p className="mt-1.5 text-[10px] text-muted">{formatDate(p.date)} · {p.readMinutes} min read</p>
+                  <span className="text-[12px] font-semibold uppercase leading-[14.4px] tracking-[0.96px] text-accent">{p.category}</span>
+                  <h3 className="mt-1.5 font-heading text-[length:var(--heading-4)] font-bold leading-[1.2] tracking-[-0.72px] group-hover:underline">{p.title}</h3>
+                  <p className="mt-2 text-[14px] leading-[16.8px] text-muted">{formatDate(p.date)} · {p.readMinutes} min read</p>
                 </div>
               </Link>
             ))}

@@ -2,7 +2,10 @@
 
 /* Palette sampled from the reference design */
 @theme {
-  --color-ink: #0c0c0a;        /* top bar, footer, primary buttons */
+  --color-ink: #0c0b0a;        /* headings, primary text, dark surfaces */
+  --color-ink-2: #1c1a18;      /* hero lead paragraph */
+  --color-body: #6e665e;       /* paragraphs, descriptions */
+  --color-faint: #c2b9ae;      /* "Why" card numbers */
   --color-ink-soft: #292726;
   --color-cream: #f8f4ee;      /* nav + hero background */
   --color-ivory: #faf6f1;      /* light sections */
@@ -11,11 +14,12 @@
   --color-sand-dark: #e5dccd;  /* story gradient end */
   --color-card: #f7f3ed;
   --color-line: #e4dcd1;
-  --color-muted: #77706a;
-  --color-accent: #b8834f;     /* warm wood accent for labels / icons */
-  --color-star: #e8a93a;
+  --color-muted: #8c8782;      /* meta, small labels */
+  --color-accent: #9a6843;     /* eyebrows, category numbers, hover */
+  --color-star: #e0a33e;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -24,7 +28,30 @@ body {
   background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.2;
   -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Type scale (responsive, from the typography spec) ---------- */
+:root {
+  --heading-1: 80px; --heading-2: 52px; --heading-3: 32px; --heading-4: 24px;
+  --body-large: 20px;
+}
+@media (min-width: 1920px) { :root { --heading-1: 96px; } }
+@media (max-width: 1439px) { :root { --heading-1: 72px; } }
+@media (max-width: 1279px) { :root { --heading-1: 60px; --heading-2: 44px; --heading-3: 28px; } }
+@media (max-width: 991px)  { :root { --heading-1: 48px; --heading-2: 38px; --heading-3: 28px; --heading-4: 22px; --body-large: 18px; } }
+@media (max-width: 767px)  { :root { --heading-1: 38px; --heading-2: 30px; --heading-3: 24px; --heading-4: 20px; } }
+@media (max-width: 479px)  { :root { --heading-1: 34px; --heading-2: 28px; --heading-3: 24px; --heading-4: 20px; } }
+
+@layer components {
+  .t-h1 { font-family: var(--font-heading); font-size: var(--heading-1); font-weight: 700; line-height: 1.2; letter-spacing: -0.05em; text-transform: uppercase; }
+  .t-h2 { font-family: var(--font-heading); font-size: var(--heading-2); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+  .t-h3 { font-family: var(--font-heading); font-size: var(--heading-3); font-weight: 700; line-height: 1.2; letter-spacing: -0.36px; }
+  .t-subtitle { font-family: var(--font-sans); font-size: 12px; font-weight: 600; line-height: 1.1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); }
+  .t-body { font-size: 16px; line-height: 1.5; color: var(--color-body); }
+  .t-btn { font-size: 14px; font-weight: 700; line-height: 1.1; }
 }
 
 .container-x {
@@ -34,20 +61,21 @@ body {
   padding-inline: 24px;
 }
 
-.heading { letter-spacing: -0.04em; line-height: 1.05; font-weight: 700; }
+.heading { font-family: var(--font-heading); letter-spacing: -0.04em; line-height: 1.05; font-weight: 700; }
 
+/* Section subtitle: "02 — Categories" */
 .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-accent);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.45em;
 }
-.eyebrow .num { color: var(--color-accent); }
-.eyebrow .bar { width: 18px; height: 1px; background: currentColor; opacity: .5; }
+.eyebrow .bar::before { content: "—"; }
 
 /* ---------- Motion ---------- */
 /* Pre-hydration hiding: GSAP fades these in. Only applied when JS adds .motion. */

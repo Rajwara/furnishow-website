@@ -6,7 +6,7 @@ export default function TopBar({
   text?: string;
 }) {
   return (
-    <div className="bg-ink py-2 text-center text-[11px] font-medium text-white/85">
+    <div className="bg-ink py-2 text-center text-[14px] leading-[21px] font-normal text-white/90">
       <span className="inline-flex items-center gap-1.5">
         <Sparkles className="h-3 w-3" />
         {text}

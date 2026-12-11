@@ -16,28 +16,28 @@ export default function Cta() {
             <div className="absolute bottom-4 right-4 flex items-center gap-3 rounded-xl bg-white/90 px-4 py-2.5 text-ink backdrop-blur">
               <Truck className="h-4 w-4" />
               <div>
-                <p className="text-[11px] font-semibold">Free Delivery</p>
-                <p className="text-[9px] text-muted">On every order over $999</p>
+                <p className="text-[14px] font-bold leading-[21px] tracking-[-0.28px]">Free Delivery</p>
+                <p className="text-[12px] leading-[18px] text-ink">On every order over $999</p>
               </div>
             </div>
           </div>
 
           <div className="relative max-w-lg p-8 sm:p-12">
-            <span className="eyebrow !text-white/60">
+            <span className="eyebrow t-subtitle !text-white">
               <span className="bar" /> Get Started
             </span>
-            <h2 data-split className="heading mt-4 text-4xl">
+            <h2 data-split className="t-h2 mt-4 text-white">
               Transform
               <br />
               Your Space.
             </h2>
-            <p className="mt-4 text-[12px] leading-relaxed text-white/75">
+            <p className="mt-4 text-[16px] leading-6 text-white">
               Explore our full collection of handcrafted furniture, designed for modern living and built to last for
               generations.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/#products" variant="light" className="text-[11px]">Shop Collection</Button>
-              <Button href="/#products" variant="outline-dark" className="text-[11px]">Browse New Arrivals</Button>
+              <Button href="/#products" variant="light">Shop Collection</Button>
+              <Button href="/#products" variant="outline-dark">Browse New Arrivals</Button>
             </div>
             <div className="mt-8 flex items-center gap-3">
               <div className="flex -space-x-2">
@@ -50,8 +50,8 @@ export default function Cta() {
                   <Star key={i} className="h-3 w-3 fill-star text-star" />
                 ))}
               </span>
-              <span className="text-[10px] font-semibold">4.9/5</span>
-              <span className="text-[10px] text-white/60">Loved by 24,000+ homes worldwide</span>
+              <span className="text-[12.5px] leading-[18.75px] text-white">4.9/5</span>
+              <span className="text-[12.5px] leading-[18.75px] text-white/50">· Loved by 24,000+ homes worldwide</span>
             </div>
           </div>
         </div>

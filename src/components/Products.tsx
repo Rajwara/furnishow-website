@@ -22,13 +22,13 @@ export default function Products() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <Eyebrow num="03">Curated Selection</Eyebrow>
-            <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">
+            <h2 data-split className="t-h2 mt-3.5">
               Pieces Made To
               <br />
               Live With
             </h2>
           </div>
-          <Button href="#" className="self-start text-[11px] sm:self-auto">View all Products</Button>
+          <Button href="#" className="self-start sm:self-auto">View all Products</Button>
         </div>
 
         <div data-stagger className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -37,7 +37,7 @@ export default function Products() {
               <div className="relative aspect-[4/3.4] overflow-hidden rounded-xl">
                 <Photo src={p.img} alt={p.name} sizes="(min-width:1024px) 25vw, 50vw" className="transition-transform duration-700 group-hover:scale-105" />
                 {p.badge && (
-                  <span className="absolute left-2 top-2 rounded-full bg-ink px-2 py-0.5 text-[8px] font-semibold uppercase tracking-wider text-white">
+                  <span className="absolute left-2 top-2 rounded-full bg-ink px-2.5 py-0.5 text-[12px] font-bold uppercase leading-[18px] tracking-[0.36px] text-white">
                     {p.badge}
                   </span>
                 )}
@@ -49,13 +49,13 @@ export default function Products() {
                     <button aria-label="Quick view" className="hover:text-ink"><Eye className="h-3.5 w-3.5" /></button>
                     <button aria-label="Add to cart" className="hover:text-ink"><ShoppingBag className="h-3.5 w-3.5" /></button>
                   </div>
-                  <span className="flex items-center gap-1 text-[10px] font-semibold">
+                  <span className="flex items-center gap-1 text-[14px] font-bold leading-[16.8px]">
                     <Star className="h-3 w-3 fill-star text-star" />
                     {p.rating}
                   </span>
                 </div>
-                <h3 className="mt-2.5 text-[13px] font-semibold">{p.name}</h3>
-                <p className="mt-1 text-[12px] font-medium text-muted">$ {p.price} USD</p>
+                <h3 className="mt-3 font-heading text-[20px] font-bold leading-6 tracking-[-0.5px]">{p.name}</h3>
+                <p className="mt-1.5 text-[18px] font-bold leading-[27px] tracking-[-0.54px]">$ {p.price} USD</p>
               </div>
             </article>
           ))}

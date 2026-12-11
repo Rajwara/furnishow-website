@@ -16,13 +16,13 @@ export default function Guarantees() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <Eyebrow num="05">Why Furnishow</Eyebrow>
-            <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">
+            <h2 data-split className="t-h2 mt-3.5">
               Buying Furniture
               <br />
               Without the Risk.
             </h2>
           </div>
-          <p data-reveal className="max-w-[260px] text-[11px] leading-relaxed text-muted">
+          <p data-reveal className="t-body max-w-[300px]">
             Big pieces are a big decision. So we take the pressure off: try it at home, keep it for decades, and lean on
             us the whole way.
           </p>
@@ -35,11 +35,11 @@ export default function Guarantees() {
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-sand-light text-accent transition-transform duration-500 group-hover:rotate-[-12deg] group-hover:scale-110">
                   <it.icon className="h-4 w-4" />
                 </span>
-                <span className="text-[9px] font-semibold text-muted">0{i + 1}</span>
+                <span className="text-[12px] font-semibold leading-[18px] tracking-[1.2px] text-faint">0{i + 1}</span>
               </div>
-              <h3 className="mt-5 text-[14px] font-semibold tracking-tight">{it.title}</h3>
-              <p className="mt-2 flex-1 text-[11px] leading-relaxed text-muted">{it.text}</p>
-              <p className="mt-5 flex items-center gap-1.5 border-t border-line pt-3 text-[10px] font-semibold">
+              <h3 className="mt-5 font-heading text-[20px] font-bold leading-6 tracking-[-0.4px]">{it.title}</h3>
+              <p className="mt-2.5 flex-1 text-[14px] leading-[22.4px] text-body">{it.text}</p>
+              <p className="mt-5 flex items-center gap-1.5 border-t border-line pt-3 text-[12.5px] font-semibold leading-[15px] tracking-[-0.125px]">
                 <Check className="h-3 w-3" /> {it.foot}
               </p>
             </div>
@@ -52,20 +52,20 @@ export default function Guarantees() {
               <Star className="h-4 w-4 text-accent" />
             </span>
             <div>
-              <p className="text-[12px] font-semibold">Rated 4.9 out of 5 by 24,000+ homes</p>
-              <p className="text-[10px] text-muted">Verified reviews across every collection</p>
+              <p className="text-[16px] font-bold leading-[19.2px] tracking-[-0.4px]">Rated 4.9 out of 5 by 24,000+ homes</p>
+              <p className="mt-1 text-[12px] leading-[14.4px] text-muted">Verified reviews across every collection</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-8">
             <div>
-              <p className="text-[15px] font-semibold">16+</p>
-              <p className="text-[9px] uppercase tracking-wider text-muted">Years of craft</p>
+              <p data-count className="text-[24px] font-bold leading-9 tracking-[-1.08px]">16+</p>
+              <p className="text-[12px] font-medium uppercase leading-[18px] tracking-[0.96px] text-muted">Years of craft</p>
             </div>
             <div>
-              <p className="text-[15px] font-semibold">98%</p>
-              <p className="text-[9px] uppercase tracking-wider text-muted">Would recommend</p>
+              <p data-count className="text-[24px] font-bold leading-9 tracking-[-1.08px]">98%</p>
+              <p className="text-[12px] font-medium uppercase leading-[18px] tracking-[0.96px] text-muted">Would recommend</p>
             </div>
-            <Button href="#contact" className="text-[11px]">Talk to our team</Button>
+            <Button href="#contact">Talk to our team</Button>
           </div>
         </div>
       </div>
