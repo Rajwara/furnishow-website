@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import Button from "./Button";
+import HeroStage from "./HeroStage";
 import Photo from "./Photo";
 import { images } from "@/lib/images";
 
@@ -38,19 +37,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div data-img-reveal className="relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/7.5]">
-          <Photo src={images.heroMain} alt="Living room interior" priority />
-          <div data-reveal data-delay="0.9" className="absolute bottom-5 left-5 w-48 rounded-xl bg-white/90 p-4 shadow-lg backdrop-blur">
-            <p className="border-b border-line pb-2 text-[13px] font-semibold">Cozy Curve Sofa</p>
-            <p className="mt-2 text-[8px] font-semibold uppercase tracking-widest text-muted">Collection</p>
-            <p className="text-sm font-semibold">Signature</p>
-            <p className="mt-2 text-[8px] font-semibold uppercase tracking-widest text-muted">Released</p>
-            <p className="text-sm font-semibold">2026</p>
-            <Link href="/#products" className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold">
-              View Product <ArrowUpRight className="h-3 w-3" />
-            </Link>
-          </div>
-        </div>
+        <HeroStage />
       </div>
     </section>
   );

@@ -78,3 +78,40 @@ html.lenis { scroll-behavior: auto; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .animate-marquee { animation: marquee 40s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
+
+/* ---------- Hero image stage (wipe slideshow) ---------- */
+.hs-stage {
+  position: relative;
+  height: 543px;
+  border-radius: 20px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+}
+.hs-stage.is-in { animation: hsStageIn 1.1s cubic-bezier(.5, 1, .89, 1) forwards; }
+@keyframes hsStageIn { to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+.hs-layer { position: absolute; inset: 0; overflow: hidden; }
+/* Image box stays full stage width while a wiping layer narrows */
+.hs-layer-inner { position: absolute; top: 0; left: 0; height: 100%; width: var(--stage-w, 100%); }
+/* Longhands on purpose: a name-less "animation" shorthand is minified to "none". */
+.hs-wipe { will-change: width; animation-duration: 13.7s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.hs-wipe-4 { animation-name: hsWipe4; }
+.hs-wipe-3 { animation-name: hsWipe3; }
+.hs-wipe-2 { animation-name: hsWipe2; }
+/* 13.7s loop: hold 4s, wipe 1.7s, then the next layer */
+@keyframes hsWipe4 { 0%, 29.197% { width: 100%; } 41.606%, 100% { width: 0; } }
+@keyframes hsWipe3 { 0%, 58.394% { width: 100%; } 70.803%, 100% { width: 0; } }
+@keyframes hsWipe2 { 0%, 87.591% { width: 100%; } 100% { width: 0; } }
+.hs-stage:not(.is-in) .hs-layer { animation-play-state: paused; }
+
+.hs-card { opacity: 0; transform: translate3d(0, 16px, 0); }
+.hs-stage.is-in .hs-card { animation: hsCardIn .55s cubic-bezier(.5, 1, .89, 1) 1.75s forwards; }
+@keyframes hsCardIn { to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+@media (max-width: 991px) { .hs-stage { height: 460px; } }
+@media (max-width: 767px) { .hs-stage { height: 420px; border-radius: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hs-stage, .hs-card { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hs-layer { animation: none !important; }
+}

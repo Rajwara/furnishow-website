@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // Hero slideshow photos. Remove once all images live in /public/images.
+    remotePatterns: [new URL("https://images.unsplash.com/**")],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

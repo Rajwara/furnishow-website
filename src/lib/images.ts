@@ -3,7 +3,16 @@
  * e.g. hero: "/images/hero.jpg". Empty strings render a placeholder.
  */
 export const images = {
-  heroMain: "",
+  /**
+   * Hero slideshow, in the order they appear. The first shows on load, then
+   * each wipes away right-to-left to reveal the next, looping.
+   */
+  heroSlides: [
+    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1800&q=80",
+    "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=1800&q=80",
+    "https://images.unsplash.com/photo-1567016432779-094069958ea5?w=1800&q=80",
+    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1800&q=80",
+  ],
   heroSmall: "",
   spaceLiving: "",
   spaceBedroom: "",
