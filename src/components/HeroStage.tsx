@@ -56,7 +56,7 @@ export default function HeroStage() {
         {layers.map((l, i) => (
           <div key={i} className={`hs-layer ${l.cls}`}>
             <div className="hs-layer-inner">
-              <Photo src={l.src} alt={i === 3 ? "Living room interior" : ""} priority={i === 3} sizes="(min-width:1200px) 1152px, 100vw" />
+              <Photo src={l.src} alt={i === 3 ? "Living room interior" : ""} priority={i === 3} sizes="(min-width:1470px) 1422px, 100vw" />
             </div>
           </div>
         ))}

@@ -58,7 +58,7 @@ body {
 
 .container-x {
   width: 100%;
-  max-width: 1320px; /* 1272px content + 24px side padding */
+  max-width: 1470px; /* 1422px content + 24px side padding */
   margin-inline: auto;
   padding-inline: 24px;
 }
