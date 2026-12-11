@@ -2,12 +2,14 @@ import { Star, Truck } from "lucide-react";
 import Button from "./Button";
 import Photo from "./Photo";
 import { images } from "@/lib/images";
+import DustField from "./motion/DustField";
 
 export default function Cta() {
   return (
     <section className="bg-ivory pb-24">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-3xl bg-ink text-white">
+        <div data-img-reveal className="relative overflow-hidden rounded-3xl bg-ink text-white">
+          <DustField count={500} />
           <div className="absolute inset-y-0 right-0 hidden w-[55%] md:block">
             <Photo src={images.cta} alt="Modern living room with sofa" sizes="55vw" />
             <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/40 to-transparent" />
@@ -24,7 +26,7 @@ export default function Cta() {
             <span className="eyebrow !text-white/60">
               <span className="bar" /> Get Started
             </span>
-            <h2 className="heading mt-4 text-4xl">
+            <h2 data-split className="heading mt-4 text-4xl">
               Transform
               <br />
               Your Space.

@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMotion from "@/components/motion/PageMotion";
 import Photo from "@/components/Photo";
 import Author from "@/components/blog/Author";
 import PostCard from "@/components/blog/PostCard";
@@ -46,7 +47,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 <ArrowLeft className="h-3.5 w-3.5" /> All articles
               </Link>
               <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">{post.category}</p>
-              <h1 className="heading mt-3 text-4xl sm:text-5xl">{post.title}</h1>
+              <h1 data-split data-delay="0.35" className="heading mt-3 text-4xl sm:text-5xl">{post.title}</h1>
               <p className="mt-5 text-[14px] leading-relaxed text-muted">{post.excerpt}</p>
               <div className="mt-8 flex items-center justify-between border-t border-ink/10 pt-5">
                 <Author name={post.author} sub={formatDate(post.date, "long")} />
@@ -56,12 +57,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </header>
 
           <div className="container-x max-w-4xl">
-            <div className="relative -mt-2 aspect-[16/9] overflow-hidden rounded-2xl">
+            <div data-img-reveal className="relative -mt-2 aspect-[16/9] overflow-hidden rounded-2xl">
               <Photo src={post.image} alt={post.title} priority sizes="(min-width:1024px) 900px, 100vw" />
             </div>
           </div>
 
-          <div className="container-x max-w-2xl py-14">
+          <div data-stagger className="container-x max-w-2xl py-14">
             {post.body.map((b, i) => (
               <div key={i} className="mt-8 first:mt-0">
                 {b.heading && <h2 className="heading text-2xl">{b.heading}</h2>}
@@ -74,7 +75,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <section className="border-t border-line py-20">
           <div className="container-x">
             <h2 className="heading text-3xl">Keep Reading</h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {more.map((p) => (
                 <PostCard key={p.slug} post={p} />
               ))}
@@ -83,6 +84,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </section>
       </main>
       <Footer />
+      <PageMotion />
     </>
   );
 }

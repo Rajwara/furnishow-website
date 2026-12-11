@@ -14,7 +14,7 @@ export default function Story() {
     <section id="story" className="bg-gradient-to-b from-sand-light to-sand-dark py-24">
       <div className="container-x grid items-center gap-12 md:grid-cols-[300px_1fr] lg:gap-16">
         <div>
-          <div className="relative aspect-square overflow-hidden rounded-2xl">
+          <div data-img-reveal className="relative aspect-square overflow-hidden rounded-2xl">
             <Photo src={images.story} alt="Our workshop interior" sizes="300px" />
             <p className="absolute bottom-3 left-3 right-3 text-[9px] font-medium text-white drop-shadow">
               Handcrafted in our studio, piece by piece since 2010
@@ -28,18 +28,18 @@ export default function Story() {
             <span>● Our story</span>
             <span>Est. 2010 · London</span>
           </div>
-          <h2 className="heading mt-4 text-2xl sm:text-3xl lg:text-[34px] lg:leading-[1.15]">
+          <h2 data-split className="heading mt-4 text-2xl sm:text-3xl lg:text-[34px] lg:leading-[1.15]">
             Make Every Room Feel Considered, Crafted From Honest Materials and Built To Live With You for Decades.
           </h2>
-          <p className="mt-5 max-w-xl text-[12px] leading-relaxed text-muted">
+          <p data-reveal className="mt-5 max-w-xl text-[12px] leading-relaxed text-muted">
             Gone are the days of disposable furniture and endless compromise. Every Furnishow piece is handcrafted from
             responsibly sourced timber and natural fabrics — designed to bring warmth and lasting quality to the way you
             live.
           </p>
-          <dl className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <dl data-stagger className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
             {stats.map((s, i) => (
               <div key={s.l} className={i ? "sm:border-l sm:border-black/10 sm:pl-6" : ""}>
-                <dt className="text-3xl font-semibold tracking-tight">{s.v}</dt>
+                <dt data-count className="text-3xl font-semibold tracking-tight">{s.v}</dt>
                 <span className="mt-2 block h-px w-4 bg-ink/40" />
                 <dd className="mt-2 text-[9px] font-semibold uppercase tracking-widest text-muted">{s.l}</dd>
               </div>

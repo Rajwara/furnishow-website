@@ -15,13 +15,13 @@ export default function Journal() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <Eyebrow num="07">From the Journal</Eyebrow>
-            <h2 className="heading mt-3 text-3xl sm:text-4xl">Stories &amp; Inspiration</h2>
+            <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">Stories &amp; Inspiration</h2>
           </div>
           <Button href="/blog" className="text-[11px]">View All Articles</Button>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <Link href={`/blog/${featured.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/10]">
+          <Link data-img-reveal href={`/blog/${featured.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/10]">
             <Photo src={featured.image} alt={featured.title} className="transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
@@ -46,7 +46,7 @@ export default function Journal() {
             </div>
           </Link>
 
-          <div className="flex flex-col gap-5">
+          <div data-stagger className="flex flex-col gap-5">
             {posts.map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className="group flex items-center gap-4">
                 <div className="relative aspect-[4/3] w-36 shrink-0 overflow-hidden rounded-xl">

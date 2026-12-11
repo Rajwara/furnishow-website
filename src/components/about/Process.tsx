@@ -15,7 +15,7 @@ export default function Process() {
       <div className="container-x">
         <div className="text-center">
           <Eyebrow num="06">How It&rsquo;s Made</Eyebrow>
-          <h2 className="heading mt-4 text-3xl sm:text-4xl">Every Piece, Made by Hand.</h2>
+          <h2 data-split className="heading mt-4 text-3xl sm:text-4xl">Every Piece, Made by Hand.</h2>
           <p className="mx-auto mt-4 max-w-md text-[12px] leading-relaxed text-muted">
             A slower, more considered way of making furniture — from the first sketch to your front door.
           </p>
@@ -26,13 +26,13 @@ export default function Process() {
             const flip = i % 2 === 1;
             return (
               <div key={s.n} className="grid gap-6 md:grid-cols-2">
-                <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl ${flip ? "md:order-2" : ""}`}>
+                <div data-img-reveal className={`relative aspect-[4/3] overflow-hidden rounded-2xl ${flip ? "md:order-2" : ""}`}>
                   <Photo src={s.img} alt={s.alt} sizes="(min-width:768px) 50vw, 100vw" />
                   <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-semibold">
                     ● Step {s.n}
                   </span>
                 </div>
-                <div className="flex flex-col justify-center rounded-2xl bg-sand-light p-8 sm:p-10">
+                <div data-reveal data-delay="0.15" className="flex flex-col justify-center rounded-2xl bg-sand-light p-8 sm:p-10">
                   <div className="flex items-center gap-6">
                     <span className="text-4xl font-light tracking-tight text-accent/70">{s.n}</span>
                     <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-ink/70">{s.label}</span>

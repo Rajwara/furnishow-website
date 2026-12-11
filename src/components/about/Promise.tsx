@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Home, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { Eyebrow } from "../SectionHeading";
 
@@ -13,16 +13,23 @@ const promises = [
 
 export default function Promise() {
   const [active, setActive] = useState(promises.length - 1);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % promises.length), 2600);
+    return () => clearInterval(id);
+  }, [paused]);
   return (
     <section className="bg-ivory pb-24">
       <div className="container-x text-center">
         <Eyebrow num="05">Our Promise</Eyebrow>
-        <h2 className="heading mt-4 text-3xl sm:text-4xl">Buy Once, Keep for Life.</h2>
+        <h2 data-split className="heading mt-4 text-3xl sm:text-4xl">Buy Once, Keep for Life.</h2>
         <p className="mx-auto mt-4 max-w-md text-[12px] leading-relaxed text-muted">
           Every piece is made to outlast trends — and we stand behind it long after it reaches your door.
         </p>
 
-        <ul className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
+        <ul onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} data-stagger className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
           {promises.map((p, i) => {
             const on = i === active;
             return (

@@ -18,7 +18,7 @@ export default function Philosophy() {
             text="We Believe a Home Should Be Built Slowly — From Honest Materials, by Real Hands, To Last Not Seasons but Generations."
           />
         </div>
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div data-stagger className="mt-14 grid gap-4 md:grid-cols-3">
           {values.map((v, i) => (
             <div key={v.title} className="rounded-2xl bg-card p-6">
               <span className="text-[10px] font-semibold text-accent">0{i + 1}</span>

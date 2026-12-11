@@ -22,14 +22,14 @@ export default function Collections() {
       <div className="container-x">
         <div className="text-center">
           <Eyebrow num="04">Curated Collection</Eyebrow>
-          <h2 className="heading mt-3 text-3xl sm:text-4xl">
+          <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">
             Shop Our Signature
             <br />
             Collections
           </h2>
         </div>
 
-        <ul className="mt-14">
+        <ul data-stagger className="mt-14">
           {collections.map((c, i) => {
             const active = open === i;
             return (

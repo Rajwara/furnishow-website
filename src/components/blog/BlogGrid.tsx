@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import PostCard from "./PostCard";
 import { categories, type Category, type Post } from "@/lib/posts";
@@ -10,6 +11,21 @@ const PER_PAGE = 6;
 export default function BlogGrid({ posts }: { posts: Post[] }) {
   const [cat, setCat] = useState<Category | "All">("All");
   const [page, setPage] = useState(0);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (!gridRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(
+      gridRef.current.children,
+      { autoAlpha: 0, y: 30, scale: 0.97 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out", stagger: 0.07 },
+    );
+  }, [cat, page]);
 
   const filtered = cat === "All" ? posts : posts.filter((p) => p.category === cat);
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
@@ -43,7 +59,7 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
       </div>
 
       {visible.length ? (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={gridRef} data-stagger className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p) => (
             <PostCard key={p.slug} post={p} />
           ))}

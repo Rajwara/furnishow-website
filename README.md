@@ -25,3 +25,20 @@ Any entry left empty shows a warm placeholder.
 4. Click **Deploy**. Every push to the production branch redeploys automatically; other branches get preview URLs.
 
 Optional: set `NEXT_PUBLIC_SITE_URL` (e.g. `https://furnishow.com`) once you add a custom domain, so social share links use it.
+
+## Animations
+Built with GSAP (ScrollTrigger + SplitText), Lenis smooth scrolling and Three.js. Everything respects the visitor's "reduce motion" setting.
+
+Add motion to any element with a data attribute — no client code needed:
+
+| Attribute | Effect |
+| --- | --- |
+| `data-reveal` (+ `data-delay="0.3"`) | fade and rise into view |
+| `data-stagger` | children appear one after another |
+| `data-split` | headline lines slide up from a mask |
+| `data-img-reveal` | image unmasks and settles from a zoom |
+| `data-parallax="0.15"` | inner image drifts against the scroll |
+| `data-count` | number counts up (keeps `+`, `%`, `K`) |
+| `data-line` | line draws as its parent scrolls past |
+
+Pill buttons are magnetic automatically. 3D scenes: `src/components/motion/Chair3D.tsx` and `DustField.tsx` (Three.js loads only when they scroll into view). Every page must render `<PageMotion />` once, after its content, so animations start after hydration.

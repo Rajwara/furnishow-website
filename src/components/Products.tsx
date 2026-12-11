@@ -22,7 +22,7 @@ export default function Products() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <Eyebrow num="03">Curated Selection</Eyebrow>
-            <h2 className="heading mt-3 text-3xl sm:text-4xl">
+            <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">
               Pieces Made To
               <br />
               Live With
@@ -31,9 +31,9 @@ export default function Products() {
           <Button href="#" className="self-start text-[11px] sm:self-auto">View all Products</Button>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div data-stagger className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {products.map((p) => (
-            <article key={p.name} className="group rounded-2xl bg-white p-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            <article key={p.name} className="group rounded-2xl bg-white p-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[box-shadow,translate] duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-12px_rgba(60,40,20,0.25)]">
               <div className="relative aspect-[4/3.4] overflow-hidden rounded-xl">
                 <Photo src={p.img} alt={p.name} sizes="(min-width:1024px) 25vw, 50vw" className="transition-transform duration-700 group-hover:scale-105" />
                 {p.badge && (

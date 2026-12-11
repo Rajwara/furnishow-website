@@ -6,9 +6,9 @@ import { images } from "@/lib/images";
 type Space = { n: string; name: string; desc: string; img: string; ratio: string };
 
 const SpaceCard = ({ s }: { s: Space }) => (
-  <Link href="/#products" className="group block">
-    <div className={`relative overflow-hidden rounded-2xl ${s.ratio}`}>
-      <Photo src={s.img} alt={s.name} sizes="(min-width:768px) 33vw, 100vw" className="transition-transform duration-700 group-hover:scale-105" />
+  <Link href="/#products" className="group block" data-reveal>
+    <div data-parallax="0.12" className={`relative overflow-hidden rounded-2xl ${s.ratio}`}>
+      <Photo src={s.img} alt={s.name} sizes="(min-width:768px) 33vw, 100vw" />
     </div>
     <div className="mt-3 flex items-baseline gap-3 border-b border-line pb-3">
       <span className="text-[10px] font-semibold text-accent">{s.n}</span>
@@ -33,9 +33,9 @@ export default function BrowseBySpace() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <Eyebrow num="02">Explore</Eyebrow>
-            <h2 className="heading mt-3 text-3xl sm:text-4xl">Browse by Space</h2>
+            <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">Browse by Space</h2>
           </div>
-          <p className="max-w-[200px] text-[11px] leading-relaxed text-muted sm:text-right">
+          <p data-reveal className="max-w-[200px] text-[11px] leading-relaxed text-muted sm:text-right">
             Carefully curated furniture for every room in your home.
           </p>
         </div>

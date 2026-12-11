@@ -7,16 +7,20 @@ const milestones = [
   { year: "Today", title: "Still the same bench", text: "Twenty-four thousand pieces later, nothing about the way we make has changed — only how many homes get to live with it." },
 ];
 
+import Chair3D from "../motion/Chair3D";
+import DustField from "../motion/DustField";
+
 export default function Timeline() {
   return (
-    <section className="bg-ink py-24 text-white">
-      <div className="container-x grid gap-14 md:grid-cols-[1fr_1.4fr]">
+    <section className="relative overflow-hidden bg-ink py-24 text-white">
+      <DustField count={700} opacity={0.6} />
+      <div className="container-x relative grid gap-14 md:grid-cols-[1fr_1.4fr]">
         <div className="md:sticky md:top-28 md:self-start">
           <span className="eyebrow !text-white/60">
             <span className="num">03</span>
             <span className="bar" /> Our Story
           </span>
-          <h2 className="heading mt-4 text-3xl sm:text-4xl">
+          <h2 data-split className="heading mt-4 text-3xl sm:text-4xl">
             Sixteen Years, One
             <br />
             Obsession.
@@ -26,12 +30,14 @@ export default function Timeline() {
             way the entire time.
           </p>
           <div className="mt-8 inline-block rounded-xl bg-white/[0.06] px-5 py-4">
-            <p className="text-2xl font-semibold tracking-tight text-[#e2c49d]">24,000+</p>
+            <p data-count className="text-2xl font-semibold tracking-tight text-[#e2c49d]">24,000+</p>
             <p className="mt-1 text-[10px] text-white/50">Homes furnished to date</p>
           </div>
+          <Chair3D className="mt-6 hidden h-[340px] w-full max-w-[380px] md:block" />
         </div>
 
-        <ol className="relative border-l border-white/10">
+        <ol data-stagger className="relative border-l border-white/10">
+          <span data-line aria-hidden className="absolute -left-px top-0 h-full w-px origin-top bg-gradient-to-b from-accent via-accent/70 to-transparent" />
           {milestones.map((m) => (
             <li key={m.year} className="relative grid gap-2 border-b border-white/[0.06] py-8 pl-8 last:border-b-0 sm:grid-cols-[90px_1fr] sm:gap-6">
               <span className="absolute -left-[4px] top-10 h-2 w-2 rounded-full bg-accent ring-4 ring-accent/20" />

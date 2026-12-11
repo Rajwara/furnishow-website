@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
 import Logo from "./Logo";
@@ -18,10 +18,28 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      setHidden(y > 300 && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const isActive = (href: string) => !href.includes("#") && (href === "/" ? pathname === "/" : pathname.startsWith(href));
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[0.04] bg-cream/90 backdrop-blur">
-      <nav className="container-x flex h-16 items-center justify-between">
+    <header
+      className={`sticky top-0 z-50 border-b backdrop-blur transition-[transform,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${
+        hidden && !open ? "-translate-y-full" : "translate-y-0"
+      } ${scrolled ? "border-black/[0.06] bg-cream/80 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.25)]" : "border-black/[0.04] bg-cream/90"}`}
+    >
+      <nav className={`container-x flex items-center justify-between transition-[height] duration-500 ${scrolled ? "h-14" : "h-16"}`}>
         <Logo />
         <ul className="hidden items-center gap-7 md:flex">
           {links.map((l) => (

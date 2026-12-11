@@ -21,7 +21,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="bg-ink text-white">
       <div className="container-x">
-        <ul className="grid grid-cols-2 gap-4 border-b border-white/10 py-5 md:grid-cols-4">
+        <ul data-stagger className="grid grid-cols-2 gap-4 border-b border-white/10 py-5 md:grid-cols-4">
           {perks.map((p, i) => (
             <li key={p.label} className={`flex items-center gap-2 text-[11px] font-medium ${i === 3 ? "md:justify-end" : ""}`}>
               <p.icon className="h-3.5 w-3.5 text-accent" /> {p.label}
@@ -29,7 +29,7 @@ export default function Footer() {
           ))}
         </ul>
 
-        <div className="grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div data-stagger className="grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo dark />
             <p className="mt-4 max-w-[240px] text-[11px] leading-relaxed text-white/55">
@@ -68,9 +68,16 @@ export default function Footer() {
           ))}
         </div>
 
+        <p
+          data-split
+          aria-hidden
+          className="select-none text-center text-[17vw] font-bold leading-[0.85] tracking-[-0.06em] text-white/[0.06] xl:text-[210px]"
+        >
+          FURNISHOW
+        </p>
         <div className="flex items-center justify-between border-t border-white/10 py-5 text-[10px] text-white/50">
           <p>© 2026 Furnishow — All rights reserved.</p>
-          <a href="#" className="flex items-center gap-2 text-white/70 hover:text-white">
+          <a href="#top" className="flex items-center gap-2 text-white/70 hover:text-white">
             Back to top
             <span className="grid h-6 w-6 place-items-center rounded-full border border-white/20">
               <ArrowUp className="h-3 w-3" />

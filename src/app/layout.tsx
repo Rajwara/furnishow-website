@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "@/components/motion/MotionProvider";
+import Cursor from "@/components/motion/Cursor";
+import ScrollProgress from "@/components/motion/ScrollProgress";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -41,8 +44,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} antialiased`}>
-      <body>{children}</body>
+    <html lang="en" className={`${jakarta.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Hide animated elements before hydration so they don't flash, unless reduced motion is on. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')`,
+          }}
+        />
+      </head>
+      <body id="top">
+        <ScrollProgress />
+        <Cursor />
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

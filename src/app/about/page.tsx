@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMotion from "@/components/motion/PageMotion";
 import AboutHero from "@/components/about/AboutHero";
 import Philosophy from "@/components/about/Philosophy";
 import Timeline from "@/components/about/Timeline";
@@ -30,6 +31,7 @@ export default function AboutPage() {
         <Process />
       </main>
       <Footer />
+      <PageMotion />
     </>
   );
 }

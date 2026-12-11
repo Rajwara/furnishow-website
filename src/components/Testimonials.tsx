@@ -29,7 +29,7 @@ export default function Testimonials() {
       <div className="container-x grid gap-12 md:grid-cols-2">
         <div>
           <Eyebrow num="06">Our Stories</Eyebrow>
-          <h2 className="heading mt-3 text-3xl sm:text-4xl">
+          <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">
             Loved in Homes
             <br />
             Around the World.
@@ -38,7 +38,7 @@ export default function Testimonials() {
             Thousands of people have made a Furnishow piece part of their home — here&rsquo;s what a few of them had to say.
           </p>
           <div className="mt-5 flex items-center gap-3">
-            <span className="text-3xl font-semibold tracking-tight">4.9</span>
+            <span data-count className="text-3xl font-semibold tracking-tight">4.9</span>
             <div>
               <Stars />
               <p className="mt-1 text-[9px] text-muted">24,000+ reviews · verified buyers</p>
@@ -54,10 +54,10 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <figure className="relative rounded-2xl bg-white p-7 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+        <figure data-reveal className="relative rounded-2xl bg-white p-7 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
           <Quote className="absolute right-6 top-6 h-7 w-7 text-line" />
           <Stars />
-          <blockquote key={i} className="mt-4 text-[17px] font-medium leading-snug tracking-tight">
+          <blockquote key={i} className="animate-[quoteIn_.7s_cubic-bezier(.2,.8,.2,1)] mt-4 text-[17px] font-medium leading-snug tracking-tight">
             {r.quote}
           </blockquote>
           <figcaption className="mt-8 flex items-center justify-between border-t border-line pt-5">

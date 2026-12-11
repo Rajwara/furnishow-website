@@ -10,6 +10,8 @@ import Testimonials from "@/components/Testimonials";
 import Journal from "@/components/Journal";
 import Cta from "@/components/Cta";
 import Footer from "@/components/Footer";
+import PageMotion from "@/components/motion/PageMotion";
+import Marquee from "@/components/Marquee";
 
 export default function Home() {
   return (
@@ -18,6 +20,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Marquee />
         <BrowseBySpace />
         <Story />
         <Products />
@@ -28,6 +31,7 @@ export default function Home() {
         <Cta />
       </main>
       <Footer />
+      <PageMotion />
     </>
   );
 }

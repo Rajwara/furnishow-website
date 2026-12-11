@@ -16,23 +16,23 @@ export default function Guarantees() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <Eyebrow num="05">Why Furnishow</Eyebrow>
-            <h2 className="heading mt-3 text-3xl sm:text-4xl">
+            <h2 data-split className="heading mt-3 text-3xl sm:text-4xl">
               Buying Furniture
               <br />
               Without the Risk.
             </h2>
           </div>
-          <p className="max-w-[260px] text-[11px] leading-relaxed text-muted">
+          <p data-reveal className="max-w-[260px] text-[11px] leading-relaxed text-muted">
             Big pieces are a big decision. So we take the pressure off: try it at home, keep it for decades, and lean on
             us the whole way.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it, i) => (
-            <div key={it.title} className="flex flex-col rounded-2xl bg-card p-5">
+            <div key={it.title} className="group flex flex-col rounded-2xl bg-card p-5 transition-colors duration-500 hover:bg-white">
               <div className="flex items-start justify-between">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-sand-light text-accent">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-sand-light text-accent transition-transform duration-500 group-hover:rotate-[-12deg] group-hover:scale-110">
                   <it.icon className="h-4 w-4" />
                 </span>
                 <span className="text-[9px] font-semibold text-muted">0{i + 1}</span>
@@ -46,7 +46,7 @@ export default function Guarantees() {
           ))}
         </div>
 
-        <div className="mt-4 flex flex-col gap-5 rounded-2xl bg-ivory px-5 py-4 md:flex-row md:items-center md:justify-between">
+        <div data-reveal className="mt-4 flex flex-col gap-5 rounded-2xl bg-ivory px-5 py-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-sand-light">
               <Star className="h-4 w-4 text-accent" />
