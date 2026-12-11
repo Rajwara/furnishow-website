@@ -12,10 +12,11 @@ const stats = [
 export default function Story() {
   return (
     <section id="story" className="bg-gradient-to-b from-sand-light to-sand-dark py-24">
-      <div className="container-x grid items-center gap-12 md:grid-cols-[300px_1fr] lg:gap-16">
-        <div>
-          <div data-img-reveal className="relative aspect-square overflow-hidden rounded-2xl">
-            <Photo src={images.story} alt="Our workshop interior" sizes="300px" />
+      <div className="container-x grid items-center gap-12 md:grid-cols-[340px_1fr] md:items-stretch lg:gap-16">
+        {/* Image column stretches to the text column's height; the photo fills what the button leaves. */}
+        <div className="flex flex-col">
+          <div data-img-reveal className="relative aspect-square overflow-hidden rounded-2xl md:aspect-auto md:min-h-[320px] md:flex-1">
+            <Photo src={images.story} alt="Our workshop interior" sizes="(min-width:768px) 340px, 100vw" />
             <p className="absolute bottom-3 left-3 right-3 text-[12px] font-medium leading-[14.4px] tracking-[0.24px] text-white drop-shadow">
               Handcrafted in our studio, piece by piece since 2010
             </p>
