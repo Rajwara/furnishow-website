@@ -1,52 +1,102 @@
-import { Check } from "lucide-react";
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import Photo from "../Photo";
-import { Eyebrow } from "../SectionHeading";
+import { revealHeading, runAfterFonts } from "./headingReveal";
 import { aboutImages } from "@/lib/images";
 
 const steps = [
-  { n: "01", label: "Design & Source", title: "It starts with a sketch.", text: "Each collection begins on paper. We then source sustainably harvested timber and premium textiles from trusted partners — choosing every material for how it ages, feels and lasts.", chips: ["Sustainable timber", "Premium textiles"], img: aboutImages.step1, alt: "Floor lamp and side table" },
-  { n: "02", label: "Handcraft & Finish", title: "Built and finished by hand.", text: "Our makers cut, join and hand-finish every piece in our London studio. Before anything leaves, it's inspected against a 40-point quality check — no shortcuts, no exceptions.", chips: ["40-point check", "14-day lead time"], img: aboutImages.step2, alt: "Leather chair in the studio" },
-  { n: "03", label: "White-Glove Delivery", title: "Delivered & placed for you.", text: "Our own team delivers, assembles and places each piece exactly where you want it — then removes every bit of packaging before they leave, so all you do is enjoy it.", chips: ["Free delivery", "In-home assembly"], img: aboutImages.step3, alt: "Blue armchair with cushion" },
+  { n: "01", label: "Design & Source", title: "It starts with a sketch.", text: "Every collection begins on paper, then we choose sustainably harvested timber and premium textiles for how they age, feel and last.", chips: ["Sustainable timber", "Premium textiles"], img: aboutImages.step1, alt: "Floor lamp and side table" },
+  { n: "02", label: "Handcraft & Finish", title: "Built and finished by hand.", text: "Our makers cut, join and hand-finish every piece in small batches — and nothing leaves before passing a 40-point quality check.", chips: ["40-point check", "14-day lead time"], img: aboutImages.step2, alt: "Leather chair in the studio" },
+  { n: "03", label: "White-Glove Delivery", title: "Delivered & placed for you.", text: "Our own team delivers, assembles and places every order exactly where you want it, then takes the packaging away with them.", chips: ["Free delivery", "In-home assembly"], img: aboutImages.step3, alt: "Blue armchair with cushion" },
 ];
 
+/**
+ * Sticky stacked rows: each row pins 20vh from the top and the next slides
+ * over it. As a row gets covered, its image and text card split apart and
+ * tilt back (desktop only).
+ */
 export default function Process() {
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(
+    () =>
+      runAfterFonts(() => {
+        const el = root.current!;
+        revealHeading(el);
+
+        gsap.matchMedia().add("(min-width: 992px)", () => {
+          const $ = (s: string) => el.querySelector(s);
+          gsap.timeline({
+            scrollTrigger: { trigger: $(".proc-in"), start: "20% bottom", end: "60% top", scrub: 0.8 },
+          })
+            .to($(".flow-img.is-1"), { x: -80, y: -80, rotationX: -8, ease: "none", duration: 0.4 }, 0.21)
+            .to($(".flow-txt.is-1"), { x: 80, y: -80, rotationX: 8, ease: "none", duration: 0.4 }, 0.21)
+            .to($(".flow-txt.is-2"), { x: -40, y: -40, rotationX: -8, ease: "none", duration: 0.4 }, 0.61)
+            .to($(".flow-img.is-2"), { x: 40, y: -40, rotationX: 8, ease: "none", duration: 0.4 }, 0.61);
+        });
+      }),
+    [],
+  );
+
   return (
-    <section className="bg-ivory pb-28">
+    <section ref={root} className="bg-ivory pb-40 pt-[60px]">
       <div className="container-x">
-        <div className="text-center">
-          <Eyebrow num="06">How It&rsquo;s Made</Eyebrow>
-          <h2 data-split className="heading mt-4 text-3xl sm:text-4xl">Every Piece, Made by Hand.</h2>
-          <p className="mx-auto mt-4 max-w-md text-[12px] leading-relaxed text-muted">
+        <div className="mx-auto mb-20 max-w-[720px] text-center">
+          <span className="rv-fade eyebrow">
+            <span className="num">06</span>
+            <span className="bar" /> How It&rsquo;s Made
+          </span>
+          <h2 className="rv-letters heading mt-4 text-[38px] sm:text-5xl lg:text-[56px]">Every Piece, Made by Hand.</h2>
+          <p className="rv-lines mx-auto mt-5 max-w-[560px] text-[15px] leading-relaxed text-muted">
             A slower, more considered way of making furniture — from the first sketch to your front door.
           </p>
         </div>
 
-        <div className="mt-14 flex flex-col gap-6">
+        <div className="proc-in flex flex-col gap-[60px]">
           {steps.map((s, i) => {
-            const flip = i % 2 === 1;
+            const flip = i === 1; // row 2: text left, image right
+            const cls = i < 2 ? ` is-${i + 1}` : ""; // last row has no exit animation
+            const image = (
+              <div className={`flow-img${cls} relative h-[360px] origin-top-left overflow-hidden rounded-[22px] bg-[#3a2f27] lg:h-auto`}>
+                <Photo src={s.img} alt={s.alt} sizes="(min-width:992px) 50vw, 100vw" />
+                <span className="absolute left-[18px] top-[18px] flex items-center gap-2 rounded-full bg-ivory px-3.5 py-[7px] text-[12px] font-medium">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Step {s.n}
+                </span>
+              </div>
+            );
+            const text = (
+              <div className={`flow-txt${cls} relative flex flex-col justify-center rounded-3xl border border-line bg-sand p-8 sm:p-[50px]`}>
+                <div className="mb-8 flex items-center gap-4">
+                  <span className="text-[52px] font-semibold leading-none tracking-[-0.04em] text-[#d5b99f]">{s.n}</span>
+                  <span className="h-px w-[60px] bg-ink/15" />
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.14em]">{s.label}</span>
+                </div>
+                <h3 className="heading mb-[18px] text-[32px] lg:text-[42px]">{s.title}</h3>
+                <p className="max-w-[460px] text-[15px] leading-[1.55] text-muted">{s.text}</p>
+                <div className="mt-6 flex flex-wrap gap-2.5 border-t border-ink/10 pt-6">
+                  {s.chips.map((c) => (
+                    <span key={c} className="rounded-full border border-line bg-ivory px-4 py-2 text-[13px]">
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
             return (
-              <div key={s.n} className="grid gap-6 md:grid-cols-2">
-                <div data-img-reveal className={`relative aspect-[4/3] overflow-hidden rounded-2xl ${flip ? "md:order-2" : ""}`}>
-                  <Photo src={s.img} alt={s.alt} sizes="(min-width:768px) 50vw, 100vw" />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-semibold">
-                    ● Step {s.n}
-                  </span>
-                </div>
-                <div data-reveal data-delay="0.15" className="flex flex-col justify-center rounded-2xl bg-sand-light p-8 sm:p-10">
-                  <div className="flex items-center gap-6">
-                    <span className="text-4xl font-light tracking-tight text-accent/70">{s.n}</span>
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-ink/70">{s.label}</span>
-                  </div>
-                  <h3 className="heading mt-6 text-2xl">{s.title}</h3>
-                  <p className="mt-3 max-w-sm text-[12px] leading-relaxed text-muted">{s.text}</p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {s.chips.map((c) => (
-                      <span key={c} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-[10px] font-medium">
-                        <Check className="h-3 w-3 text-accent" /> {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              <div key={s.n} className="flow-row relative grid gap-6 lg:sticky lg:top-[20vh] lg:h-[550px] lg:grid-cols-2 lg:gap-16">
+                {flip ? (
+                  <>
+                    {text}
+                    {image}
+                  </>
+                ) : (
+                  <>
+                    {image}
+                    {text}
+                  </>
+                )}
               </div>
             );
           })}

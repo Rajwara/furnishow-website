@@ -118,3 +118,6 @@ html.lenis { scroll-behavior: auto; }
 
 /* Browse by Space: hidden until its own GSAP timeline reveals it */
 .motion .bs-reveal { visibility: hidden; }
+
+/* About: Promise + Process headings, hidden until their GSAP reveal */
+.motion .rv-fade, .motion .rv-letters, .motion .rv-lines { visibility: hidden; }

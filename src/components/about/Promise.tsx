@@ -1,67 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import { Check, Home, RotateCcw, ShieldCheck, Truck } from "lucide-react";
-import { Eyebrow } from "../SectionHeading";
+import { revealHeading, runAfterFonts } from "./headingReveal";
 
 const promises = [
-  { icon: ShieldCheck, title: "10-Year Warranty", text: "Backed by our craftsmen — no questions on structural faults." },
-  { icon: Truck, title: "Free White-Glove", text: "Delivered, assembled and placed in your home at no cost." },
-  { icon: RotateCcw, title: "30-Day Easy Returns", text: "Changed your mind? Return it within 30 days, hassle-free." },
-  { icon: Home, title: "Sustainable Materials", text: "Responsibly sourced timber and low-impact finishes, always." },
+  { icon: ShieldCheck, title: "10-Year Warranty", text: "Craftsmanship guaranteed on every single piece." },
+  { icon: Truck, title: "Free White-Glove Delivery", text: "Delivered, assembled and placed in your home." },
+  { icon: RotateCcw, title: "30-Day Easy Returns", text: "Changed your mind? Send it back, hassle-free." },
+  { icon: Home, title: "Sustainable Materials", text: "Responsibly sourced timber and low-impact finishes." },
+];
+
+/** Where each seal starts: stacked and shrunk behind the first one. */
+const FROM = [
+  { scale: 0.5, x: "0%" },
+  { scale: 0.6, x: "-105%" },
+  { scale: 0.7, x: "-210%" },
+  { scale: 0.8, x: "-310%" },
 ];
 
 export default function Promise() {
-  const [active, setActive] = useState(promises.length - 1);
-  const [paused, setPaused] = useState(false);
+  const root = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % promises.length), 2600);
-    return () => clearInterval(id);
-  }, [paused]);
+  useEffect(
+    () =>
+      runAfterFonts(() => {
+        const el = root.current!;
+        revealHeading(el);
+
+        // Desktop: seals fan out from behind the first as the row scrolls through.
+        gsap.matchMedia().add("(min-width: 992px)", () => {
+          const seals = gsap.utils.toArray<HTMLElement>(el.querySelectorAll(".seal"));
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: el.querySelector(".seals"), start: "10% bottom", end: "bottom 50%", scrub: 0.8 },
+          });
+          seals.forEach((s, i) => {
+            tl.fromTo(s, FROM[i] ?? FROM[FROM.length - 1], { scale: 1, x: "0%", ease: "none", duration: 1 }, 0);
+          });
+        });
+      }),
+    [],
+  );
+
   return (
-    <section className="bg-ivory pb-24">
-      <div className="container-x text-center">
-        <Eyebrow num="05">Our Promise</Eyebrow>
-        <h2 data-split className="heading mt-4 text-3xl sm:text-4xl">Buy Once, Keep for Life.</h2>
-        <p className="mx-auto mt-4 max-w-md text-[12px] leading-relaxed text-muted">
-          Every piece is made to outlast trends — and we stand behind it long after it reaches your door.
-        </p>
+    <section ref={root} className="bg-ivory pb-[130px] pt-[110px]">
+      <div className="container-x">
+        <div className="mx-auto mb-20 max-w-[720px] text-center">
+          <span className="rv-fade eyebrow">
+            <span className="num">05</span>
+            <span className="bar" /> Our Promise
+          </span>
+          <h2 className="rv-letters heading mt-4 text-[38px] sm:text-5xl lg:text-[56px]">Buy Once, Keep for Life.</h2>
+          <p className="rv-lines mx-auto mt-5 max-w-[560px] text-[15px] leading-relaxed text-muted">
+            Built slowly, by hand, from honest materials — so every piece earns its place in your home for decades.
+          </p>
+        </div>
 
-        <ul onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} data-stagger className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
-          {promises.map((p, i) => {
-            const on = i === active;
-            return (
-              <li key={p.title}>
-                <button
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onClick={() => setActive(i)}
-                  className="group flex w-full flex-col items-center"
-                  aria-pressed={on}
-                >
-                  <span
-                    className={`relative grid place-items-center rounded-full transition-all duration-300 ${
-                      on ? "h-20 w-20 bg-sand-light ring-8 ring-sand/70" : "h-14 w-14 bg-sand/70 ring-4 ring-sand/40"
-                    }`}
-                  >
-                    <p.icon className={`transition-all ${on ? "h-6 w-6 text-accent" : "h-5 w-5 text-muted"}`} strokeWidth={1.6} />
-                    {on && (
-                      <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-accent text-white">
-                        <Check className="h-3 w-3" />
-                      </span>
-                    )}
-                  </span>
-                  <span className={`mt-5 text-[13px] font-semibold transition-colors ${on ? "text-ink" : "text-ink/60"}`}>{p.title}</span>
-                  <span className={`mt-1.5 max-w-[170px] text-[11px] leading-relaxed transition-opacity ${on ? "text-muted opacity-100" : "text-muted opacity-60"}`}>
-                    {p.text}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="seals grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-y-0">
+          {promises.map((p) => (
+            <div key={p.title} className="seal relative flex flex-col items-center bg-ivory px-4 pb-6 pt-2.5 text-center will-change-transform">
+              <div className="relative mb-6 grid h-[116px] w-[116px] place-items-center rounded-full border border-dashed border-ink/20">
+                <div className="grid h-[86px] w-[86px] place-items-center rounded-full border border-line bg-sand text-accent">
+                  <p.icon className="h-[22px] w-[22px]" strokeWidth={1.6} />
+                </div>
+                <span className="absolute right-1.5 top-0.5 grid h-[22px] w-[22px] place-items-center rounded-full bg-accent text-white">
+                  <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                </span>
+              </div>
+              <h3 className="mb-2.5 text-[17px] font-semibold tracking-tight">{p.title}</h3>
+              <p className="max-w-[220px] text-[13px] leading-normal text-muted">{p.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
