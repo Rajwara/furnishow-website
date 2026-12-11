@@ -39,9 +39,9 @@ export const reviewerAvatars: Record<string, string> = {
 
 /** About page images — same rules as above. */
 export const aboutImages = {
-  hero: "",
-  numbers: "",
-  step1: "",
-  step2: "",
-  step3: "",
+  hero: "/images/about-hero.webp",
+  numbers: "/images/about-numbers.webp",
+  step1: "/images/about-step-1.webp",
+  step2: "/images/about-step-2.webp",
+  step3: "/images/about-step-3.webp",
 };

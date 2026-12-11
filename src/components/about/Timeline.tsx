@@ -16,22 +16,22 @@ export default function Timeline() {
       <DustField count={700} opacity={0.6} />
       <div className="container-x relative grid gap-14 md:grid-cols-[1fr_1.4fr]">
         <div className="md:sticky md:top-28 md:self-start">
-          <span className="eyebrow !text-white/60">
+          <span className="eyebrow !text-white">
             <span className="num">03</span>
             <span className="bar" /> Our Story
           </span>
-          <h2 data-split className="heading mt-4 text-3xl sm:text-4xl">
+          <h2 data-split className="t-h2 mt-4 text-white">
             Sixteen Years, One
             <br />
             Obsession.
           </h2>
-          <p className="mt-5 max-w-xs text-[12px] leading-relaxed text-white/70">
+          <p className="mt-5 max-w-sm text-[16px] leading-[1.5] text-offwhite">
             From a single bench in a London garage to 24,000 homes across 40 countries — made the same slow, careful
             way the entire time.
           </p>
           <div className="mt-8 inline-block rounded-xl bg-white/[0.06] px-5 py-4">
-            <p data-count className="text-2xl font-semibold tracking-tight text-[#e2c49d]">24,000+</p>
-            <p className="mt-1 text-[10px] text-white/50">Homes furnished to date</p>
+            <p data-count className="text-[34px] font-bold leading-[1.5] tracking-[-0.05em] text-tan">24,000+</p>
+            <p className="text-[12px] leading-[18px] text-white/50">Homes furnished to date</p>
           </div>
           <Chair3D className="mt-6 hidden h-[340px] w-full max-w-[380px] md:block" />
         </div>
@@ -39,12 +39,12 @@ export default function Timeline() {
         <ol data-stagger className="relative border-l border-white/10">
           <span data-line aria-hidden className="absolute -left-px top-0 h-full w-px origin-top bg-gradient-to-b from-accent via-accent/70 to-transparent" />
           {milestones.map((m) => (
-            <li key={m.year} className="relative grid gap-2 border-b border-white/[0.06] py-8 pl-8 last:border-b-0 sm:grid-cols-[90px_1fr] sm:gap-6">
+            <li key={m.year} className="relative grid gap-2 border-b border-white/[0.06] py-8 pl-8 last:border-b-0 sm:grid-cols-[120px_1fr] sm:gap-6">
               <span className="absolute -left-[4px] top-10 h-2 w-2 rounded-full bg-accent ring-4 ring-accent/20" />
-              <span className="pt-1 text-xl font-semibold tracking-tight text-white/35">{m.year}</span>
+              <span className="text-[34px] font-bold leading-none tracking-[-0.05em] text-white/[0.32]">{m.year}</span>
               <div>
-                <h3 className="text-lg font-semibold tracking-tight">{m.title}</h3>
-                <p className="mt-2 max-w-md text-[12px] leading-relaxed text-white/55">{m.text}</p>
+                <h3 className="font-heading text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-white lg:text-[32px]">{m.title}</h3>
+                <p className="mt-3 max-w-md text-[16px] leading-[1.5] text-white/[0.58]">{m.text}</p>
               </div>
             </li>
           ))}

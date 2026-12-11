@@ -14,17 +14,17 @@ export default function Philosophy() {
         <div className="text-center">
           <Eyebrow num="02">Our Philosophy</Eyebrow>
           <RevealText
-            className="heading mx-auto mt-4 max-w-3xl text-2xl !leading-[1.25] sm:text-[32px]"
+            className="mx-auto mt-4 max-w-[1000px] font-heading text-[28px] font-semibold leading-[1.3] tracking-[-0.03em] text-ink sm:text-[34px] lg:text-[42px]"
             text="We Believe a Home Should Be Built Slowly — From Honest Materials, by Real Hands, To Last Not Seasons but Generations."
           />
         </div>
         <div data-stagger className="mt-14 grid gap-4 md:grid-cols-3">
           {values.map((v, i) => (
             <div key={v.title} className="rounded-2xl bg-card p-6">
-              <span className="text-[10px] font-semibold text-accent">0{i + 1}</span>
+              <span className="text-[14px] font-bold leading-[21px] tracking-[0.06em] text-accent">0{i + 1}</span>
               <span className="mt-3 block h-px w-5 bg-accent/60" />
-              <h3 className="mt-5 text-[15px] font-semibold tracking-tight">{v.title}</h3>
-              <p className="mt-2 text-[12px] leading-relaxed text-muted">{v.text}</p>
+              <h3 className="mt-5 font-heading text-[20px] font-bold leading-[1.2] tracking-[-0.03em] text-ink">{v.title}</h3>
+              <p className="mt-2 text-[14px] leading-[1.5] text-ink">{v.text}</p>
             </div>
           ))}
         </div>

@@ -51,8 +51,8 @@ export default function Promise() {
             <span className="num">05</span>
             <span className="bar" /> Our Promise
           </span>
-          <h2 className="rv-letters heading mt-4 text-[38px] sm:text-5xl lg:text-[56px]">Buy Once, Keep for Life.</h2>
-          <p className="rv-lines mx-auto mt-5 max-w-[560px] text-[15px] leading-relaxed text-muted">
+          <h2 className="rv-letters t-h2 mt-4 text-ink">Buy Once, Keep for Life.</h2>
+          <p className="rv-lines t-body mx-auto mt-5 max-w-[560px]">
             Built slowly, by hand, from honest materials — so every piece earns its place in your home for decades.
           </p>
         </div>
@@ -68,8 +68,8 @@ export default function Promise() {
                   <Check className="h-2.5 w-2.5" strokeWidth={3} />
                 </span>
               </div>
-              <h3 className="mb-2.5 text-[17px] font-semibold tracking-tight">{p.title}</h3>
-              <p className="max-w-[220px] text-[13px] leading-normal text-muted">{p.text}</p>
+              <h3 className="mb-2.5 font-heading text-[18px] font-bold leading-[1.2] tracking-[-0.025em] text-ink">{p.title}</h3>
+              <p className="max-w-[220px] text-[14px] leading-[1.55] text-muted">{p.text}</p>
             </div>
           ))}
         </div>

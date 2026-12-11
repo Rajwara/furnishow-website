@@ -17,6 +17,8 @@
   --color-muted: #8c8782;      /* meta, small labels */
   --color-accent: #9a6843;     /* eyebrows, category numbers, hover */
   --color-star: #e0a33e;
+  --color-tan: #d4baa0;        /* about: watermark / step numbers */
+  --color-offwhite: #f9f6f1;   /* about: text on dark sections */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;

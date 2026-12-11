@@ -1,6 +1,6 @@
-export function Eyebrow({ num, children }: { num?: string; children: React.ReactNode }) {
+export function Eyebrow({ num, children, className = "" }: { num?: string; children: React.ReactNode; className?: string }) {
   return (
-    <span className="eyebrow t-subtitle">
+    <span className={`eyebrow t-subtitle ${className}`}>
       {num && <span className="num">{num}</span>}
       <span className="bar" />
       {children}
