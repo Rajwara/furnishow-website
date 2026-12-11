@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Star, Truck } from "lucide-react";
 import Button from "./Button";
 import Photo from "./Photo";
@@ -41,8 +42,8 @@ export default function Cta() {
             </div>
             <div className="mt-8 flex items-center gap-3">
               <div className="flex -space-x-2">
-                {["#c9a27a", "#8c6a4f", "#e0bf8f"].map((c) => (
-                  <span key={c} className="h-7 w-7 rounded-full border-2 border-ink" style={{ background: c }} />
+                {[images.avatar1, images.avatar2, images.avatar3].map((src) => (
+                  <Image key={src} src={src} alt="" width={28} height={28} className="h-7 w-7 rounded-full border-2 border-ink object-cover" />
                 ))}
               </div>
               <span className="flex gap-0.5">

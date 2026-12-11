@@ -29,7 +29,7 @@ export const posts: Post[] = [
     author: "Elin Hart",
     date: "2026-09-10",
     readMinutes: 6,
-    image: "",
+    image: "/images/blog-1.webp",
     featured: true,
     body: [
       { text: "Scandinavian design has never really gone out of style — and in 2026 it feels more relevant than ever. At its heart it is about making a home that is calm, practical and genuinely comfortable to live in." },
@@ -46,7 +46,7 @@ export const posts: Post[] = [
     author: "Elin Hart",
     date: "2026-09-10",
     readMinutes: 3,
-    image: "",
+    image: "/images/blog-2.webp",
     body: [
       { text: "Well-made furniture is built to last decades — but a little routine care makes all the difference to how it ages." },
       { heading: "Weekly", text: "Dust timber with a soft, dry cloth in the direction of the grain. Vacuum upholstery with a brush attachment and plump cushions to keep their shape." },
@@ -62,7 +62,7 @@ export const posts: Post[] = [
     author: "Arman Reza",
     date: "2026-09-10",
     readMinutes: 5,
-    image: "",
+    image: "/images/blog-3.webp",
     body: [
       { text: "This year's interiors are softer, warmer and more personal than anything we've seen in a decade." },
       { heading: "Curves everywhere", text: "Rounded sofas, arched shelving and pill-shaped tables soften a room and make it feel more welcoming." },
@@ -78,7 +78,7 @@ export const posts: Post[] = [
     author: "James Park",
     date: "2026-09-10",
     readMinutes: 6,
-    image: "",
+    image: "/images/blog-4.webp",
     body: [
       { text: "A small home doesn't have to feel cramped. The secret is choosing fewer, better pieces and giving each one more than one job." },
       { heading: "Raise furniture off the floor", text: "Leggy sofas, wall-mounted shelving and open bases let light and sightlines travel, making the floor feel bigger." },
@@ -93,7 +93,7 @@ export const posts: Post[] = [
     author: "Arman Reza",
     date: "2026-09-10",
     readMinutes: 7,
-    image: "",
+    image: "/images/blog-5.webp",
     body: [
       { text: "Every Furnishow table starts as rough-sawn, sustainably harvested oak — and leaves our studio fourteen days later as something we hope will be passed down." },
       { heading: "Days 1–3: Selecting and milling", text: "Boards are chosen by hand for grain and colour, then acclimatised and milled flat and true." },
@@ -109,7 +109,7 @@ export const posts: Post[] = [
     author: "Elin Hart",
     date: "2026-09-10",
     readMinutes: 4,
-    image: "",
+    image: "/images/blog-6.webp",
     body: [
       { text: "A room can have the perfect layout and still feel flat. Texture is what makes it feel lived-in." },
       { heading: "Mix smooth and rough", text: "Pair a sleek timber sideboard with a nubby bouclé chair, or a linen sofa with a chunky wool rug." },

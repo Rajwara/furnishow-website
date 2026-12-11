@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star } from "lucide-react";
+import Image from "next/image";
 import { Eyebrow } from "./SectionHeading";
+import { reviewerAvatars } from "@/lib/images";
 
 const reviews = [
   { quote: "I am absolutely in love with my Nordic Lounge Chair. It arrived a week early, beautifully packaged, and the craftsmanship shows in every single detail.", name: "Maya Bennett", place: "Austin, Texas", product: "Nordic Lounge Chair" },
@@ -62,9 +64,13 @@ export default function Testimonials() {
           </blockquote>
           <figcaption className="mt-8 flex items-center justify-between border-t border-line pt-5">
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-sand-dark text-[12px] font-semibold">
-                {r.name.split(" ").map((n) => n[0]).join("")}
-              </span>
+              {reviewerAvatars[r.name] ? (
+                <Image src={reviewerAvatars[r.name]} alt={r.name} width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
+              ) : (
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-sand-dark text-[12px] font-semibold">
+                  {r.name.split(" ").map((n) => n[0]).join("")}
+                </span>
+              )}
               <div>
                 <p className="text-[16px] font-bold leading-[19.2px] tracking-[-0.32px]">{r.name}</p>
                 <p className="mt-1 text-[12px] leading-[14.4px] text-muted">{r.place}</p>

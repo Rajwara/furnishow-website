@@ -7,32 +7,34 @@ export const images = {
    * Hero slideshow, in the order they appear. The first shows on load, then
    * each wipes away right-to-left to reveal the next, looping.
    */
-  heroSlides: [
-    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1800&q=80",
-    "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=1800&q=80",
-    "https://images.unsplash.com/photo-1567016432779-094069958ea5?w=1800&q=80",
-    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1800&q=80",
-  ],
-  heroSmall: "",
-  spaceLiving: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1000&q=80",
-  spaceBedroom: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000&q=80",
-  spaceDining: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1000&q=80",
-  spaceOffice: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=1000&q=80",
-  spaceStorage: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=1000&q=80",
-  story: "",
-  product1: "",
-  product2: "",
-  product3: "",
-  product4: "",
-  product5: "",
-  product6: "",
-  product7: "",
-  product8: "",
-  collection: "",
-  cta: "",
-  avatar1: "",
-  avatar2: "",
-  avatar3: "",
+  heroSlides: ["/images/hero-1.webp", "/images/hero-2.webp", "/images/hero-3.webp", "/images/hero-4.webp"],
+  heroSmall: "/images/hero-small.png",
+  spaceLiving: "/images/space-living.webp",
+  spaceBedroom: "/images/space-bedroom.webp",
+  spaceDining: "/images/space-dining.webp",
+  spaceOffice: "/images/space-office.webp",
+  spaceStorage: "/images/space-storage.webp",
+  story: "/images/story.webp",
+  product1: "/images/product-1.webp",
+  product2: "/images/product-2.webp",
+  product3: "/images/product-3.webp",
+  product4: "/images/product-4.webp",
+  product5: "/images/product-5.webp",
+  product6: "/images/product-6.webp",
+  product7: "/images/product-7.webp",
+  product8: "/images/product-8.webp",
+  collection: "/images/collection.webp",
+  cta: "/images/cta.webp",
+  avatar1: "/images/avatar-man-3.png",
+  avatar2: "/images/avatar-man-2.png",
+  avatar3: "/images/avatar-man-4.webp",
+};
+
+/** Testimonial portraits, by reviewer name. */
+export const reviewerAvatars: Record<string, string> = {
+  "Maya Bennett": "/images/avatar-woman-1.webp",
+  "Daniel Okafor": "/images/avatar-man-1.png",
+  "Sofia Lindqvist": "/images/avatar-woman-2.webp",
 };
 
 /** About page images — same rules as above. */
