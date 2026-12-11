@@ -19,6 +19,7 @@
   --color-star: #e0a33e;
   --color-tan: #d4baa0;        /* about: watermark / step numbers */
   --color-offwhite: #f9f6f1;   /* about: text on dark sections */
+  --color-article: #45413c;    /* blog post body text */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;

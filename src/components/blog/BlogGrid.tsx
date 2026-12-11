@@ -49,8 +49,8 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
             role="tab"
             aria-selected={cat === c}
             onClick={() => choose(c)}
-            className={`rounded-full border px-4 py-1.5 text-[11px] font-medium transition-colors ${
-              cat === c ? "border-accent bg-accent text-white" : "border-line bg-card text-ink/70 hover:text-ink"
+            className={`rounded-full border px-5 py-2.5 text-[14px] font-semibold leading-[1.2] transition-colors ${
+              cat === c ? "border-accent bg-accent text-white" : "border-line bg-card text-muted hover:text-ink"
             }`}
           >
             {c}
@@ -65,18 +65,18 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
           ))}
         </div>
       ) : (
-        <p className="py-20 text-center text-sm text-muted">No articles in this category yet.</p>
+        <p className="py-20 text-center text-[16px] leading-[1.5] text-body">No articles in this category yet.</p>
       )}
 
       {pages > 1 && (
         <div className="mt-10 flex justify-center gap-3">
           {page > 0 && (
-            <button onClick={() => goTo(page - 1)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-5 py-2.5 text-[12px] font-semibold hover:bg-white">
+            <button onClick={() => goTo(page - 1)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-5 py-3 t-btn hover:bg-white">
               <ArrowLeft className="h-3.5 w-3.5" /> Previous
             </button>
           )}
           {page < pages - 1 && (
-            <button onClick={() => goTo(page + 1)} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[12px] font-semibold text-white hover:bg-ink-soft">
+            <button onClick={() => goTo(page + 1)} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-3 t-btn text-white hover:bg-ink-soft">
               Next Blog <ArrowRight className="h-3.5 w-3.5" />
             </button>
           )}

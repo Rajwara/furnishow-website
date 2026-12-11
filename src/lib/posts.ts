@@ -178,6 +178,14 @@ export const posts: Post[] = [
   },
 ];
 
+/** Short bios for the "Written by" card on post pages. */
+export const authorBios: Record<string, string> = {
+  "Elin Hart": "Interior stylist at Furnishow, writing about calm, liveable rooms and the Scandinavian ideas behind them.",
+  "Arman Reza": "Our head of design, tracking the materials, colours and shapes that will shape homes in the year ahead.",
+  "James Park": "Studio maker and care specialist — he shares how to keep solid wood and natural fabrics looking their best.",
+  "Sofia Reyes": "Writes about small homes and big ideas, helping readers make every square metre feel considered.",
+};
+
 export const featuredPost = posts.find((p) => p.featured) ?? posts[0];
 export const latestPosts = posts.filter((p) => p !== featuredPost);
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
