@@ -115,3 +115,6 @@ html.lenis { scroll-behavior: auto; }
   .hs-stage, .hs-card { opacity: 1 !important; transform: none !important; animation: none !important; }
   .hs-layer { animation: none !important; }
 }
+
+/* Browse by Space: hidden until its own GSAP timeline reveals it */
+.motion .bs-reveal { visibility: hidden; }

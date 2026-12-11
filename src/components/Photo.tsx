@@ -23,7 +23,7 @@ export default function Photo({ src, alt, className = "", sizes = "100vw", prior
         fill
         sizes={sizes}
         priority={priority}
-        className={`object-cover ${className}`}
+        className={`bg-[#e9dccb] object-cover ${className}`}
       />
     );
   }
