@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
 import DesignedBeyondTrends from "@/components/test/DesignedBeyondTrends";
+import IdeasIntoSpaces from "@/components/test/IdeasIntoSpaces";
 
 /** Scratch page for trying out sections before they go on a real page. */
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function TestPage() {
       <Navbar />
       <main>
         <DesignedBeyondTrends />
+        <IdeasIntoSpaces />
       </main>
       <Footer />
       <PageMotion />
