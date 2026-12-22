@@ -20,7 +20,7 @@ const office: Space = { n: "05", name: "Home Office", desc: "Desks, task chairs 
 
 /** Whole card is the hover target: photo zooms, name turns accent, underline draws. */
 const SpaceCard = ({ s }: { s: Space }) => (
-  <Link href="/#products" className="group block" data-cursor="view">
+  <Link href="/shop" className="group block" data-cursor="view">
     <span className="relative block overflow-hidden rounded-[20px] [transform:translateZ(0)]">
       <span className={`relative block w-full max-md:max-h-[420px] ${s.h} transition-transform duration-500 ease-[cubic-bezier(.5,1,.89,1)] group-hover:scale-105`}>
         <Photo src={s.img} alt={s.name} sizes="(min-width:768px) 33vw, 100vw" />

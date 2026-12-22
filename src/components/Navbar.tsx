@@ -8,7 +8,19 @@ import Logo from "./Logo";
 import Button from "./Button";
 
 const links = [
-  { label: "Shop", href: "/#products", dropdown: ["Living Room", "Bedroom", "Dining", "Home Office", "Storage"] },
+  {
+    label: "Shop",
+    href: "/shop",
+    dropdown: [
+      ["All products", "/shop"],
+      ["Sofas", "/shop?category=sofa-sets"],
+      ["Arm Chairs", "/shop?category=arm-chairs"],
+      ["Beds", "/shop?category=beds"],
+      ["Dining Tables", "/shop?category=dining-tables"],
+      ["Coffee Tables", "/shop?category=coffee-tables"],
+      ["Credenzas", "/shop?category=credenza"],
+    ],
+  },
   { label: "Lookbook", href: "/#collections" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
@@ -52,9 +64,9 @@ export default function Navbar() {
               {l.dropdown && (
                 <div className="invisible absolute left-1/2 top-full w-44 -translate-x-1/2 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
                   <ul className="rounded-xl border border-line bg-white p-2 shadow-lg">
-                    {l.dropdown.map((d) => (
+                    {l.dropdown.map(([d, href]) => (
                       <li key={d}>
-                        <Link href="/#spaces" className="block rounded-lg px-3 py-2 text-[13px] hover:bg-cream">
+                        <Link href={href} className="block rounded-lg px-3 py-2 text-[13px] hover:bg-cream">
                           {d}
                         </Link>
                       </li>
@@ -75,7 +87,7 @@ export default function Navbar() {
               2
             </span>
           </button>
-          <Button href="/#products" className="hidden sm:inline-flex">Shop Now</Button>
+          <Button href="/shop" className="hidden sm:inline-flex">Shop Now</Button>
           <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

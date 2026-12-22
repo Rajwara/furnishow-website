@@ -53,7 +53,7 @@ export default function Collections() {
                       <div className="max-w-sm">
                         <p className="t-body">{c.desc}</p>
                         <div className="mt-5 flex items-center gap-4">
-                          <Button href="/#products">Explore Collection</Button>
+                          <Button href="/shop">Explore Collection</Button>
                           <span className="text-[13.5px] leading-[16.2px] text-ink">
                             <b className="font-bold">{c.count}</b> pieces · from <b className="font-bold">{c.from}</b>
                           </span>

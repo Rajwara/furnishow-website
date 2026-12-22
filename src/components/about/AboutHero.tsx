@@ -24,7 +24,7 @@ export default function AboutHero() {
             countries.
           </p>
           <div data-reveal data-delay="0.75" className="mt-7 flex flex-wrap gap-3">
-            <Button href="/#products">Shop the Collection</Button>
+            <Button href="/shop">Shop the Collection</Button>
             <Button href="/#contact" variant="outline">Book a Consultation</Button>
           </div>
           <dl data-stagger className="mt-10 flex flex-wrap gap-x-12 gap-y-6 border-t border-line pt-6">

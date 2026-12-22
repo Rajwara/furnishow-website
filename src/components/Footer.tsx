@@ -10,7 +10,7 @@ const perks = [
 ];
 
 const cols = [
-  { title: "Shop", links: [["All Products", "/#products"], ["Living Room", "/#spaces"], ["Bedroom", "/#spaces"], ["Dining Room", "/#spaces"], ["Storage", "/#spaces"]] },
+  { title: "Shop", links: [["All Products", "/shop"], ["Sofas", "/shop?category=sofa-sets"], ["Beds", "/shop?category=beds"], ["Dining Tables", "/shop?category=dining-tables"], ["Credenzas", "/shop?category=credenza"]] },
   { title: "Company", links: [["Home", "/"], ["About Us", "/about"], ["Contact Us", "#contact"], ["Blog", "/blog"]] },
   { title: "Utility Pages", links: [["Password Protected", "#"], ["Page Not Found", "#"], ["Style Guide", "#"], ["Changelog", "#"], ["Licenses", "#"]] },
 ];
