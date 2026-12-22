@@ -21,7 +21,7 @@ export default function Story() {
               Handcrafted in our studio, piece by piece since 2010
             </p>
           </div>
-          <Button href="/about" className="mt-2 w-full justify-center py-3.5">Discover Our Story</Button>
+          <Button href="/about" className="mt-2 w-full">Discover Our Story</Button>
         </div>
 
         <div>

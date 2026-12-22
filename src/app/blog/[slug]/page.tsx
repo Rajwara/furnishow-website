@@ -97,7 +97,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   </div>
                   <p className="text-[12px] leading-[1.5] text-body">{post.readMinutes} min read</p>
                 </div>
-                <Button href="/blog" className="mt-6 w-full justify-center">All articles</Button>
+                <Button href="/blog" className="mt-6 w-full">All articles</Button>
               </div>
             </aside>
           </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { buttonClass, ButtonInner } from "@/components/Button";
 import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -54,8 +54,8 @@ export default function BlogPage() {
                 <p className="t-body mt-5">{f.excerpt}</p>
                 <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
                   <Author name={f.author} sub={formatDate(f.date, "long")} nameClass="text-[14px] font-bold leading-[1.2] text-ink" subClass="text-[12px] leading-[1.5] text-ink-2" />
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-3 t-btn text-white">
-                    Read Blog <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span className={buttonClass()}>
+                    <ButtonInner>Read Blog</ButtonInner>
                   </span>
                 </div>
               </div>

@@ -90,8 +90,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </ul>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="#contact" className="justify-center px-7 py-4">Enquire about this piece</Button>
-                <Button href="/shop" variant="outline" className="justify-center px-7 py-4">Continue shopping</Button>
+                <Button href="#contact">Enquire about this piece</Button>
+                <Button href="/shop" variant="outline">Continue shopping</Button>
               </div>
               <p className="mt-3 text-[12px] text-body">SKU: {p.sku}</p>
 

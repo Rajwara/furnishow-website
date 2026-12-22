@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { buttonClass, ButtonInner } from "../Button";
 import PostCard from "./PostCard";
 import { categories, type Category, type Post } from "@/lib/posts";
 
@@ -71,13 +71,13 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
       {pages > 1 && (
         <div className="mt-10 flex justify-center gap-3">
           {page > 0 && (
-            <button onClick={() => goTo(page - 1)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-5 py-3 t-btn hover:bg-white">
-              <ArrowLeft className="h-3.5 w-3.5" /> Previous
+            <button onClick={() => goTo(page - 1)} className={buttonClass("outline")}>
+              <ButtonInner>Previous</ButtonInner>
             </button>
           )}
           {page < pages - 1 && (
-            <button onClick={() => goTo(page + 1)} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-3 t-btn text-white hover:bg-ink-soft">
-              Next Blog <ArrowRight className="h-3.5 w-3.5" />
+            <button onClick={() => goTo(page + 1)} className={buttonClass()}>
+              <ButtonInner>Next Blog</ButtonInner>
             </button>
           )}
         </div>

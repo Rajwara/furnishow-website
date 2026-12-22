@@ -1,37 +1,51 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 type Variant = "dark" | "light" | "outline-dark" | "outline";
 
-const styles: Record<Variant, string> = {
-  dark: "bg-ink text-white hover:bg-ink-soft",
-  light: "bg-white text-ink hover:bg-cream",
-  "outline-dark": "border border-white/20 text-white hover:bg-white/10",
-  outline: "border border-line bg-white/60 text-ink hover:bg-white",
-};
+/** Class names for the site button, for elements that can't use <Button> (e.g. a <button>). */
+export const buttonClass = (variant: Variant = "dark") => `btn-touch${variant === "dark" ? "" : ` btn-touch--${variant}`}`;
 
+/** The dot that floods the button on hover. Put it after the label. */
+export const ButtonInner = ({ children }: { children: React.ReactNode }) => (
+  <>
+    <span className="bt-text">{children}</span>
+    <span className="bt-dot" aria-hidden="true" />
+  </>
+);
+
+/**
+ * Site-wide button: a pill whose small dot grows to fill it on hover.
+ * Same-page "#..." links stay plain anchors so the smooth scroller handles them.
+ */
 export default function Button({
   href = "#",
   children,
   variant = "dark",
   className = "",
-  arrow = true,
   ...rest
 }: {
   href?: string;
   children: React.ReactNode;
   variant?: Variant;
   className?: string;
+  /** @deprecated kept so older calls still compile; the dot replaces the arrow. */
   arrow?: boolean;
 } & Omit<React.ComponentProps<typeof Link>, "href" | "className" | "children">) {
+  const { arrow: _arrow, ...props } = rest as typeof rest & { arrow?: boolean };
+  void _arrow;
+  const cls = `${buttonClass(variant)} ${className}`;
+  if (href.startsWith("#")) {
+    const { prefetch: _p, replace: _r, scroll: _s, ...aProps } = props as Record<string, unknown>;
+    void _p; void _r; void _s;
+    return (
+      <a {...(aProps as React.AnchorHTMLAttributes<HTMLAnchorElement>)} href={href} className={cls}>
+        <ButtonInner>{children}</ButtonInner>
+      </a>
+    );
+  }
   return (
-    <Link
-      {...rest}
-      href={href}
-      className={`group/btn inline-flex items-center gap-1.5 rounded-full px-5 py-3 t-btn transition-colors ${styles[variant]} ${className}`}
-    >
-      {children}
-      {arrow && <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" strokeWidth={2.25} />}
+    <Link {...props} href={href} className={cls}>
+      <ButtonInner>{children}</ButtonInner>
     </Link>
   );
 }
