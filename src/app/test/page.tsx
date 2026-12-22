@@ -6,6 +6,8 @@ import PageMotion from "@/components/motion/PageMotion";
 import DesignedBeyondTrends from "@/components/test/DesignedBeyondTrends";
 import IdeasIntoSpaces from "@/components/test/IdeasIntoSpaces";
 import MarqueeHero from "@/components/test/MarqueeHero";
+import OurProcess from "@/components/test/OurProcess";
+import JournalContact from "@/components/test/JournalContact";
 
 /** Scratch page for trying out sections before they go on a real page. */
 export const metadata: Metadata = {
@@ -22,6 +24,8 @@ export default function TestPage() {
         <DesignedBeyondTrends />
         <IdeasIntoSpaces />
         <MarqueeHero />
+        <OurProcess />
+        <JournalContact />
       </main>
       <Footer />
       <PageMotion />
