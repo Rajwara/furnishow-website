@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
 import DesignedBeyondTrends from "@/components/test/DesignedBeyondTrends";
 import IdeasIntoSpaces from "@/components/test/IdeasIntoSpaces";
+import MarqueeHero from "@/components/test/MarqueeHero";
 
 /** Scratch page for trying out sections before they go on a real page. */
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function TestPage() {
       <main>
         <DesignedBeyondTrends />
         <IdeasIntoSpaces />
+        <MarqueeHero />
       </main>
       <Footer />
       <PageMotion />
