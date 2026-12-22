@@ -41,7 +41,7 @@ export default function Process() {
   );
 
   return (
-    <section ref={root} className="bg-ivory pb-40 pt-[60px]">
+    <section id="process" ref={root} className="bg-ivory pb-40 pt-[60px]">
       <div className="container-x">
         <div className="mx-auto mb-20 max-w-[720px] text-center">
           <span className="rv-fade eyebrow">

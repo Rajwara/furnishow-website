@@ -7,7 +7,8 @@ import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
 import Photo from "@/components/Photo";
 import Author from "@/components/blog/Author";
-import BlogGrid from "@/components/blog/BlogGrid";
+import BlogGrid, { BlogGridFromUrl } from "@/components/blog/BlogGrid";
+import { Suspense } from "react";
 import DustField from "@/components/motion/DustField";
 import { featuredPost as f, formatDate, latestPosts } from "@/lib/posts";
 
@@ -62,7 +63,9 @@ export default function BlogPage() {
             </Link>
 
             <div className="mt-16">
-              <BlogGrid posts={latestPosts} />
+              <Suspense fallback={<BlogGrid posts={latestPosts} />}>
+                <BlogGridFromUrl posts={latestPosts} />
+              </Suspense>
             </div>
           </div>
         </section>

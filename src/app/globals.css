@@ -236,3 +236,13 @@ html.lenis { scroll-behavior: auto; }
     .btn-touch, .btn-touch > .bt-dot::before, .btn-touch > .bt-dot::after { transition-duration: 0.01s; }
   }
 }
+
+/* Mega menu: items rise in one after another when a panel opens */
+@keyframes megaIn { from { opacity: 0; transform: translateY(12px); } }
+@keyframes megaFade { from { opacity: 0; } }
+[data-mega="open"] [data-mega-item] { animation: megaIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+[data-mega="open"] [data-mega-item]:nth-child(2) { animation-delay: 0.04s; }
+[data-mega="open"] [data-mega-item]:nth-child(3) { animation-delay: 0.08s; }
+[data-mega="open"] [data-mega-item]:nth-child(4) { animation-delay: 0.12s; }
+[data-mega="open"] [data-mega-item]:nth-child(5) { animation-delay: 0.16s; }
+@media (prefers-reduced-motion: reduce) { [data-mega="open"] [data-mega-item] { animation: none; } }

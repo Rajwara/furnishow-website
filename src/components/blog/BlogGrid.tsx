@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import { buttonClass, ButtonInner } from "../Button";
 import PostCard from "./PostCard";
@@ -8,8 +9,17 @@ import { categories, type Category, type Post } from "@/lib/posts";
 
 const PER_PAGE = 6;
 
-export default function BlogGrid({ posts }: { posts: Post[] }) {
-  const [cat, setCat] = useState<Category | "All">("All");
+export const blogCategorySlug = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/** Opens on the category in ?category= (e.g. /blog?category=care-guides), so menu links land filtered. */
+export function BlogGridFromUrl({ posts }: { posts: Post[] }) {
+  const slug = useSearchParams().get("category");
+  const initial = categories.find((c) => blogCategorySlug(c) === slug) ?? "All";
+  return <BlogGrid key={initial} posts={posts} initial={initial} />;
+}
+
+export default function BlogGrid({ posts, initial = "All" }: { posts: Post[]; initial?: Category | "All" }) {
+  const [cat, setCat] = useState<Category | "All">(initial);
   const [page, setPage] = useState(0);
   const gridRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);

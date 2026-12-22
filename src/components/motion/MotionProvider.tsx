@@ -160,6 +160,13 @@ export function startPageAnimations(root: HTMLElement) {
       cleanupHover = setupAnimations(root);
     });
     ScrollTrigger.refresh();
+    // Arriving with a #section in the address (e.g. /about#process from the menu):
+    // jump there once the layout has settled.
+    const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+    if (target) {
+      if (lenisStore.current) lenisStore.current.scrollTo(target, { offset: -80, immediate: true, force: true });
+      else target.scrollIntoView();
+    }
   });
   return () => {
     cancelled = true;

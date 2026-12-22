@@ -12,7 +12,7 @@ import DustField from "../motion/DustField";
 
 export default function Timeline() {
   return (
-    <section className="relative overflow-hidden bg-ink py-24 text-white">
+    <section id="story" className="relative overflow-hidden bg-ink py-24 text-white">
       <DustField count={700} opacity={0.6} />
       <div className="container-x relative grid gap-14 md:grid-cols-[1fr_1.4fr]">
         <div className="md:sticky md:top-28 md:self-start">

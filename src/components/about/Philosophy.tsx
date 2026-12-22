@@ -9,7 +9,7 @@ const values = [
 
 export default function Philosophy() {
   return (
-    <section className="bg-sand py-24">
+    <section id="philosophy" className="bg-sand py-24">
       <div className="container-x">
         <div className="text-center">
           <Eyebrow num="02">Our Philosophy</Eyebrow>
