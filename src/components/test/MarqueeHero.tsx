@@ -55,9 +55,9 @@ export default function MarqueeHero() {
       <div className={s.head}>
         <p className={s.label}>
           <span className={s.dot} aria-hidden="true" />
-          Home - About us
+          Home - Lighting
         </p>
-        <h2 className={s.title}>Your Main Headline Goes Here Across Three Lines of Text</h2>
+        <h2 className={s.title}>Handcrafted Lighting That Shapes How Every Room Feels After Dark</h2>
       </div>
 
       <div ref={marqueeRef} className={s.marquee}>
