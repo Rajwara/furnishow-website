@@ -1,0 +1,45 @@
+/* "DESIGNED ( ) BEYOND TRENDS" animated heading — ported from designed-beyond-trends-heading.html */
+.wrap {
+  --bg: #fffcef;
+  --ink: #141414;
+  --line: #d9d6c8;
+  --img-size: 1.15em; /* image size relative to heading font-size */
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
+}
+
+.aboutHead {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 110px) clamp(20px, 3vw, 40px) 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Eyebrow */
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; margin-bottom: 18px; }
+.eyebrow svg { width: 16px; height: 16px; animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Heading */
+.dbt { margin: 0; font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 8.4vw, 92px); line-height: 1.02; letter-spacing: -.01em; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .18em; overflow: hidden; padding-bottom: .04em; }
+.w { display: inline-block; transform: translateY(105%); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.row:nth-child(2) .w { transition-delay: .12s; }
+.in .w { transform: none; }
+
+/* Image slot between the brackets */
+.slot { display: inline-flex; align-items: center; justify-content: center; width: calc(var(--img-size) * 1.25); height: var(--img-size); perspective: 600px; }
+.slot img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  filter: drop-shadow(0 .04em .05em rgba(60, 40, 20, .18));
+  transform-origin: 50% 50%; backface-visibility: hidden;
+  transform: scale(.4); opacity: 0;
+  transition: transform .9s .25s cubic-bezier(.2, .8, .2, 1), opacity .6s .25s;
+}
+.in .slot img { transform: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .w, .slot img { transition: none; transform: none; opacity: 1; }
+  .eyebrow svg { animation: none; }
+}
