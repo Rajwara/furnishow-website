@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import TouchButton from "./TouchButton";
 import { Lora } from "next/font/google";
 import s from "./JournalContact.module.css";
 
@@ -67,7 +67,7 @@ export default function JournalContact() {
                 &amp; <span className={s.accent}>Inspiration</span>
               </h2>
             </div>
-            <Link className={`${s.allLink} ${s.dotAfter}`} href="/blog">All journal entries</Link>
+            <TouchButton href="/blog" className={s.allLink}>All journal entries</TouchButton>
           </div>
 
           <div className={s.grid}>
@@ -94,7 +94,7 @@ export default function JournalContact() {
       </section>
 
       {/* ENQUIRY */}
-      <section className={s.enquiry} aria-labelledby="sx-enquiry-title">
+      <section id="enquiry" className={s.enquiry} aria-labelledby="sx-enquiry-title">
         <Image className={s.scene} src={IMG.scene} alt="" fill sizes="100vw" />
         <div className={s.shade} />
         <div className={`${s.panel} ${s.reveal}`}>

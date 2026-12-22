@@ -8,6 +8,7 @@ import IdeasIntoSpaces from "@/components/test/IdeasIntoSpaces";
 import MarqueeHero from "@/components/test/MarqueeHero";
 import OurProcess from "@/components/test/OurProcess";
 import JournalContact from "@/components/test/JournalContact";
+import { TouchButtonStrip } from "@/components/test/TouchButton";
 
 /** Scratch page for trying out sections before they go on a real page. */
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function TestPage() {
         <MarqueeHero />
         <OurProcess />
         <JournalContact />
+        <TouchButtonStrip />
       </main>
       <Footer />
       <PageMotion />
