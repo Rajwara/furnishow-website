@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import Button from "./Button";
+import ArrowButton from "./ArrowButton";
 import Photo from "./Photo";
-import { Eyebrow } from "./SectionHeading";
+import SubHeading from "./SubHeading";
 import { featuredPost, formatDate, latestPosts } from "@/lib/posts";
 
 const featured = featuredPost;
@@ -12,12 +12,14 @@ export default function Journal() {
   return (
     <section id="journal" className="bg-ivory pb-24">
       <div className="container-x">
-        <div className="flex items-end justify-between gap-6">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <Eyebrow num="07">From the Journal</Eyebrow>
-            <h2 data-split className="t-h2 mt-3.5">Stories &amp; Inspiration</h2>
+            <SubHeading>From the Journal</SubHeading>
+            <h2 data-split className="t-h2 mt-3.5 uppercase tracking-[-0.05em]">Stories &amp; Inspiration</h2>
           </div>
-          <Button href="/blog">View All Articles</Button>
+          <ArrowButton href="/blog" className="self-start sm:self-auto">
+            View All Articles
+          </ArrowButton>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -29,7 +31,7 @@ export default function Journal() {
                 <span className="rounded-full bg-white/15 px-3 py-1.5 text-[12px] font-medium uppercase leading-[14.4px] tracking-[0.48px] backdrop-blur">
                   {featured.category}
                 </span>
-                <h3 className="mt-3 font-heading text-[length:var(--heading-3)] font-bold leading-[1.1] tracking-[-1.12px]">
+                <h3 className="mt-3 font-heading text-[length:var(--heading-3)] font-bold uppercase leading-[1.1] tracking-[-0.04em]">
                   {featured.title}
                 </h3>
                 <p className="mt-3 text-[16px] leading-6 text-white/[0.88]">{featured.excerpt}</p>
@@ -53,8 +55,8 @@ export default function Journal() {
                   <Photo src={p.image} alt={p.title} sizes="144px" className="transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <div>
-                  <span className="text-[12px] font-semibold uppercase leading-[14.4px] tracking-[0.96px] text-accent">{p.category}</span>
-                  <h3 className="mt-1.5 font-heading text-[length:var(--heading-4)] font-bold leading-[1.2] tracking-[-0.72px] group-hover:underline">{p.title}</h3>
+                  <span className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-accent">{p.category}</span>
+                  <h3 className="mt-1.5 font-heading text-[length:var(--heading-4)] font-bold leading-[1.2] tracking-[-0.03em] group-hover:underline">{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-[16.8px] text-muted">{formatDate(p.date)} · {p.readMinutes} min read</p>
                 </div>
               </Link>

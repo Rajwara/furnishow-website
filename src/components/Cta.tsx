@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Star, Truck } from "lucide-react";
-import Button from "./Button";
+import ArrowButton from "./ArrowButton";
+import SubHeading from "./SubHeading";
 import Photo from "./Photo";
 import { images } from "@/lib/images";
 import DustField from "./motion/DustField";
@@ -17,17 +18,15 @@ export default function Cta() {
             <div className="absolute bottom-4 right-4 flex items-center gap-3 rounded-xl bg-white/90 px-4 py-2.5 text-ink backdrop-blur">
               <Truck className="h-4 w-4" />
               <div>
-                <p className="text-[14px] font-bold leading-[21px] tracking-[-0.28px]">Free Delivery</p>
-                <p className="text-[12px] leading-[18px] text-ink">On every order over $999</p>
+                <p className="text-[14px] font-bold leading-[21px] tracking-[-0.28px]">White-Glove Delivery</p>
+                <p className="text-[12px] leading-[18px] text-ink">Delivered &amp; set up in 3–6 weeks</p>
               </div>
             </div>
           </div>
 
           <div className="relative max-w-lg p-8 sm:p-12">
-            <span className="eyebrow t-subtitle !text-white">
-              <span className="bar" /> Get Started
-            </span>
-            <h2 data-split className="t-h2 mt-4 text-white">
+            <SubHeading className="!text-white">Get Started</SubHeading>
+            <h2 data-split className="t-h2 mt-4 uppercase tracking-[-0.05em] text-white">
               Transform
               <br />
               Your Space.
@@ -37,16 +36,20 @@ export default function Cta() {
               generations.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/shop" variant="light">Shop Collection</Button>
-              <Button href="/shop" variant="outline-dark">Browse New Arrivals</Button>
+              <ArrowButton href="/shop" light>
+                Shop Collection
+              </ArrowButton>
+              <ArrowButton href="/#collections" light>
+                Browse Collections
+              </ArrowButton>
             </div>
-            <div className="mt-8 flex items-center gap-3">
-              <div className="flex -space-x-2">
+            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <div className="flex shrink-0 -space-x-2">
                 {[images.avatar1, images.avatar2, images.avatar3].map((src) => (
                   <Image key={src} src={src} alt="" width={28} height={28} className="h-7 w-7 rounded-full border-2 border-ink object-cover" />
                 ))}
               </div>
-              <span className="flex gap-0.5">
+              <span className="flex shrink-0 gap-0.5">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-3 w-3 fill-star text-star" />
                 ))}
