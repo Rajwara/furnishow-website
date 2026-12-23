@@ -26,19 +26,22 @@ export default function HeroSlider({
   full,
   priority,
   offset,
+  edge,
 }: {
   slides: Slide[];
   label: string;
   full?: boolean;
   priority?: boolean;
   offset?: string;
+  /** Distance of the caption and arrows from each side, e.g. to match the site's page width. */
+  edge?: string;
 }) {
   const [st, setSt] = useState({ n: 0, old: -1, first: true });
   const go = (t: number) => setSt((c) => ({ n: (t + slides.length) % slides.length, old: c.n, first: false }));
   return (
     <section
       className={cx(s.show, full && s.full, promoFonts)}
-      style={offset ? ({ "--show-offset": offset } as React.CSSProperties) : undefined}
+      style={{ ...(offset && { "--show-offset": offset }), ...(edge && { "--edge": edge }) } as React.CSSProperties}
       aria-label={label}
     >
       {slides.map((sl, i) => (

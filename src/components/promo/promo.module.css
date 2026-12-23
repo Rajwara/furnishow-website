@@ -29,14 +29,16 @@
 .sl::before { content: ""; position: absolute; inset: 0 0 auto; height: 140px; background: linear-gradient(#0006, transparent); z-index: 1; pointer-events: none; }
 .sl::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #000a); pointer-events: none; }
 .h { font: 400 clamp(44px, 5.1vw, 78px)/1 var(--head); letter-spacing: -.01em; text-transform: uppercase; }
-.cap { position: absolute; z-index: 3; left: var(--gut); bottom: 32px; max-width: min(820px, calc(100% - 2 * var(--gut))); }
+/* --edge lines the caption and arrows up with the page layout; by default they sit --gut from the screen edge */
+.cap { position: absolute; z-index: 3; left: var(--edge, var(--gut)); bottom: 32px; max-width: min(820px, calc(100% - 2 * var(--edge, var(--gut)))); }
 .cap .h { padding-top: .08em; clip-path: inset(0 0 100% 0); transform: translateY(100%); transition: none; }
 .sl.on .cap .h { clip-path: inset(0 0 -5% 0); transform: none; transition: clip-path .4s ease-out .6s, transform .4s ease-out .6s; }
 .cap p { display: flex; gap: 8px; margin-top: 28px; opacity: 0; }
 .sl.on .cap p { opacity: 1; transition: opacity .4s ease-out .9s; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border-radius: 3px; font-weight: 500; background: #fff; color: #111114; text-decoration: none; transition: opacity .3s; }
 .btn:hover { opacity: .82; }
-.ctl { position: absolute; z-index: 4; right: 22px; bottom: 32px; display: flex; align-items: center; height: 46px; font-weight: 500; font-variant-numeric: tabular-nums; }
+/* arrow buttons have 12px of space around the icon, so the icon edge meets --edge */
+.ctl { position: absolute; z-index: 4; right: calc(var(--edge, 34px) - 12px); bottom: 32px; display: flex; align-items: center; height: 46px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ctl i { display: block; width: 100px; height: 1px; background: #fff6; margin: 0 14px 0 16px; }
 .ctl i::after { content: ""; display: block; height: 1px; background: #fff; width: 0; }
 .ctl.run i::after { animation: bar 6s linear forwards; }
@@ -45,7 +47,7 @@
 .ctl button { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
 .ctl s { text-decoration: none; opacity: .6; }
 .ic { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
-@media (max-width: 800px) { .cap { bottom: 92px; } .ctl { left: var(--gut); right: 10px; } .ctl i { flex: 1; } }
+@media (max-width: 800px) { .cap { bottom: 92px; } .ctl { left: var(--edge, var(--gut)); right: calc(var(--edge, 22px) - 12px); } .ctl i { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .show *, .show *::before, .show *::after { animation: none !important; transition: none !important; } }
 
 /* Rotating announcement bar: one message at a time, the next rises in from below. */
@@ -54,7 +56,7 @@
   opacity: 0; transform: translateY(100%); transition: transform .6s var(--ease), opacity .6s var(--ease); }
 .msg.cur { opacity: 1; transform: none; }
 .msg.prev { transform: translateY(-100%); }
-.note { gap: 6px; font: 400 14px/21px var(--font-inter), sans-serif; text-transform: none; letter-spacing: 0; }
+.note { gap: 8px; } /* same font as the sale message; only the icon gap differs */
 .note svg { width: 12px; height: 12px; }
-@media (max-width: 800px) { .note { font-size: 12.5px; line-height: 1.3; } .msg { gap: 10px; } }
+@media (max-width: 800px) { .msg { gap: 10px; font-size: 11px; line-height: 1.25; letter-spacing: .01em; } .note svg { display: none; } }
 @media (prefers-reduced-motion: reduce) { .msg { transition: none; } }
