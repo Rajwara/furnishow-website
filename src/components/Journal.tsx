@@ -23,7 +23,9 @@ export default function Journal() {
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <Link data-img-reveal href={`/blog/${featured.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/10]">
+          <Link data-img-reveal href={`/blog/${featured.slug}`} className="group relative block overflow-hidden rounded-2xl">
+            {/* sets the card's minimum height; the card grows if the post list beside it is taller */}
+            <span aria-hidden className="block aspect-[4/3] sm:aspect-[16/10]" />
             <Photo src={featured.image} alt={featured.title} className="transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
@@ -48,13 +50,14 @@ export default function Journal() {
             </div>
           </Link>
 
-          <div data-stagger className="flex flex-col gap-5">
+          {/* on large screens the three posts share the featured card's height equally */}
+          <div data-stagger className="flex flex-col gap-5 lg:grid lg:grid-rows-3">
             {posts.map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}`} className="group flex items-center gap-4">
-                <div className="relative aspect-[4/3] w-36 shrink-0 overflow-hidden rounded-xl">
-                  <Photo src={p.image} alt={p.title} sizes="144px" className="transition-transform duration-700 group-hover:scale-105" />
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="group flex items-center gap-4 lg:items-stretch lg:gap-5">
+                <div className="relative aspect-[4/3] w-36 shrink-0 overflow-hidden rounded-xl lg:aspect-auto lg:h-full lg:w-[42%] lg:max-w-[240px]">
+                  <Photo src={p.image} alt={p.title} sizes="(min-width:1024px) 240px, 144px" className="transition-transform duration-700 group-hover:scale-105" />
                 </div>
-                <div>
+                <div className="lg:flex lg:flex-col lg:justify-center">
                   <span className="text-[13px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-accent">{p.category}</span>
                   <h3 className="mt-1.5 font-heading text-[length:var(--heading-4)] font-bold leading-[1.2] tracking-[-0.03em] group-hover:underline">{p.title}</h3>
                   <p className="mt-2 text-[14px] leading-[16.8px] text-muted">{formatDate(p.date)} · {p.readMinutes} min read</p>
