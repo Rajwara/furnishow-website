@@ -144,6 +144,10 @@ html.lenis { scroll-behavior: auto; }
 .hero-swap-slot img { width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; filter: drop-shadow(0 .04em .05em rgb(60 40 20 / .18)); }
 @media (prefers-reduced-motion: reduce) { .hero-eyebrow svg { animation: none; } }
 
+/* Collections: rows added by "See more" rise in */
+@keyframes collIn { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { #collections li { animation: none !important; } }
+
 /* Product slides (homepage): studio photo on its own backdrop colour; the top one wipes away */
 .hs-product { width: 100%; background: #e4deda; }
 /* the studio photos have wide margins: enlarge the piece so it fills the stage */

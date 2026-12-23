@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import ArrowButton from "./ArrowButton";
+import { buttonClass, ButtonInner } from "./Button";
 import SubHeading from "./SubHeading";
 import { categorySlug, formatPrice, products } from "@/lib/products";
 
@@ -34,8 +35,12 @@ const rows = COLLECTIONS.map((c) => {
   return { ...c, count: items.length, from: prices.length ? Math.min(...prices) : null, image: items[0]?.images[0], href: `/shop?category=${categorySlug(c.category)}` };
 }).filter((r) => r.count > 0);
 
+const STEP = 5; // rows shown at first, and added by each "See more"
+
 export default function Collections() {
   const [open, setOpen] = useState(0);
+  const [shown, setShown] = useState(STEP);
+  const left = rows.length - shown;
   return (
     <section id="collections" className="bg-ivory py-24">
       <div className="container-x">
@@ -54,17 +59,17 @@ export default function Collections() {
         </div>
 
         <ul data-stagger className="mt-14 border-t border-line">
-          {rows.map((c, i) => {
+          {rows.slice(0, shown).map((c, i) => {
             const active = open === i;
             return (
-              <li key={c.category} className="border-b border-line">
+              <li key={c.category} className={`border-b border-line ${i >= STEP ? "animate-[collIn_.5s_cubic-bezier(.215,.61,.355,1)_both]" : ""}`} style={{ animationDelay: `${(i % STEP) * 60}ms` }}>
                 <button
                   onClick={() => setOpen(active ? -1 : i)}
                   className="group flex w-full items-center justify-between gap-4 py-5 text-left"
                   aria-expanded={active}
                 >
                   <span
-                    className={`font-heading text-[length:var(--heading-3)] font-bold uppercase leading-[1.1] tracking-[-0.04em] transition-colors ${active ? "text-ink" : "text-muted group-hover:text-ink"}`}
+                    className={`font-heading text-[length:var(--heading-3)] font-medium uppercase leading-[1.1] tracking-[-0.03em] transition-colors ${active ? "text-ink" : "text-muted group-hover:text-ink"}`}
                   >
                     {c.name}
                   </span>
@@ -106,6 +111,28 @@ export default function Collections() {
             );
           })}
         </ul>
+
+        {rows.length > STEP && (
+          <div className="mt-10 flex justify-center">
+            {left > 0 ? (
+              <button type="button" className={buttonClass("outline")} onClick={() => setShown((n) => n + STEP)}>
+                <ButtonInner>See more ({left})</ButtonInner>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={buttonClass("outline")}
+                onClick={() => {
+                  setShown(STEP);
+                  if (open >= STEP) setOpen(-1);
+                  document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                <ButtonInner>Show less</ButtonInner>
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
