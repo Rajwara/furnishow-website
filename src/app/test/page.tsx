@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
 import CraftedHero from "@/components/test/CraftedHero";
+import Guarantees from "@/components/Guarantees";
+import Testimonials from "@/components/Testimonials";
 import DesignedBeyondTrends from "@/components/test/DesignedBeyondTrends";
 import IdeasIntoSpaces from "@/components/test/IdeasIntoSpaces";
 import MarqueeHero from "@/components/test/MarqueeHero";
@@ -30,6 +32,9 @@ export default function TestPage() {
         <OurProcess />
         <JournalContact />
         <TouchButtonStrip />
+        {/* moved from the homepage */}
+        <Guarantees />
+        <Testimonials />
       </main>
       <Footer />
       <PageMotion />
