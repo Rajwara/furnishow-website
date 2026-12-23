@@ -1,4 +1,5 @@
-import Button from "./Button";
+import ArrowButton from "./ArrowButton";
+import SubHeading from "./SubHeading";
 import Photo from "./Photo";
 import { images } from "@/lib/images";
 
@@ -21,16 +22,18 @@ export default function Story() {
               Handcrafted in our studio, piece by piece since 2010
             </p>
           </div>
-          <Button href="/about" className="mt-2 w-full">Discover Our Story</Button>
+          <ArrowButton href="/about" className="mt-3 self-start">Discover Our Story</ArrowButton>
         </div>
 
         <div>
           <div className="flex flex-wrap items-center gap-6 text-[12px] text-ink">
-            <span className="font-semibold uppercase leading-[14.4px] tracking-[1.68px]">● Our story</span>
-            <span className="font-medium leading-[18px] tracking-[0.24px]">Est. 2010 · London</span>
+            <SubHeading>Our story</SubHeading>
+            <span className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-body">Est. 2010 · London</span>
           </div>
-          <h2 data-split className="mt-4 font-heading text-[length:var(--heading-2)] font-bold leading-[1.1] tracking-[-0.05em] max-md:text-[32px]">
-            Make Every Room Feel Considered, Crafted From Honest Materials and Built To Live With You for Decades.
+          <h2 data-split className="mt-4 font-heading text-[length:var(--heading-2)] font-bold uppercase leading-[1.1] tracking-[-0.05em] max-md:text-[30px]">
+            {/* in uppercase the comma and full stop sit too far from the word: pull them in */}
+            Make Every Room Feel Considered<span className="-ml-[0.06em]">,</span> Crafted From Honest Materials and Built To Live With
+            You for Decades<span className="-ml-[0.06em]">.</span>
           </h2>
           <p data-reveal className="t-body mt-5 max-w-xl">
             Gone are the days of disposable furniture and endless compromise. Every Furnishow piece is handcrafted from
