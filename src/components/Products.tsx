@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ArrowButton from "./ArrowButton";
+import QuickView from "./QuickView";
 import SubHeading from "./SubHeading";
 import { formatPrice, products, type Product } from "@/lib/products";
 import s from "./Products.module.css";
@@ -27,7 +28,7 @@ const Arrow = ({ dir }: { dir: 1 | -1 }) => (
   </svg>
 );
 
-function Card({ p, i }: { p: Product; i: number }) {
+function Card({ p, i, onQuick }: { p: Product; i: number; onQuick: (p: Product) => void }) {
   const off = onSale(p) ? Math.round((1 - p.salePrice! / p.price!) * 100) : 0;
   const href = `/shop/${p.slug}`;
   const sizes = "(min-width:1000px) 25vw, (min-width:600px) 42vw, 72vw";
@@ -46,12 +47,9 @@ function Card({ p, i }: { p: Product; i: number }) {
           {off > 0 && <span className={`${s.badge} ${s.sale}`}>-{off}%</span>}
           {p.model && <span className={s.badge}>3D</span>}
         </Link>
-        <Link href={href} className={s.qv} aria-label={`View product: ${p.name}`}>
-          View Product
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M6 14 14 6M7 6h7v7" />
-          </svg>
-        </Link>
+        <button type="button" className={s.qv} onClick={() => onQuick(p)} aria-label={`Quick view: ${p.name}`}>
+          Quick View
+        </button>
       </div>
       <div className={s.pi}>
         <h3>
@@ -122,6 +120,8 @@ function Rail({ children, resetKey }: { children: React.ReactNode; resetKey: str
 export default function Products() {
   const names = Object.keys(TABS);
   const [tab, setTab] = useState(names[0]);
+  const [quick, setQuick] = useState<Product | null>(null);
+  const closeQuick = useCallback(() => setQuick(null), []);
   const list = products.filter((p) => TABS[tab].includes(p.category));
   return (
     <section id="products" className={`bg-sand py-24 ${s.sec}`}>
@@ -150,9 +150,10 @@ export default function Products() {
       </div>
       <Rail resetKey={tab}>
         {list.map((p, i) => (
-          <Card key={`${tab}-${p.slug}`} p={p} i={i} />
+          <Card key={`${tab}-${p.slug}`} p={p} i={i} onQuick={setQuick} />
         ))}
       </Rail>
+      <QuickView product={quick} onClose={closeQuick} />
     </section>
   );
 }

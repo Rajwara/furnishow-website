@@ -37,8 +37,6 @@
   background: var(--color-ink); color: #fff; font-size: 14px; font-weight: 600; opacity: 0; transform: translateY(calc(100% + 16px));
   transition: transform .3s ease-in-out, opacity .3s ease-in-out, background-color .3s; }
 .qv:hover { background: #2a2622; }
-.qv svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
-.qv:hover svg { transform: translate(2px, -2px); }
 @media (hover: hover) {
   .pc:hover .pm { transform: translateY(calc(-1 * var(--qv) - 6px)); }
   .pc:hover .art.b { opacity: 1; }
@@ -46,7 +44,12 @@
 }
 .pc:focus-within .pm { transform: translateY(calc(-1 * var(--qv) - 6px)); }
 .pc:focus-within .qv { opacity: 1; transform: none; }
-@media (hover: none) { .pc .pm, .pc:focus-within .pm { transform: none; } .qv { display: none; } }
+/* touch screens: a round + button in the photo corner opens quick view */
+@media (hover: none) {
+  .pc .pm, .pc:focus-within .pm { transform: none; }
+  .pc .qv, .pc:focus-within .qv { inset: auto 8px 8px auto; width: 40px; height: 40px; border-radius: 50%; opacity: 1; transform: none; font-size: 0; }
+  .qv::after { content: "+"; font-size: 22px; font-weight: 400; line-height: 1; }
+}
 
 .pi { padding: 10px 8px 0; font-size: 15px; font-weight: 500; color: var(--color-ink); }
 .pi h3 { font: inherit; }

@@ -1,0 +1,35 @@
+/* Quick view drawer (design from Home v2): photos on the left, details on the right. */
+.veil { position: fixed; inset: 0; z-index: 90; background: transparent; visibility: hidden; transition: background-color .3s ease-in-out, backdrop-filter .3s, visibility .3s; }
+.veil.on { visibility: visible; background: rgb(0 0 0 / .2); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.dr { --ease: cubic-bezier(.215, .61, .355, 1); position: fixed; z-index: 91; inset: 0 0 0 auto; display: grid; width: min(860px, 56%); grid-template-columns: 1.06fr 1fr;
+  overflow: hidden; background: var(--color-ivory, #faf7f2); color: var(--color-ink); transform: translateX(100%); visibility: hidden;
+  transition: transform .45s var(--ease), visibility .45s; }
+.dr.on { transform: none; visibility: visible; }
+.gal { display: grid; gap: 2px; align-content: start; overflow-y: auto; scrollbar-width: none; }
+.gal > div { position: relative; aspect-ratio: 1; background: #e4deda; }
+.gal img { object-fit: cover; }
+.inf { overflow-y: auto; padding: 32px; }
+.cat { font-size: 13px; color: var(--color-body); }
+.name { margin: 4px 44px 14px 0; font-family: var(--font-heading); font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; text-transform: uppercase; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: var(--color-body); }
+.price b { font-family: var(--font-heading); font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--color-ink); }
+.stock { margin: 14px 0 26px; font-size: 14px; }
+.sum { font-size: 15px; line-height: 1.55; color: var(--color-body); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 30px; }
+.chips li { padding: 5px 10px; border-radius: 999px; background: rgb(17 17 20 / .06); font-size: 13px; }
+.buy { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.note { margin: 16px 0 24px; font-size: 14px; }
+.keep { width: 100%; min-height: 46px; border-radius: 999px; background: rgb(17 17 20 / .06); font-size: 14px; font-weight: 600; transition: background-color .3s; }
+.keep:hover { background: rgb(17 17 20 / .12); }
+.x { position: absolute; z-index: 3; top: 14px; right: 18px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; }
+.x:hover { background: rgb(17 17 20 / .06); }
+.x svg { width: 20px; height: 20px; }
+@media (max-width: 1000px) { .dr { width: min(860px, 92%); } }
+@media (max-width: 700px) {
+  .dr { display: block; width: 100%; overflow-y: auto; }
+  .gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .gal > div { flex: 0 0 86%; scroll-snap-align: start; }
+  .inf { overflow: visible; padding: 24px 16px; }
+  .x { background: rgb(255 255 255 / .85); }
+}
+@media (prefers-reduced-motion: reduce) { .dr, .veil { transition: none; } }
