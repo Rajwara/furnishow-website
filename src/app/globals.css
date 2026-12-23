@@ -135,12 +135,11 @@ html.lenis { scroll-behavior: auto; }
 @keyframes hsWipe3 { 0%, 58.394% { width: 100%; } 70.803%, 100% { width: 0; } }
 @keyframes hsWipe2 { 0%, 87.591% { width: 100%; } 100% { width: 0; } }
 .hs-stage:not(.is-in) .hs-layer { animation-play-state: paused; }
-/* Homepage hero: test-page style sub-heading and the "( product )" swap after the heading */
+/* Homepage hero: test-page style sub-heading and the product swap after the heading */
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; color: var(--color-ink); }
 .hero-eyebrow svg { width: 16px; height: 16px; animation: heroSpin 8s linear infinite; }
 @keyframes heroSpin { to { transform: rotate(360deg); } }
 .hero-swap { display: inline-flex; align-items: center; gap: .06em; vertical-align: middle; margin-top: -.12em; }
-.hero-swap-b { font-weight: 400; line-height: 1; }
 .hero-swap-slot { display: inline-flex; width: 1.3em; height: 1.04em; perspective: 600px; }
 .hero-swap-slot img { width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; filter: drop-shadow(0 .04em .05em rgb(60 40 20 / .18)); }
 @media (prefers-reduced-motion: reduce) { .hero-eyebrow svg { animation: none; } }

@@ -25,7 +25,7 @@ export const heroFeatured = [
 ];
 
 /**
- * Products that take turns between the brackets after the homepage heading: transparent
+ * Products that take turns after the homepage heading: transparent
  * cut-outs (800x640 WebP) in /public/images/cutouts, one file per product slug.
  */
 /** Products without a cut-out (their photos have a different backdrop). */

@@ -7,7 +7,7 @@ const HOLD = 2200; // how long each product stays (ms)
 const FLIP = 380; // each half of the flip (ms)
 
 /**
- * "( product )" at the end of the homepage heading: the product between the brackets
+ * Product image at the end of the homepage heading: it
  * turns edge-on, swaps to the next one and turns back, every few seconds.
  * Images: transparent cut-outs listed in heroSwapImages (src/lib/featured.ts).
  */
@@ -58,12 +58,10 @@ export default function HeroProductSwap() {
 
   return (
     <span ref={box} data-hero-swap className="hero-swap" aria-hidden>
-      <span className="hero-swap-b">(</span>
       <span className="hero-swap-slot">
         {/* eslint-disable-next-line @next/next/no-img-element -- src is swapped mid-flip */}
         <img src={heroSwapImages[0]} alt="" width={800} height={640} />
       </span>
-      <span className="hero-swap-b">)</span>
     </span>
   );
 }
