@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonClass, ButtonInner } from "@/components/Button";
-import TopBar from "@/components/TopBar";
+import SaleBar from "@/components/promo/SaleBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
-      <TopBar text="Every piece backed by our 10-year craftsmanship warranty" />
+      <SaleBar />
       <Navbar />
       <main>
         <section className="relative overflow-hidden bg-gradient-to-b from-sand-light to-sand-dark py-24 text-center">

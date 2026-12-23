@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import TopBar from "@/components/TopBar";
+import SaleBar from "@/components/promo/SaleBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ShopPage() {
   return (
     <>
-      <TopBar text="Every piece backed by our 10-year craftsmanship warranty" />
+      <SaleBar />
       <Navbar />
       <main>
         <section className="bg-gradient-to-b from-sand-light to-sand-dark pb-16 pt-20 text-center">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Box, Check, ChevronRight, ShieldCheck, Truck } from "lucide-react";
-import TopBar from "@/components/TopBar";
+import SaleBar from "@/components/promo/SaleBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <TopBar text="Every piece backed by our 10-year craftsmanship warranty" />
+      <SaleBar />
       <Navbar />
       <main className="bg-ivory">
         <div className="container-x pb-20 pt-8">

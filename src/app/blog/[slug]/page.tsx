@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import TopBar from "@/components/TopBar";
+import SaleBar from "@/components/promo/SaleBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -45,7 +45,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <TopBar text="Every piece backed by our 10-year craftsmanship warranty" />
+      <SaleBar />
       <Navbar />
       <main className="bg-ivory">
         <article>

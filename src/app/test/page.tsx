@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import TopBar from "@/components/TopBar";
+import SaleBar from "@/components/promo/SaleBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function TestPage() {
   return (
     <>
-      <TopBar />
+      <SaleBar />
       <Navbar />
       <main>
         <DesignedBeyondTrends />
