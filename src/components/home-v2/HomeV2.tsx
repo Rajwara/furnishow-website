@@ -3,16 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { Bebas_Neue, Geist } from "next/font/google";
 import { formatPrice, products, type Product } from "@/lib/products";
 import { lenisStore } from "@/components/motion/MotionProvider";
 import s from "./HomeV2.module.css";
+import SaleBar from "@/components/promo/SaleBar";
+import HeroSlider from "@/components/promo/HeroSlider";
+import { promoFonts } from "@/components/promo/fonts";
 import {
-  ABOUT, ANGLES, BANNERS, bySlug, CAMPAIGN, COLLECTIONS, FAQ, HERO, LOOK, MENU, POSTS, SALE, SHOP_MAIN, SHOP_SEATING, STATS, TICKER,
+  ABOUT, ANGLES, BANNERS, bySlug, CAMPAIGN, COLLECTIONS, FAQ, HERO, LOOK, MENU, POSTS, SHOP_MAIN, SHOP_SEATING, STATS, TICKER,
 } from "./data";
 
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas" });
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 const onSale = (p: Product) => p.salePrice != null && p.price != null && p.salePrice < p.price;
@@ -142,68 +142,6 @@ function ShopSection({ tabs, eye, onQuick, id }: { tabs: Record<string, string[]
       </Rail>
     </section>
   );
-}
-
-/* ---------- slideshow ---------- */
-function Show({ slides, full, label, priority }: { slides: { title: string; image: string }[]; full?: boolean; label: string; priority?: boolean }) {
-  const [st, setSt] = useState({ n: 0, old: -1, first: true });
-  const go = (t: number) => setSt((c) => ({ n: (t + slides.length) % slides.length, old: c.n, first: false }));
-  return (
-    <section className={cx(s.show, full && s.full)} aria-label={label}>
-      {slides.map((sl, i) => (
-        <div
-          key={sl.image}
-          className={cx(s.sl, i === st.n && s.on, i === st.n && !st.first && s.go, i === st.old && i !== st.n && !st.first && s.was)}
-          inert={i !== st.n}
-        >
-          <div className={s.art}>
-            <Image src={sl.image} alt="" fill sizes="100vw" priority={priority && i === 0} />
-          </div>
-          <div className={s.cap}>
-            <h2 className={s.h}>{sl.title}</h2>
-            <p>
-              <Link className={cx(s.btn, s.white)} href="/shop">
-                Shop all
-              </Link>
-            </p>
-          </div>
-        </div>
-      ))}
-      <div
-        className={cx(s.ctl, s.run)} /* with reduced motion the bar never animates, so slides only change by the arrows */
-        onAnimationEnd={(e) => {
-          if (e.animationName.includes("bar")) go(st.n + 1);
-        }}
-      >
-        <span>
-          0{st.n + 1} <s>| 0{slides.length}</s>
-        </span>
-        <i key={`${st.n}-${st.old}`} />
-        <button type="button" aria-label="Previous slide" onClick={() => go(st.n - 1)}>
-          <Arrow dir={-1} />
-        </button>
-        <button type="button" aria-label="Next slide" onClick={() => go(st.n + 1)}>
-          <Arrow dir={1} />
-        </button>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- countdown ---------- */
-function Clock({ ends }: { ends: string }) {
-  const [t, setT] = useState("00 : 00 : 00 : 00");
-  useEffect(() => {
-    const end = new Date(ends).getTime();
-    const tick = () => {
-      const sec = Math.max(0, ((end - Date.now()) / 1e3) | 0);
-      setT([sec / 86400, (sec / 3600) % 24, (sec / 60) % 60, sec % 60].map((x) => String(x | 0).padStart(2, "0")).join(" : "));
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [ends]);
-  return <b aria-label="Time left in the sale: days, hours, minutes, seconds">{t}</b>;
 }
 
 /* ---------- about text that fills in as you scroll ---------- */
@@ -383,13 +321,8 @@ export default function HomeV2() {
     panel === "menu" ? [...MENU.Shop, ...MENU.About] : panel && panel !== "search" ? MENU[panel] : [];
 
   return (
-    <div className={cx(s.root, bebas.variable, geist.variable)} data-theme={dark ? "dark" : "light"}>
-      {SALE.ends && (
-        <div className={cx(s.ann, s.pad)}>
-          <span>{SALE.label}</span>
-          <Clock ends={SALE.ends} />
-        </div>
-      )}
+    <div className={cx(s.root, promoFonts)} data-theme={dark ? "dark" : "light"}>
+      <SaleBar />
 
       <header className={cx(s.top, s.pad, solid && s.solid, panel !== null && s.open)}>
         <Link className={s.logo} href="/">
@@ -438,7 +371,7 @@ export default function HomeV2() {
       </header>
 
       <main>
-        <Show slides={HERO} label="Featured" priority />
+        <HeroSlider slides={HERO} label="Featured" priority />
         <div className={s.tick} aria-label={TICKER.join(", ")}>
           <div aria-hidden>
             {Array.from({ length: 6 }, () => TICKER)
@@ -515,7 +448,7 @@ export default function HomeV2() {
           </div>
         </section>
 
-        <Show slides={CAMPAIGN} full label="Campaign" />
+        <HeroSlider slides={CAMPAIGN} full label="Campaign" />
 
         <section className={cx(s.sec, s.soft)}>
           <div className={cx(s.pad, s.sh)}>

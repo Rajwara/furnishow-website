@@ -17,8 +17,6 @@ background:var(--bg);color:var(--ink);font:400 14px/1.4 var(--body);overflow-x:c
 @media(max-width:800px){.root{--gut:16px;--gap:10px}.sec{padding:72px 0}}
 @media(prefers-reduced-motion:reduce){.root *,.root *::before,.root *::after{animation:none!important;transition:none!important}}
 
-.ann{background:#111114;color:#fff;height:36px;display:flex;align-items:center;gap:16px;font-size:13px;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
-.ann b{font-weight:500;letter-spacing:.12em;font-variant-numeric:tabular-nums}
 .top{position:sticky;top:0;z-index:40;height:52px;margin-bottom:-52px;display:grid;grid-template-columns:1fr 1fr;align-items:center;color:#fff;transition:background-color .3s,color .3s}
 .top.solid{background:var(--bg);color:var(--ink)}
 .top.open{background:none;color:var(--ink)}.top.open .logo{filter:blur(4px);opacity:.5}
@@ -29,25 +27,6 @@ background:var(--bg);color:var(--ink);font:400 14px/1.4 var(--body);overflow-x:c
 .burger{display:none!important}
 @media(max-width:800px){.top{grid-template-columns:auto 1fr}.nav{display:none}.top>div{justify-content:flex-end}.burger{display:grid!important}}
 
-.show{position:relative;height:calc(100vh - 36px);height:calc(100svh - 36px);min-height:520px;overflow:hidden;background:#2a2420;color:#fff}
-.show.full{height:100vh;height:100svh}
-.sl{position:absolute;inset:0;z-index:0;visibility:hidden}
-.sl.on{z-index:2;visibility:visible}.sl.was{z-index:1;visibility:visible}
-.sl.on.go{animation:wipe 1s var(--ease)}.sl.on.go .art{animation:rise 1s var(--ease)}.sl.was .art{animation:lift 1s var(--ease)}
-@keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
-@keyframes rise{from{transform:translateY(22%) scale(1.08)}}
-@keyframes lift{to{transform:translateY(-14%)}}
-.sl::before{content:"";position:absolute;inset:0 0 auto;height:140px;background:linear-gradient(#0006,transparent);z-index:1;pointer-events:none}
-.sl::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000a);pointer-events:none}
-.cap{position:absolute;z-index:3;left:var(--gut);bottom:32px;max-width:min(820px,calc(100% - 2*var(--gut)))}
-.cap .h{padding-top:.08em;clip-path:inset(0 0 100% 0);transform:translateY(100%);transition:none}
-.sl.on .cap .h{clip-path:inset(0 0 -5% 0);transform:none;transition:clip-path .4s ease-out .6s,transform .4s ease-out .6s}
-.cap p{display:flex;gap:8px;margin-top:28px;opacity:0}.sl.on .cap p{opacity:1;transition:opacity .4s ease-out .9s}
-.ctl{position:absolute;z-index:4;right:22px;bottom:32px;display:flex;align-items:center;height:46px;font-weight:500;font-variant-numeric:tabular-nums}
-.ctl i{display:block;width:100px;height:1px;background:#fff6;margin:0 14px 0 16px}.ctl i::after{content:"";display:block;height:1px;background:#fff;width:0}
-.ctl.run i::after{animation:bar 6s linear forwards}.show:hover .ctl.run i::after{animation-play-state:paused}@keyframes bar{to{width:100%}}
-.ctl button,.bar button{width:44px;height:44px;display:grid;place-items:center}.ctl s{text-decoration:none;opacity:.6}
-@media(max-width:800px){.cap{bottom:92px}.ctl{left:var(--gut);right:10px}.ctl i{flex:1}}
 .tick{background:var(--soft);overflow:hidden;height:46px;display:flex;align-items:center}
 .tick>div{display:flex;flex:none;animation:tick 40s linear infinite}.tick span{padding-inline:16px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .tick span::after{content:"✦";margin-left:32px;color:var(--accent)}
