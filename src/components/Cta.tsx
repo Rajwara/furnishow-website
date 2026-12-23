@@ -18,8 +18,8 @@ export default function Cta() {
             <div className="absolute bottom-4 right-4 flex items-center gap-3 rounded-xl bg-white/90 px-4 py-2.5 text-ink backdrop-blur">
               <Truck className="h-4 w-4" />
               <div>
-                <p className="text-[14px] font-bold leading-[21px] tracking-[-0.28px]">White-Glove Delivery</p>
-                <p className="text-[12px] leading-[18px] text-ink">Delivered &amp; set up in 3–6 weeks</p>
+                <p className="text-[14px] font-bold leading-[21px] tracking-[-0.28px]">Made to Order</p>
+                <p className="text-[12px] leading-[18px] text-ink">Handcrafted in 14 days, delivered &amp; set up</p>
               </div>
             </div>
           </div>
