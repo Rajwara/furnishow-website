@@ -6,17 +6,18 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Photo from "./Photo";
+import SubHeading from "./SubHeading";
 import { images } from "@/lib/images";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-type Space = { n: string; name: string; desc: string; img: string; h: string };
+type Space = { name: string; desc: string; img: string; h: string };
 
-const living: Space = { n: "01", name: "Living Room", desc: "Sofas, armchairs & statement accent pieces", img: images.spaceLiving, h: "h-[460px]" };
-const bedroom: Space = { n: "02", name: "Bedroom", desc: "Beds, wardrobes & calming nightstands", img: images.spaceBedroom, h: "h-[490px]" };
-const dining: Space = { n: "03", name: "Dining", desc: "Tables, chairs & elegant sideboards", img: images.spaceDining, h: "h-[276px]" };
-const storage: Space = { n: "04", name: "Storage", desc: "Cabinets, shelving & smart organisers", img: images.spaceStorage, h: "h-[276px]" };
-const office: Space = { n: "05", name: "Home Office", desc: "Desks, task chairs & work-ready storage", img: images.spaceOffice, h: "h-[368px]" };
+const living: Space = { name: "Living Room", desc: "Sofas, armchairs & statement accent pieces", img: images.spaceLiving, h: "h-[460px]" };
+const bedroom: Space = { name: "Bedroom", desc: "Beds, wardrobes & calming nightstands", img: images.spaceBedroom, h: "h-[490px]" };
+const dining: Space = { name: "Dining", desc: "Tables, chairs & elegant sideboards", img: images.spaceDining, h: "h-[276px]" };
+const storage: Space = { name: "Storage", desc: "Cabinets, shelving & smart organisers", img: images.spaceStorage, h: "h-[276px]" };
+const office: Space = { name: "Home Office", desc: "Desks, task chairs & work-ready storage", img: images.spaceOffice, h: "h-[368px]" };
 
 /** Whole card is the hover target: photo zooms, name turns accent, underline draws. */
 const SpaceCard = ({ s }: { s: Space }) => (
@@ -26,8 +27,7 @@ const SpaceCard = ({ s }: { s: Space }) => (
         <Photo src={s.img} alt={s.name} sizes="(min-width:768px) 33vw, 100vw" />
       </span>
     </span>
-    <div className="mt-5 flex items-start gap-3.5">
-      <span className="mt-3.5 font-heading text-[12px] font-bold leading-[13.2px] tracking-[0.48px] text-accent">{s.n}</span>
+    <div className="mt-5 flex items-start">
       <div className="relative flex-1 border-b border-ink/[0.09] pb-4">
         <h3 className="font-heading text-[length:var(--heading-3)] font-bold leading-[1.1] transition-colors duration-500 ease-[cubic-bezier(.5,1,.89,1)] group-hover:text-accent">
           {s.name}
@@ -90,11 +90,9 @@ export default function BrowseBySpace() {
       <div className="container-x">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="bs-eyebrow bs-reveal eyebrow t-subtitle">
-              <span className="num">02</span>
-              <span className="bar" /> Categories
-            </span>
-            <h2 className="bs-title bs-reveal t-h2 mt-3.5">Browse by Space</h2>
+            <SubHeading className="bs-eyebrow bs-reveal">Categories</SubHeading>
+            {/* same type as the hero heading: Plus Jakarta Sans, bold, uppercase, tight */}
+            <h2 className="bs-title bs-reveal t-h2 mt-3.5 uppercase tracking-[-0.05em]">Browse by Space</h2>
           </div>
           <p className="bs-intro bs-reveal max-w-[240px] t-body md:text-right">
             Carefully curated furniture for every room in your home.
