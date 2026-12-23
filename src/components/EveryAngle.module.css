@@ -1,0 +1,20 @@
+/* "Every Angle" (from Home v2): tall close-up reels that slowly drift; hover shows the product. */
+.reel { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 4px; background: #e4deda; color: #fff; }
+.art { position: absolute; inset: 0; animation: drift 9s ease-in-out infinite alternate; }
+.art img { object-fit: cover; }
+.stop .art { animation-play-state: paused; }
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.35) translate(-4%, 5%); } }
+.head { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px;
+  background: linear-gradient(rgb(0 0 0 / .45), transparent); font-size: 13px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+.head button { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: rgb(0 0 0 / .5); transition: background-color .3s; }
+.head button:hover { background: rgb(0 0 0 / .7); }
+.head svg { width: 18px; height: 18px; }
+.pop { position: absolute; z-index: 1; inset: auto 16px 16px; display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 4px;
+  background: var(--color-ivory, #faf7f2); color: var(--color-ink); text-align: left; font-size: 14px; font-weight: 500; line-height: 1.4;
+  transform: translateY(130%); transition: transform .35s cubic-bezier(.215, .61, .355, 1); }
+.pop b { display: block; font-weight: 600; }
+.pop span:last-child { color: var(--color-body); }
+.thumb { position: relative; flex: 0 0 64px; height: 64px; overflow: hidden; border-radius: 2px; background: #e4deda; }
+.reel:hover .pop, .reel:focus-within .pop { transform: none; }
+@media (hover: none) { .pop { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .art { animation: none; } }

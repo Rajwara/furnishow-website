@@ -65,7 +65,7 @@ function Card({ p, i, onQuick }: { p: Product; i: number; onQuick: (p: Product) 
 }
 
 /** Horizontal slider with a progress line and arrows. */
-function Rail({ children, resetKey }: { children: React.ReactNode; resetKey: string }) {
+export function Rail({ children, resetKey = "", label = "Products" }: { children: React.ReactNode; resetKey?: string; label?: string }) {
   const el = useRef<HTMLDivElement>(null);
   const [st, setSt] = useState({ p: 0.25, start: true, end: false });
   const upd = useCallback(() => {
@@ -92,7 +92,7 @@ function Rail({ children, resetKey }: { children: React.ReactNode; resetKey: str
         ref={el}
         className={s.rail}
         tabIndex={0}
-        aria-label="Products"
+        aria-label={label}
         onScroll={upd}
         onKeyDown={(e) => {
           const d = ({ ArrowLeft: -1, ArrowRight: 1 } as Record<string, number>)[e.key];

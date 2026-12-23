@@ -7,6 +7,7 @@ import BrowseBySpace from "@/components/BrowseBySpace";
 import Story from "@/components/Story";
 import Products from "@/components/Products";
 import Collections from "@/components/Collections";
+import EveryAngle from "@/components/EveryAngle";
 import Journal from "@/components/Journal";
 import Cta from "@/components/Cta";
 import Footer from "@/components/Footer";
@@ -27,6 +28,7 @@ export default function Home() {
         <BrowseBySpace />
         <Story />
         <Products />
+        <EveryAngle />
         <Collections />
         <Journal />
         <Cta />
