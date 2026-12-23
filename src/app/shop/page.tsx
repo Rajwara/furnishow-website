@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import SaleBar from "@/components/promo/SaleBar";
+import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -17,6 +18,7 @@ export default function ShopPage() {
   return (
     <>
       <SaleBar />
+      <TopBar />
       <Navbar />
       <main>
         <section className="bg-gradient-to-b from-sand-light to-sand-dark pb-16 pt-20 text-center">

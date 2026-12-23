@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SaleBar from "@/components/promo/SaleBar";
+import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -21,6 +22,7 @@ export default function AboutPage() {
   return (
     <>
       <SaleBar />
+      <TopBar />
       <Navbar />
       <main>
         <AboutHero />

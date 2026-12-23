@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonClass, ButtonInner } from "@/components/Button";
 import SaleBar from "@/components/promo/SaleBar";
+import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -22,6 +23,7 @@ export default function BlogPage() {
   return (
     <>
       <SaleBar />
+      <TopBar />
       <Navbar />
       <main>
         <section className="relative overflow-hidden bg-gradient-to-b from-sand-light to-sand-dark py-24 text-center">
