@@ -65,11 +65,11 @@ export default function Collections() {
               <li key={c.category} className={`border-b border-line ${i >= STEP ? "animate-[collIn_.5s_cubic-bezier(.215,.61,.355,1)_both]" : ""}`} style={{ animationDelay: `${(i % STEP) * 60}ms` }}>
                 <button
                   onClick={() => setOpen(active ? -1 : i)}
-                  className="group flex w-full items-center justify-between gap-4 py-5 text-left"
+                  className="group flex w-full items-center justify-between gap-4 py-[18px] text-left"
                   aria-expanded={active}
                 >
                   <span
-                    className={`font-heading text-[length:var(--heading-3)] font-medium uppercase leading-[1.1] tracking-[-0.03em] transition-colors ${active ? "text-ink" : "text-muted group-hover:text-ink"}`}
+                    className={`font-heading text-[length:var(--heading-4)] font-medium uppercase leading-[1.15] tracking-[-0.02em] transition-colors ${active ? "text-ink" : "text-muted group-hover:text-ink"}`}
                   >
                     {c.name}
                   </span>
