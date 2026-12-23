@@ -1,5 +1,4 @@
-import SaleBar from "@/components/promo/SaleBar";
-import TopBar from "@/components/TopBar";
+import AnnouncementBar from "@/components/promo/AnnouncementBar";
 import HeroSlider from "@/components/promo/HeroSlider";
 import { HERO } from "@/components/home-v2/data";
 import Navbar from "@/components/Navbar";
@@ -19,12 +18,11 @@ import Marquee from "@/components/Marquee";
 export default function Home() {
   return (
     <>
-      <SaleBar />
-      <TopBar />
+      <AnnouncementBar />
       <Navbar />
       <main>
-        {/* 36px sale bar + 38px announcement bar + 64px menu above the slideshow */}
-        <HeroSlider slides={HERO} label="Featured" priority offset="138px" />
+        {/* 36px announcement bar + 64px menu above the slideshow */}
+        <HeroSlider slides={HERO} label="Featured" priority offset="100px" />
         <Hero />
         <Marquee />
         <BrowseBySpace />

@@ -9,8 +9,7 @@ export const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
 const inCat = (c: string) => products.filter((p) => p.category === c);
 const discount = (p: Product) => (p.price && p.salePrice ? 1 - p.salePrice / p.price : 0);
 
-/** Sale countdown in the black bar at the very top. Set your real sale end date here, or null to hide the clock. */
-export const SALE = { label: "Season sale: up to 17% off", ends: "2026-12-31T23:59:59" as string | null };
+/* The sale countdown and announcements in the top bar are set in src/lib/announcements.ts */
 
 export const TICKER = ["Handcrafted furniture", "Delivered in 3–6 weeks", "14-day returns", "10-year craftsmanship warranty", `View ${products.filter((p) => p.model).length} pieces in 3D`];
 

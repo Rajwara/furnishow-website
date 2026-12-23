@@ -47,3 +47,14 @@
 .ic { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 @media (max-width: 800px) { .cap { bottom: 92px; } .ctl { left: var(--gut); right: 10px; } .ctl i { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .show *, .show *::before, .show *::after { animation: none !important; transition: none !important; } }
+
+/* Rotating announcement bar: one message at a time, the next rises in from below. */
+.annBar { position: relative; overflow: hidden; padding-inline: 0; display: block; }
+.msg { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; padding-inline: var(--gut);
+  opacity: 0; transform: translateY(100%); transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.msg.cur { opacity: 1; transform: none; }
+.msg.prev { transform: translateY(-100%); }
+.note { justify-content: center; gap: 6px; font: 400 14px/21px var(--font-inter), sans-serif; text-transform: none; letter-spacing: 0; color: rgb(255 255 255 / .9); }
+.note svg { width: 12px; height: 12px; }
+@media (max-width: 800px) { .note { font-size: 12.5px; line-height: 1.3; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .msg { transition: none; } }

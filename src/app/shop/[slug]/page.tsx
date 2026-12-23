@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Box, Check, ChevronRight, ShieldCheck, Truck } from "lucide-react";
-import SaleBar from "@/components/promo/SaleBar";
-import TopBar from "@/components/TopBar";
+import AnnouncementBar from "@/components/promo/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
@@ -46,8 +45,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <SaleBar />
-      <TopBar />
+      <AnnouncementBar />
       <Navbar />
       <main className="bg-ivory">
         <div className="container-x pb-20 pt-8">

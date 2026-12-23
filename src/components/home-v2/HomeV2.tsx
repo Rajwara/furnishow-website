@@ -6,7 +6,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { formatPrice, products, type Product } from "@/lib/products";
 import { lenisStore } from "@/components/motion/MotionProvider";
 import s from "./HomeV2.module.css";
-import SaleBar from "@/components/promo/SaleBar";
+import AnnouncementBar from "@/components/promo/AnnouncementBar";
 import HeroSlider from "@/components/promo/HeroSlider";
 import { promoFonts } from "@/components/promo/fonts";
 import {
@@ -322,7 +322,7 @@ export default function HomeV2() {
 
   return (
     <div className={cx(s.root, promoFonts)} data-theme={dark ? "dark" : "light"}>
-      <SaleBar />
+      <AnnouncementBar />
 
       <header className={cx(s.top, s.pad, solid && s.solid, panel !== null && s.open)}>
         <Link className={s.logo} href="/">
