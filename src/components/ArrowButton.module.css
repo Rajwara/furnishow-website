@@ -1,0 +1,78 @@
+/* Pill + round arrow button: label in a pill, ↗ in a circle that touches it.
+   Hover: the label rolls up to a copy of itself, the arrow flies out top-right and a new one
+   comes in from bottom-left, the circle swaps colour and tucks into the pill. */
+.btn {
+  --pill-bg: var(--color-ink);
+  --pill-text: #fff;
+  --dot-bg: var(--color-ink);
+  --dot-text: #fff;
+  --dot-bg-hover: var(--color-tan);
+  --dot-text-hover: var(--color-ink);
+  --h: 50px;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--h);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.light {
+  --pill-bg: #fff;
+  --pill-text: var(--color-ink);
+  --dot-bg: #fff;
+  --dot-text: var(--color-ink);
+  --dot-bg-hover: var(--color-accent);
+  --dot-text-hover: #fff;
+}
+
+.pill {
+  position: relative;
+  display: grid;
+  height: 100%;
+  padding: 0 28px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  clip-path: inset(0 round 999px); /* clips the rolling label reliably, even mid-animation */
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font: 500 15px/1 var(--font-inter), sans-serif;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: padding 0.5s var(--ease);
+}
+/* the label and its copy, stacked; the copy waits below */
+.pill > span { grid-area: 1 / 1; transition: transform 0.5s var(--ease); }
+.pill > span + span { transform: translateY(var(--h)); }
+
+.dot {
+  position: relative;
+  flex: none;
+  display: grid;
+  width: var(--h);
+  height: var(--h);
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  clip-path: circle(50%);
+  background: var(--dot-bg);
+  color: var(--dot-text);
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.dot svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: transform 0.5s var(--ease); }
+.dot svg + svg { transform: translate(-150%, 150%); }
+
+.btn:hover .pill, .btn:focus-visible .pill { padding-inline: 32px 30px; }
+.btn:hover .pill > span, .btn:focus-visible .pill > span { transform: translateY(calc(-1 * var(--h))); }
+.btn:hover .pill > span + span, .btn:focus-visible .pill > span + span { transform: none; }
+.btn:hover .dot, .btn:focus-visible .dot { background: var(--dot-bg-hover); color: var(--dot-text-hover); transform: rotate(-8deg) scale(1.04); }
+.btn:hover .dot svg, .btn:focus-visible .dot svg { transform: translate(150%, -150%); }
+.btn:hover .dot svg + svg, .btn:focus-visible .dot svg + svg { transform: rotate(8deg); }
+.btn:active .dot { transform: scale(0.94); }
+.btn:focus-visible { outline: none; }
+.btn:focus-visible .pill, .btn:focus-visible .dot { box-shadow: 0 0 0 2px var(--dot-bg-hover); }
+
+@media (max-width: 640px) { .btn { --h: 46px; } .pill { padding: 0 22px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .btn * { transition-duration: 0.01s !important; } }

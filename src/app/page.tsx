@@ -23,7 +23,7 @@ export default function Home() {
       <main>
         {/* 36px announcement bar + 64px menu above the slideshow */}
         {/* edge matches .container-x (1470px wide, 24px padding) so the text lines up with the menu */}
-        <HeroSlider slides={HERO} label="Featured" priority offset="100px" edge="max(24px, calc((100% - 1470px) / 2 + 24px))" />
+        <HeroSlider slides={HERO} label="Featured" priority offset="100px" edge="max(24px, calc((100% - 1470px) / 2 + 24px))" cta="arrow" ctaLabel="Shop the collection" />
         <Hero />
         <Marquee />
         <BrowseBySpace />

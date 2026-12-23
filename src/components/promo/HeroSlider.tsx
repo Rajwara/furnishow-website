@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import ArrowButton from "@/components/ArrowButton";
 import { promoFonts } from "./fonts";
 import s from "./promo.module.css";
 
@@ -27,6 +28,8 @@ export default function HeroSlider({
   priority,
   offset,
   edge,
+  cta,
+  ctaLabel = "Shop all",
 }: {
   slides: Slide[];
   label: string;
@@ -35,6 +38,9 @@ export default function HeroSlider({
   offset?: string;
   /** Distance of the caption and arrows from each side, e.g. to match the site's page width. */
   edge?: string;
+  /** "arrow": the white pill + round arrow button (homepage). Default: the square Home v2 button. */
+  cta?: "arrow";
+  ctaLabel?: string;
 }) {
   const [st, setSt] = useState({ n: 0, old: -1, first: true });
   const go = (t: number) => setSt((c) => ({ n: (t + slides.length) % slides.length, old: c.n, first: false }));
@@ -56,9 +62,15 @@ export default function HeroSlider({
           <div className={s.cap}>
             <h2 className={s.h}>{sl.title}</h2>
             <p>
-              <Link className={s.btn} href="/shop">
-                Shop all
-              </Link>
+              {cta === "arrow" ? (
+                <ArrowButton href="/shop" light>
+                  {ctaLabel}
+                </ArrowButton>
+              ) : (
+                <Link className={s.btn} href="/shop">
+                  {ctaLabel}
+                </Link>
+              )}
             </p>
           </div>
         </div>
