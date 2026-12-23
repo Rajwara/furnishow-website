@@ -146,6 +146,9 @@ html.lenis { scroll-behavior: auto; }
   .hs-products .hs-layer-inner { height: 52%; top: 2%; }
   .hs-product img { transform: scale(1.35); }
 }
+/* room photos fill the whole stage, unscaled */
+.hs-room img, .hs-products .hs-room .hs-layer-inner img { transform: none; }
+.hs-products .hs-room .hs-layer-inner { top: 0; height: 100%; }
 .hs-product.hs-wiping { width: 0; transition: width 1.7s cubic-bezier(.65, 0, .35, 1); }
 .hs-card-swap { animation: hsCardSwap .6s cubic-bezier(.5, 1, .89, 1) both; }
 @keyframes hsCardSwap { from { opacity: 0; transform: translate3d(0, 10px, 0); } }

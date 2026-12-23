@@ -12,7 +12,7 @@ const WIPE = 1700; // ms the wipe takes (matches .hs-wiping in globals.css)
 
 /**
  * Hero image stage: drops in from above when it enters the viewport, then loops through
- * the featured products (src/lib/featured.ts). The top photo narrows from the right to
+ * the featured products (src/lib/featured.ts), in a room photo or a studio photo. The top photo narrows from the right to
  * reveal the next one, and the card switches to that product's name, category, price and link.
  * Pauses while the pointer is over it.
  */
@@ -72,15 +72,15 @@ export default function HeroStage() {
   const slide = (i: number, top: boolean) => {
     const prod = heroProducts[i];
     return (
-      <div key={prod.slug} className={`hs-layer hs-product ${top && wiping ? "hs-wiping" : ""}`}>
+      <div key={prod.slug} className={`hs-layer hs-product ${prod.room ? "hs-room" : ""} ${top && wiping ? "hs-wiping" : ""}`}>
         <div className="hs-layer-inner">
           <Image
-            src={prod.images[0]}
+            src={prod.room ?? prod.images[0]}
             alt={top ? prod.name : ""}
             fill
             priority={i === 0}
-            sizes="(min-width:768px) 600px, 100vw"
-            className="object-contain"
+            sizes={prod.room ? "(min-width:1470px) 1422px, 100vw" : "(min-width:768px) 600px, 100vw"}
+            className={prod.room ? "object-cover" : "object-contain"}
           />
         </div>
       </div>
