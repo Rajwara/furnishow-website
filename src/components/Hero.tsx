@@ -1,4 +1,5 @@
-import Button from "./Button";
+import ArrowButton from "./ArrowButton";
+import HeroProductSwap from "./HeroProductSwap";
 import HeroStage from "./HeroStage";
 import Photo from "./Photo";
 import { images } from "@/lib/images";
@@ -7,8 +8,11 @@ export default function Hero() {
   return (
     <section className="hero-grain relative overflow-hidden bg-cream pb-24 pt-14">
       <div className="container-x relative">
-        <span data-reveal className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-2 text-[12px] font-semibold uppercase leading-[14.4px] tracking-[1.44px] text-ink shadow-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        {/* sub-heading in the test page style: spinning asterisk + uppercase label */}
+        <span data-reveal className="hero-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+            <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" />
+          </svg>
           Furnishow · Handcrafted Furniture
         </span>
 
@@ -17,9 +21,11 @@ export default function Hero() {
             <h1 data-split data-delay="0.35" className="t-h1">
               Crafted for
               <br />
-              Modern Living
+              Modern Living <HeroProductSwap />
             </h1>
-            <Button href="#contact" className="mt-7" data-reveal data-delay="0.8">Book a Studio Visit</Button>
+            <div className="mt-7" data-reveal data-delay="0.8">
+              <ArrowButton href="#contact">Book a Studio Visit</ArrowButton>
+            </div>
           </div>
 
           <div className="w-full max-w-[250px]" data-reveal data-delay="0.6">

@@ -1,4 +1,4 @@
-import { getProduct, type Product } from "./products";
+import { getProduct, productCategories, products, type Product } from "./products";
 
 /**
  * Products in the homepage "Crafted for Modern Living" slideshow, in order: one per category.
@@ -23,6 +23,20 @@ export const heroFeatured = [
   "vela-marble-dining-table", // Dining Tables
   "obsidian-luxe-foyer-table", // Foyer Tables
 ];
+
+/**
+ * Products that take turns between the brackets after the homepage heading: transparent
+ * cut-outs (800x640 WebP) in /public/images/cutouts, one file per product slug.
+ */
+/** Products without a cut-out (their photos have a different backdrop). */
+const noCutout = ["arco-nesting-coffee-table-set", "arco-sculptural-dining-table"];
+
+// Every other product, taking one from each category in turn so the swap keeps changing type.
+const byCategory = productCategories.map((c) => products.filter((p) => p.category === c && !noCutout.includes(p.slug)));
+export const heroSwapImages = Array.from({ length: Math.max(...byCategory.map((l) => l.length)) }, (_, i) => byCategory.map((l) => l[i]))
+  .flat()
+  .filter((p): p is Product => !!p)
+  .map((p) => `/images/cutouts/${p.slug}.webp`);
 
 /** Room photos (in /public/images) for featured products. Stand-ins for now, from the old slideshow. */
 export const heroRoomImages: Record<string, string> = {
