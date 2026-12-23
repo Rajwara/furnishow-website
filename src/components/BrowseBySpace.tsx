@@ -29,7 +29,7 @@ const SpaceCard = ({ s }: { s: Space }) => (
     </span>
     <div className="mt-5 flex items-start">
       <div className="relative flex-1 border-b border-ink/[0.09] pb-4">
-        <h3 className="font-heading text-[length:var(--heading-3)] font-bold leading-[1.1] transition-colors duration-500 ease-[cubic-bezier(.5,1,.89,1)] group-hover:text-accent">
+        <h3 className="font-heading text-[length:var(--heading-3)] font-bold uppercase leading-[1.1] tracking-[-0.04em] transition-colors duration-500 ease-[cubic-bezier(.5,1,.89,1)] group-hover:text-accent">
           {s.name}
         </h3>
         <p className="mt-2.5 text-[14px] leading-[16.8px] text-body">{s.desc}</p>
