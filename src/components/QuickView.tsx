@@ -87,7 +87,7 @@ export default function QuickView({ product, onClose }: { product: Product | nul
               )}
               <div className={s.buy} onClick={onClose}>
                 <ArrowButton href={`/shop/${p.slug}`}>{p.model ? "View details & 3D model" : "View full details"}</ArrowButton>
-                <Link href={`/shop/${p.slug}#contact`} className={buttonClass("outline")}>
+                <Link href="/contact" className={buttonClass("outline")}>
                   <ButtonInner>Enquire about this piece</ButtonInner>
                 </Link>
               </div>

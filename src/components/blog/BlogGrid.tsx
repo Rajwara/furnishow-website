@@ -59,8 +59,8 @@ export default function BlogGrid({ posts, initial = "All" }: { posts: Post[]; in
             role="tab"
             aria-selected={cat === c}
             onClick={() => choose(c)}
-            className={`rounded-full border px-5 py-2.5 text-[14px] font-semibold leading-[1.2] transition-colors ${
-              cat === c ? "border-accent bg-accent text-white" : "border-line bg-card text-muted hover:text-ink"
+            className={`rounded-full border px-5 py-2.5 font-heading text-[14px] font-semibold leading-[1.2] transition-colors ${
+              cat === c ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"
             }`}
           >
             {c}
@@ -79,7 +79,7 @@ export default function BlogGrid({ posts, initial = "All" }: { posts: Post[]; in
       )}
 
       {pages > 1 && (
-        <div className="mt-10 flex justify-center gap-3">
+        <div className="mt-12 flex flex-wrap justify-center gap-4">
           {page > 0 && (
             <button onClick={() => goTo(page - 1)} className={buttonClass("outline")}>
               <ButtonInner>Previous</ButtonInner>
@@ -87,7 +87,7 @@ export default function BlogGrid({ posts, initial = "All" }: { posts: Post[]; in
           )}
           {page < pages - 1 && (
             <button onClick={() => goTo(page + 1)} className={buttonClass()}>
-              <ButtonInner>Next Blog</ButtonInner>
+              <ButtonInner>Next page</ButtonInner>
             </button>
           )}
         </div>

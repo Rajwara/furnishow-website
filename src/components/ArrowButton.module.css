@@ -76,3 +76,14 @@
 
 @media (max-width: 640px) { .btn { --h: 46px; } .pill { padding: 0 22px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .btn * { transition-duration: 0.01s !important; } }
+
+/* Outline: an ink ring around the label, for second choices beside a solid button. */
+.outline { --pill-bg: transparent; --pill-text: var(--color-ink); }
+.outline .pill { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+.outline:hover .pill, .outline:focus-visible .pill { box-shadow: inset 0 0 0 1.5px var(--color-ink), 0 0 0 0 transparent; }
+/* Outline on dark backgrounds */
+.outlineLight { --pill-bg: transparent; --pill-text: #fff; --dot-bg: #fff; --dot-text: var(--color-ink); --dot-bg-hover: var(--color-accent); --dot-text-hover: #fff; }
+.outlineLight .pill { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
+/* Fills its row: the label pill stretches */
+.full { display: flex; width: 100%; }
+.full .pill { flex: 1; }

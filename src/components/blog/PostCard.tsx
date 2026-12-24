@@ -11,12 +11,12 @@ export default function PostCard({ post }: { post: Post }) {
     >
       <div className="relative aspect-[16/11] overflow-hidden">
         <Photo src={post.image} alt={post.title} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="transition-transform duration-700 group-hover:scale-105" />
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.06em] text-ink">
+        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 font-heading text-[11px] font-bold uppercase leading-[1.2] tracking-[0.02em] text-ink backdrop-blur">
           {post.category}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="mb-2.5 font-heading text-[22px] font-bold leading-[1.2] tracking-[-0.025em] text-ink group-hover:underline lg:text-[24px]">{post.title}</h3>
+        <h3 className="mb-2.5 font-heading text-[20px] font-bold uppercase leading-[1.08] tracking-[-0.045em] text-ink decoration-2 underline-offset-4 group-hover:underline lg:text-[22px]">{post.title}</h3>
         <p className="mb-5 flex-1 text-[14px] leading-[1.5] text-muted">{post.excerpt}</p>
         <div className="flex items-center justify-between gap-3 border-t border-line pt-4">
           <Author name={post.author} />

@@ -8,7 +8,8 @@ import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
 import Button from "@/components/Button";
 import ProductGallery from "@/components/shop/ProductGallery";
-import ProductCard from "@/components/shop/ProductCard";
+import RelatedGrid from "@/components/shop/RelatedGrid";
+import SubHeading from "@/components/SubHeading";
 import { categorySlug, formatPrice, getProduct, products } from "@/lib/products";
 
 export function generateStaticParams() {
@@ -63,8 +64,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <ProductGallery images={p.images} name={p.name} model={p.model} />
 
             <div>
-              <p className="text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.12em] text-accent">{p.category}</p>
-              <h1 className="mt-3 font-heading text-[34px] font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[44px]">{p.name}</h1>
+              <SubHeading>{p.category}</SubHeading>
+              <h1 className="mt-4 font-heading text-[clamp(32px,3.6vw,52px)] font-bold uppercase leading-[1] tracking-[-0.05em] text-ink">{p.name}</h1>
 
               <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="font-heading text-[30px] font-bold tracking-[-0.03em] text-ink">{formatPrice(onSale ? p.salePrice : p.price)}</span>
@@ -89,7 +90,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {p.model && <li className="flex items-center gap-2"><Box className="h-4 w-4 text-accent" /> View it in 3D from the gallery</li>}
               </ul>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-x-4 gap-y-3">
                 <Button href="/contact">Enquire about this piece</Button>
                 <Button href="/shop" variant="outline">Continue shopping</Button>
               </div>
@@ -98,7 +99,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div className="mt-10 border-t border-line">
                 {sections.map((s, i) => (
                   <details key={s.title} open={i === 0} className="group border-b border-line">
-                    <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-heading text-[18px] font-bold tracking-[-0.02em] text-ink [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-heading text-[16px] font-bold uppercase tracking-[-0.03em] text-ink [&::-webkit-details-marker]:hidden">
                       {s.title}
                       <span aria-hidden className="text-[22px] font-normal leading-none text-body transition-transform group-open:rotate-45">+</span>
                     </summary>
@@ -125,13 +126,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="border-t border-line py-20">
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="t-h2 text-ink">You May Also Like</h2>
+              <div>
+                <SubHeading>Keep browsing</SubHeading>
+                <h2 data-split className="mt-4 font-heading text-[length:var(--heading-2)] font-bold uppercase leading-[1.05] tracking-[-0.05em] text-ink">You may also like</h2>
+              </div>
               <Button href={`/shop?category=${categorySlug(p.category)}`} variant="outline">More {p.category}</Button>
             </div>
-            <div data-stagger className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {related.map((r) => (
-                <ProductCard key={r.slug} product={r} />
-              ))}
+            <div className="mt-10">
+              <RelatedGrid products={related} />
             </div>
           </div>
         </section>

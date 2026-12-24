@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
 import Photo from "@/components/Photo";
 import Button from "@/components/Button";
-import { Eyebrow } from "@/components/SectionHeading";
+import SubHeading from "@/components/SubHeading";
 import PostCard from "@/components/blog/PostCard";
 import { authorBios, getPost, posts } from "@/lib/posts";
 
@@ -51,13 +51,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <article>
           <header className="bg-gradient-to-b from-sand-light to-sand-dark pb-20 pt-20 text-center">
             <div className="container-x">
-              <span className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase leading-[1.2] tracking-[0.16em] text-accent">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" /> {post.category}
-              </span>
+              <SubHeading data-reveal className="justify-center">
+                {post.category}
+              </SubHeading>
               <h1
                 data-split
                 data-delay="0.35"
-                className="mx-auto mt-5 max-w-[1200px] font-heading text-[38px] font-bold leading-[1.2] tracking-[-0.03em] text-ink sm:text-[52px] lg:text-[64px] xl:text-[80px]"
+                className="mx-auto mt-5 max-w-[1200px] font-heading text-[clamp(34px,5.6vw,80px)] font-bold uppercase leading-[1] tracking-[-0.05em] text-ink"
               >
                 {post.title}
               </h1>
@@ -76,7 +76,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               {post.body.map((b, i) => (
                 <div key={i}>
                   {b.heading && (
-                    <h2 className={`mb-4 font-heading text-[26px] font-bold leading-[1.2] text-ink lg:text-[32px] ${i === 0 ? "" : "mt-10"}`}>
+                    <h2 className={`mb-4 font-heading text-[24px] font-bold uppercase leading-[1.1] tracking-[-0.04em] text-ink lg:text-[30px] ${i === 0 ? "" : "mt-10"}`}>
                       {b.heading}
                     </h2>
                   )}
@@ -87,8 +87,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
             <aside className="lg:sticky lg:top-28 lg:self-start">
               <div data-reveal className="rounded-2xl border border-line bg-card p-7">
-                <p className="mb-2.5 text-[10.5px] font-semibold uppercase leading-[1.5] tracking-[0.11em] text-accent">Written by</p>
-                <p className="mb-2.5 font-heading text-[24px] font-bold leading-[1.2] tracking-[-0.03em] text-ink">{post.author}</p>
+                <SubHeading className="mb-3">Written by</SubHeading>
+                <p className="mb-2.5 font-heading text-[24px] font-bold uppercase leading-[1.1] tracking-[-0.04em] text-ink">{post.author}</p>
                 <p className="text-[14px] leading-[1.5] text-body">{authorBios[post.author] ?? "Writer for the Furnishow journal."}</p>
                 <div className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-6">
                   <div>
@@ -97,7 +97,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   </div>
                   <p className="text-[12px] leading-[1.5] text-body">{post.readMinutes} min read</p>
                 </div>
-                <Button href="/blog" className="mt-6 w-full">All articles</Button>
+                <Button href="/blog" full className="mt-6">All articles</Button>
               </div>
             </aside>
           </div>
@@ -107,10 +107,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <Eyebrow num="02">Keep Reading</Eyebrow>
-                <h2 data-split className="t-h2 mt-4 text-ink">More From the Journal</h2>
+                <SubHeading>Keep reading</SubHeading>
+                <h2 data-split className="mt-4 font-heading text-[length:var(--heading-2)] font-bold uppercase leading-[1.05] tracking-[-0.05em] text-ink">More from the journal</h2>
               </div>
-              <Button href="/blog">View All Articles</Button>
+              <Button href="/blog">View all articles</Button>
             </div>
             <div data-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {more.map((p) => (
