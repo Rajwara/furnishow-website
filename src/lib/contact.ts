@@ -18,7 +18,7 @@ export const CONTACT = {
 
 /** Images on the Contact 2 page. Swap in your AI images (see docs/image-prompts.md). */
 export const CONTACT_IMAGES = {
-  room: "/images/cta.webp", // wide, bright room behind the heading
-  chair: "/images/contact-chair.webp", // transparent cut-out chair in front of the room
+  room: "/images/contact-room.webp", // wide, bright room behind the heading
+  chair: "/images/contact-chair-boucle.webp", // transparent cut-out chair in front of the room
   plant: null as string | null, // optional transparent plant beside the form, e.g. "/images/contact-plant.webp"
 };

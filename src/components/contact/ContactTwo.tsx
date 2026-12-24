@@ -59,7 +59,7 @@ export default function ContactTwo() {
           </div>
 
           <div className="c2-chair pointer-events-none absolute bottom-[0%] left-[63%] z-[2] h-[66%] w-auto max-md:left-[52%] max-md:h-[50%]">
-            <div className="relative h-full aspect-[487/768] drop-shadow-[0_36px_36px_rgba(60,40,20,0.22)]">
+            <div className="relative h-full aspect-[925/1290] drop-shadow-[0_36px_36px_rgba(60,40,20,0.22)]">
               <Image src={CONTACT_IMAGES.chair} alt="" fill sizes="320px" className="object-contain" />
             </div>
           </div>

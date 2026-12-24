@@ -70,7 +70,7 @@ Change the file paths in `src/lib/contact.ts` (`CONTACT_IMAGES`) once the images
 > cream, oak and soft grey, editorial interior photography, shot on a 35mm lens at eye level,
 > natural shadows, no people, no text, photorealistic.
 
-### 2. Chair in front of the photo → `public/images/contact-chair.webp` (1400 × 1800, transparent PNG/WebP)
+### 2. Chair in front of the photo → `public/images/contact-chair-boucle.webp` (1400 × 1800, transparent PNG/WebP)
 
 > A single mid-century modern dining chair with a curved upholstered shell in burnt orange
 > wool bouclé and four tapered solid walnut legs, three-quarter front view, studio product shot,
