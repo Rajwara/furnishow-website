@@ -6,6 +6,7 @@ import PageMotion from "@/components/motion/PageMotion";
 import AboutHero from "@/components/about/AboutHero";
 import Handmade from "@/components/about/Handmade";
 import OurProcess from "@/components/test/OurProcess";
+import IdeasIntoSpaces from "@/components/test/IdeasIntoSpaces";
 import { ABOUT_PROCESS_IMAGES } from "@/lib/aboutProcess";
 import Philosophy from "@/components/about/Philosophy";
 import Timeline from "@/components/about/Timeline";
@@ -28,6 +29,7 @@ export default function AboutPage() {
       <main>
         <Handmade />
         <OurProcess images={ABOUT_PROCESS_IMAGES} arrowImg="/images/about/process-arrow.png" />
+        <IdeasIntoSpaces />
         <AboutHero />
         <Philosophy />
         <Timeline />
