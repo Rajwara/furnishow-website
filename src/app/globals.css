@@ -299,8 +299,3 @@ html.lenis { scroll-behavior: auto; }
   .c2-field input:focus,
   .c2-field textarea:focus { border-bottom-color: var(--color-ink); }
 }
-
-/* About "Our process": staggered cascade on large screens */
-@media (min-width: 1024px) {
-  .op-step { margin-left: var(--ml); width: var(--w); }
-}
