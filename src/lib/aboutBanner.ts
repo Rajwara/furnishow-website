@@ -1,17 +1,16 @@
 /**
- * The 6 products that rotate in front of "furnishow" on the About page banner.
- * `img` is a transparent cut-out. Stand-ins for now: once your AI images are uploaded to
- * public/images/about/ as about-banner-1 … about-banner-6, change each `img` to that file.
- * `slug` sets the product the caption links to (and the photo in the "Full collection" card).
+ * The 6 pieces that rotate in front of "furnishow" on the About page banner.
+ * `img` is a transparent cut-out in public/images/about/. The caption shows `label` and links
+ * to `href` (the matching shop category). `scale` enlarges long, low pieces so they read as big as the chairs. The "Full collection" card previews the next one.
  */
-export const ABOUT_BANNER = [
-  { slug: "luma-curved-arm-chair", img: "/images/about/handmade-chair.webp" }, // → about-banner-1
-  { slug: "soren-lounge-sofa", img: "/images/cutouts/soren-lounge-sofa.webp" }, // → about-banner-2
-  { slug: "valora-signature-dining-chair", img: "/images/cutouts/valora-signature-dining-chair.webp" }, // → about-banner-3
-  { slug: "nola-contour-arm-chair", img: "/images/cutouts/nola-contour-arm-chair.webp" }, // → about-banner-4
-  { slug: "elara-contemporary-storage-credenza", img: "/images/cutouts/elara-contemporary-storage-credenza.webp" }, // → about-banner-5
-  { slug: "luna-sculptural-ottoman-set", img: "/images/cutouts/luna-sculptural-ottoman-set.webp" }, // → about-banner-6
+export const ABOUT_BANNER: { img: string; label: string; href: string; scale?: number }[] = [
+  { img: "/images/about/about-banner-1.webp", label: "Arm Chairs", href: "/shop?category=arm-chairs" },
+  { img: "/images/about/about-banner-2.webp", label: "Sofa Sets", href: "/shop?category=sofa-sets", scale: 1.35 },
+  { img: "/images/about/about-banner-3.webp", label: "Dining Chairs", href: "/shop?category=dining-chairs" },
+  { img: "/images/about/about-banner-4.webp", label: "Arm Chairs", href: "/shop?category=arm-chairs" },
+  { img: "/images/about/about-banner-5.webp", label: "Credenza", href: "/shop?category=credenza", scale: 1.35 },
+  { img: "/images/about/about-banner-6.webp", label: "Ottoman / Bench", href: "/shop?category=ottoman-bench", scale: 1.1 },
 ];
 
-/** Seconds each product stays in front before the next one comes in. */
+/** Seconds each piece stays in front before the next one comes in. */
 export const ABOUT_BANNER_SECONDS = 4;

@@ -7,15 +7,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ArrowButton from "../ArrowButton";
 import { ABOUT_BANNER, ABOUT_BANNER_SECONDS } from "@/lib/aboutBanner";
-import { getProduct } from "@/lib/products";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const WORD = "furnishow";
-const ITEMS = ABOUT_BANNER.map((b) => {
-  const p = getProduct(b.slug)!;
-  return { ...b, name: p.name, photo: p.images[0] };
-});
+const ITEMS = ABOUT_BANNER;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
@@ -78,22 +74,23 @@ export default function Handmade() {
             >
               {ITEMS.map((it, i) => (
                 <Image
-                  key={it.slug}
+                  key={it.img}
                   src={it.img}
-                  alt={i === active ? it.name : ""}
+                  alt={i === active ? `Furnishow ${it.label.toLowerCase()}` : ""}
                   aria-hidden={i !== active}
                   fill
                   priority={i < 2}
                   sizes="(min-width:768px) 38vw, 72vw"
-                  className={`object-contain object-bottom transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${
-                    i === active ? "translate-y-0 scale-100 opacity-100" : "translate-y-10 scale-[0.94] opacity-0"
+                  style={{ scale: String((it.scale ?? 1) * (i === active ? 1 : 0.94)), transformOrigin: "50% 100%" }}
+                  className={`object-contain object-bottom transition-[opacity,translate,scale] duration-[900ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${
+                    i === active ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
                   }`}
                 />
               ))}
             </div>
             {/* which product is in front, linking to it */}
             <Link
-              href={`/shop/${ITEMS[active].slug}`}
+              href={ITEMS[active].href}
               className="pointer-events-auto relative mx-auto mt-4 flex w-max max-w-full items-center gap-2 text-[13px] font-medium text-ink-2 hover:text-accent"
               aria-live="polite"
             >
@@ -101,7 +98,7 @@ export default function Handmade() {
                 {pad(active + 1)} / {pad(ITEMS.length)}
               </span>
               <span className="h-px w-5 bg-ink/30" />
-              {ITEMS[active].name} →
+              Shop {ITEMS[active].label} →
             </Link>
           </div>
 
@@ -120,12 +117,12 @@ export default function Handmade() {
               <span className="relative block aspect-square overflow-hidden rounded-[22px] border-4 border-white bg-[#e4deda] shadow-[0_20px_40px_-24px_rgba(12,11,10,.45)]">
                 {ITEMS.map((it, i) => (
                   <Image
-                    key={it.slug}
-                    src={it.photo}
+                    key={it.img}
+                    src={it.img}
                     alt=""
                     fill
                     sizes="190px"
-                    className={`object-cover transition-[opacity,scale] duration-700 group-hover:scale-110 ${i === next ? "opacity-100" : "opacity-0"}`}
+                    className={`object-contain p-5 transition-[opacity,scale] duration-700 group-hover:scale-110 ${i === next ? "opacity-100" : "opacity-0"}`}
                   />
                 ))}
               </span>
