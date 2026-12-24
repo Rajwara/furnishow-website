@@ -7,7 +7,9 @@ import s from "./OurProcess.module.css";
 
 const sora = Sora({ subsets: ["latin"], weight: "600", variable: "--font-sora" });
 
-type Step = { n: string; title: string; text: string; img: string; alt: string };
+type Step = { n: string; title: string; text: string; img: string; alt: string; pos?: string };
+/** Optional photos to use instead of the default ones, in step order (pos = which part shows in the strip). */
+export type ProcessImage = { src: string; alt: string; pos?: string };
 
 /* Images: wide strips work best (the box is 95px tall, 150px on tablet/phone). */
 const top: Step[] = [
@@ -29,7 +31,7 @@ function StepCard({ step, arrow }: { step: Step; arrow: boolean }) {
       <div className={s.body}>
         <p className={s.label}>Step {step.n}</p>
         <div className={s.media}>
-          <Image src={step.img} alt={step.alt} fill sizes="(max-width:600px) 100vw, (max-width:1080px) 50vw, 380px" />
+          <Image src={step.img} alt={step.alt} style={step.pos ? { objectPosition: step.pos } : undefined} fill sizes="(max-width:600px) 100vw, (max-width:1080px) 50vw, 380px" />
         </div>
         <h3>{step.title}</h3>
         <p>{step.text}</p>
@@ -42,7 +44,11 @@ function StepCard({ step, arrow }: { step: Step; arrow: boolean }) {
  * Five steps laid out as a staircase joined by elbow arrows. As each row
  * scrolls into view it fades in and the whole column slides up into place.
  */
-export default function OurProcess() {
+export default function OurProcess({ images }: { images?: ProcessImage[] }) {
+  const use = (st: Step): Step => {
+    const im = images?.[Number(st.n) - 1];
+    return im ? { ...st, img: im.src, alt: im.alt, pos: im.pos } : st;
+  };
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -79,13 +85,13 @@ export default function OurProcess() {
 
         <div className={s.steps}>
           <div className={`${s.row} ${s.rowTop}`}>
-            {top.map((st) => <StepCard key={st.n} step={st} arrow />)}
+            {top.map((st) => <StepCard key={st.n} step={use(st)} arrow />)}
           </div>
           <div className={`${s.row} ${s.rowMiddle}`}>
-            {middle.map((st) => <StepCard key={st.n} step={st} arrow />)}
+            {middle.map((st) => <StepCard key={st.n} step={use(st)} arrow />)}
           </div>
           <div className={`${s.row} ${s.rowBottom}`}>
-            {bottom.map((st) => <StepCard key={st.n} step={st} arrow={false} />)}
+            {bottom.map((st) => <StepCard key={st.n} step={use(st)} arrow={false} />)}
           </div>
         </div>
       </div>
