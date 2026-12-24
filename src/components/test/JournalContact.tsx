@@ -33,7 +33,20 @@ const Arrow = () => (
  * room photo. Blocks fade up as they scroll in (cards staggered); cards zoom
  * their photo on hover. The form is a demo and is not connected yet.
  */
-export default function JournalContact() {
+type Props = {
+  /** Show only the enquiry panel (no journal). */
+  enquiryOnly?: boolean;
+  /** Options for the "Project type" dropdown. */
+  types?: string[];
+  /** If set, sending opens the visitor's email app with the enquiry addressed here. */
+  mailTo?: string;
+  /** Photo behind the panel. */
+  scene?: string;
+};
+
+const DEFAULT_TYPES = ["Residential", "Workplace", "Hospitality", "Something else"];
+
+export default function JournalContact({ enquiryOnly = false, types = DEFAULT_TYPES, mailTo, scene = IMG.scene }: Props = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState("");
 
@@ -56,6 +69,7 @@ export default function JournalContact() {
   return (
     <div ref={rootRef} className={`${s.sx} ${lora.variable}`}>
       {/* JOURNAL */}
+      {!enquiryOnly && (
       <section className={s.journal} aria-labelledby="sx-journal-title">
         <div className="container-x">
           <div className={`${s.head} ${s.reveal}`}>
@@ -92,10 +106,11 @@ export default function JournalContact() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ENQUIRY */}
       <section id="enquiry" className={s.enquiry} aria-labelledby="sx-enquiry-title">
-        <Image className={s.scene} src={IMG.scene} alt="" fill sizes="100vw" />
+        <Image className={s.scene} src={scene} alt="" fill sizes="100vw" />
         <div className={s.shade} />
         <div className={`${s.panel} ${s.reveal}`}>
           <p className={s.eyebrow}>Begin a commission</p>
@@ -105,8 +120,16 @@ export default function JournalContact() {
             className={s.form}
             onSubmit={(e) => {
               e.preventDefault();
-              // TODO: send the data to a form handler here.
-              setStatus("Demo only: this form is not connected yet.");
+              if (!mailTo) {
+                setStatus("Demo only: this form is not connected yet.");
+                return;
+              }
+              const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+              const body = [`Name: ${d.name}`, `Email: ${d.email}`, `Project type: ${d.type}`, `Location: ${d.city}`, d.start ? `Preferred start: ${d.start}` : null]
+                .filter((l) => l !== null)
+                .join("\n");
+              window.location.href = `mailto:${mailTo}?subject=${encodeURIComponent(`Custom furniture enquiry from ${d.name}`)}&body=${encodeURIComponent(body)}`;
+              setStatus("Your email app should open with your enquiry ready to send.");
             }}
           >
             <label className={`${s.field} ${s.wide}`}>
@@ -119,11 +142,10 @@ export default function JournalContact() {
             </label>
             <label className={s.field}>
               Project type *
-              <select name="type" required defaultValue="Residential">
-                <option>Residential</option>
-                <option>Workplace</option>
-                <option>Hospitality</option>
-                <option>Something else</option>
+              <select name="type" required defaultValue={types[0]}>
+                {types.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
               </select>
             </label>
             <label className={s.field}>

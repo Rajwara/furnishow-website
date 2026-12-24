@@ -14,6 +14,7 @@ type MegaKey = "shop" | "rooms" | "about" | "blog";
 const links: { label: string; href: string; mega?: MegaKey }[] = [
   { label: "Shop", href: "/shop", mega: "shop" },
   { label: "Rooms", href: "/#spaces", mega: "rooms" },
+  { label: "Custom Furniture", href: "/custom-furniture" },
   { label: "About", href: "/about", mega: "about" },
   { label: "Blog", href: "/blog", mega: "blog" },
   { label: "Contact", href: "#contact" },
@@ -249,7 +250,7 @@ export default function Navbar() {
     >
       <nav className={`container-x flex items-center justify-between transition-[height] duration-500 ${scrolled ? "h-14" : "h-16"}`}>
         <Logo />
-        <ul className="hidden h-full items-stretch gap-7 md:flex">
+        <ul className="hidden h-full items-stretch gap-4 md:flex lg:gap-7">
           {links.map((l) => (
             <li
               key={l.label}
@@ -260,7 +261,7 @@ export default function Navbar() {
               <MLink
                 href={l.href}
                 onClick={close}
-                className={`flex items-center gap-1 text-[14px] font-semibold leading-[16.8px] tracking-[-0.14px] text-ink transition-colors hover:text-accent ${
+                className={`flex items-center gap-1 whitespace-nowrap text-[14px] font-semibold leading-[16.8px] tracking-[-0.14px] text-ink transition-colors hover:text-accent ${
                   isActive(l.href) ? "underline decoration-accent decoration-2 underline-offset-[6px]" : ""
                 } ${l.mega && mega === l.mega ? "text-accent" : ""}`}
               >
