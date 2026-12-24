@@ -3,6 +3,7 @@ import Link from "next/link";
 import { formatPrice, type Product } from "@/lib/products";
 import { COLORS, colorsOf, isBestSeller, onSale } from "@/lib/shopFilters";
 import { toggleSaved, useSaved } from "@/lib/saved";
+import { addToCart } from "@/lib/cart";
 import s from "./ShopCard.module.css";
 
 /**
@@ -53,7 +54,7 @@ export default function ShopCard({
               <path d="M12 20.3s-7.8-4.6-7.8-10.3A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.8 2.6c0 5.7-7.8 10.3-7.8 10.3Z" />
             </svg>
           </button>
-          <button type="button" className={s.tool} aria-label={`Quick shop: ${p.name}`} onClick={() => onQuick(p)}>
+          <button type="button" className={s.tool} aria-label={`Add ${p.name} to bag`} onClick={() => addToCart(p.slug)}>
             <svg viewBox="0 0 24 24" aria-hidden>
               <path d="M5.5 8.5h13l-1 11.5h-11l-1-11.5ZM9 8.5V7a3 3 0 0 1 6 0v1.5" />
             </svg>

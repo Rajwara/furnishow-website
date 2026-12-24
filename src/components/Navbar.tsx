@@ -4,7 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Search, UserRound, X } from "lucide-react";
+import CartButton from "./cart/CartButton";
 import Logo from "./Logo";
 import SearchField from "./SearchField";
 import { formatPrice } from "@/lib/products";
@@ -353,10 +354,7 @@ export default function Navbar() {
           <div className="hidden sm:block">
             <AccountMenu />
           </div>
-          <button aria-label="Cart, 2 items" className="relative grid h-9 w-9 place-items-center rounded-full text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink">
-            <ShoppingBag className="h-[19px] w-[19px]" />
-            <span className="absolute right-0.5 top-0.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-accent text-[8px] font-medium text-white">2</span>
-          </button>
+          <CartButton />
         </div>
       </nav>
 

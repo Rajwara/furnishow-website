@@ -9,6 +9,7 @@ import PageMotion from "@/components/motion/PageMotion";
 import Button from "@/components/Button";
 import ProductGallery from "@/components/shop/ProductGallery";
 import RelatedGrid from "@/components/shop/RelatedGrid";
+import AddToBag from "@/components/cart/AddToBag";
 import SubHeading from "@/components/SubHeading";
 import { categorySlug, formatPrice, getProduct, products } from "@/lib/products";
 
@@ -91,8 +92,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </ul>
 
               <div className="mt-8 flex flex-wrap gap-x-4 gap-y-3">
-                <Button href="/contact">Enquire about this piece</Button>
-                <Button href="/shop" variant="outline">Continue shopping</Button>
+                <AddToBag slug={p.slug} />
+                <Button href="/contact" variant="outline">Enquire</Button>
               </div>
               <p className="mt-3 text-[12px] text-body">SKU: {p.sku}</p>
 

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { addToCart } from "@/lib/cart";
 import ArrowButton from "./ArrowButton";
 import { lenisStore } from "./motion/MotionProvider";
 import { buttonClass, ButtonInner } from "./Button";
@@ -86,9 +87,9 @@ export default function QuickView({ product, onClose }: { product: Product | nul
                 </ul>
               )}
               <div className={s.buy} onClick={onClose}>
-                <ArrowButton href={`/shop/${p.slug}`}>{p.model ? "View details & 3D model" : "View full details"}</ArrowButton>
-                <Link href="/contact" className={buttonClass("outline")}>
-                  <ButtonInner>Enquire about this piece</ButtonInner>
+                <ArrowButton onClick={() => addToCart(p.slug)}>Add to bag</ArrowButton>
+                <Link href={`/shop/${p.slug}`} className={buttonClass("outline")}>
+                  <ButtonInner>{p.model ? "Details & 3D model" : "View full details"}</ButtonInner>
                 </Link>
               </div>
               <p className={s.note}>✓ &nbsp;Delivered in 3–6 weeks · 14-day returns</p>
