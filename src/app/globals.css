@@ -278,3 +278,24 @@ html.lenis { scroll-behavior: auto; }
 [data-mega="open"] [data-mega-item]:nth-child(4) { animation-delay: 0.12s; }
 [data-mega="open"] [data-mega-item]:nth-child(5) { animation-delay: 0.16s; }
 @media (prefers-reduced-motion: reduce) { [data-mega="open"] [data-mega-item] { animation: none; } }
+
+/* Contact 2 form fields: underline inputs that darken on focus */
+@layer components {
+  .c2-field input,
+  .c2-field textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    background: transparent;
+    padding: 10px 0;
+    font-size: 15px;
+    color: var(--color-ink);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.3s;
+  }
+  .c2-field input::placeholder,
+  .c2-field textarea::placeholder { color: var(--color-body); opacity: 0.8; }
+  .c2-field input:focus,
+  .c2-field textarea:focus { border-bottom-color: var(--color-ink); }
+}
