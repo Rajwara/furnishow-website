@@ -24,10 +24,15 @@ const bottom: Step[] = [
   { n: "05", title: "Final Touch", text: "A complete review and styling ensure your space feels truly finished and personal.", img: "/images/test/process-5-bench.webp", alt: "Low bench beneath a round mirror in a concrete room" },
 ];
 
-function StepCard({ step, arrow }: { step: Step; arrow: boolean }) {
+function StepCard({ step, arrow, arrowImg }: { step: Step; arrow: boolean; arrowImg?: string }) {
   return (
     <article className={s.step}>
-      {arrow && <span className={s.arrow} aria-hidden="true" />}
+      {arrow &&
+        (arrowImg ? (
+          <span className={`${s.arrow} ${s.arrowImg}`} style={{ backgroundImage: `url(${arrowImg})` }} aria-hidden="true" />
+        ) : (
+          <span className={s.arrow} aria-hidden="true" />
+        ))}
       <div className={s.body}>
         <p className={s.label}>Step {step.n}</p>
         <div className={s.media}>
@@ -44,7 +49,8 @@ function StepCard({ step, arrow }: { step: Step; arrow: boolean }) {
  * Five steps laid out as a staircase joined by elbow arrows. As each row
  * scrolls into view it fades in and the whole column slides up into place.
  */
-export default function OurProcess({ images }: { images?: ProcessImage[] }) {
+/** `images` and `arrowImg` (a transparent arrow image) are optional; without them the defaults are used. */
+export default function OurProcess({ images, arrowImg }: { images?: ProcessImage[]; arrowImg?: string }) {
   const use = (st: Step): Step => {
     const im = images?.[Number(st.n) - 1];
     return im ? { ...st, img: im.src, alt: im.alt, pos: im.pos } : st;
@@ -85,10 +91,10 @@ export default function OurProcess({ images }: { images?: ProcessImage[] }) {
 
         <div className={s.steps}>
           <div className={`${s.row} ${s.rowTop}`}>
-            {top.map((st) => <StepCard key={st.n} step={use(st)} arrow />)}
+            {top.map((st) => <StepCard key={st.n} step={use(st)} arrow arrowImg={arrowImg} />)}
           </div>
           <div className={`${s.row} ${s.rowMiddle}`}>
-            {middle.map((st) => <StepCard key={st.n} step={use(st)} arrow />)}
+            {middle.map((st) => <StepCard key={st.n} step={use(st)} arrow arrowImg={arrowImg} />)}
           </div>
           <div className={`${s.row} ${s.rowBottom}`}>
             {bottom.map((st) => <StepCard key={st.n} step={use(st)} arrow={false} />)}

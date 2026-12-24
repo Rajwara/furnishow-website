@@ -48,6 +48,12 @@
 .arrow::before { content: ""; position: absolute; inset: 0 0 0 6px; border: solid var(--pr-line); border-width: 1px 0 0 1px; }
 .arrow::after { content: ""; position: absolute; left: 1px; bottom: -1px; border: solid transparent; border-width: 7px 5.5px 0; border-top-color: var(--pr-line); }
 
+/* Optional image arrow (hand-drawn), drawn in from top to bottom as its row appears */
+.arrowImg { flex-basis: 84px; height: 130px; background: center / contain no-repeat; opacity: .75; margin-top: 70px; }
+.arrowImg::before, .arrowImg::after { display: none; }
+.ready .row .arrowImg { clip-path: inset(0 0 100% 0); }
+.ready .row.visible .arrowImg { clip-path: inset(0 0 0 0); transition: clip-path 1.2s var(--pr-ease) .35s; }
+
 /* Scroll reveal: only applied once the script has run */
 .ready .steps { transform: translateY(100px); }
 .ready .steps.visible { transform: none; transition: transform var(--pr-duration) var(--pr-ease); }
