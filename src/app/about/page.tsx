@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
 import AboutHero from "@/components/about/AboutHero";
+import Handmade from "@/components/about/Handmade";
 import Philosophy from "@/components/about/Philosophy";
 import Timeline from "@/components/about/Timeline";
 import Numbers from "@/components/about/Numbers";
@@ -24,6 +25,7 @@ export default function AboutPage() {
       <Navbar />
       <main>
         <AboutHero />
+        <Handmade />
         <Philosophy />
         <Timeline />
         <Numbers />
