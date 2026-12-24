@@ -128,3 +128,24 @@ Upload to `public/images/about/` as `process-1` … `process-5`, then change eac
 | `process-3` | Planning | close-up of a craftsman's workbench with a technical chair drawing, a steel ruler, a pencil and a measuring tape, a stack of fine oak planks and brass fittings, warm side light in a dark workshop |
 | `process-4` | Handcrafting | a softly lit woodworking studio, hands sanding the curved arm of a solid oak chair frame, fine sawdust floating in a warm beam of light, hand tools hanging on a dark wall behind |
 | `process-5` | Final touch | a finished serene living room at dusk, a curved cream bouclé sofa with a walnut side table, a ceramic lamp glowing warm, an olive tree in a terracotta pot, soft evening light through linen curtains |
+
+## Homepage "Crafted for Modern Living" room photos (12, one per featured product)
+
+Box: 1422 × 543 on desktop (very wide, about 2.6 : 1). The product card covers the left quarter. On phones the middle of the photo shows, cropped almost square.
+Generate at 21:9 (or 16:9), as large as possible. Keep the product centre-right, the left quarter quiet, and nothing important at the very top or bottom.
+Upload to public/images/featured/ named `featured-<n>` (1–12); they're wired up through `heroRoomImages` in src/lib/featured.ts.
+
+The full prompts are in the chat reply of 2026-12-24 and repeated here:
+
+1. Arden Contemporary Sofa: tan cognac leather 3-seater, slim tapered dark legs; sun-drenched terracotta plaster living room, arched glowing niche, floor-to-ceiling windows, plants.
+2. Aurelia Dining Chair: cream bouclé curved-back chair, dark walnut legs with brass tips; a pair at a pale oak table by a tall arched window, morning light, linen and ceramics.
+3. Luma Curved Arm Chair: olive-mustard velvet barrel chair on a slim brass frame; sage plaster reading nook, round window, warm low sun.
+4. Aveline Panel Bed: tall channel-tufted ivory headboard spanning walnut bedside tables; calm bedroom, limewash walls, sheer curtains, soft dawn light.
+5. Arlo Sculptural Console Table: light oak top on two carved rounded legs; bright hallway, arched mirror, stone floor, olive branches.
+6. Forma Modular Coffee Table Set: angular smoked-bronze and grey marble nesting blocks; open-plan lounge, low taupe sofa, concrete-and-wood, afternoon shadows.
+7. Luna Sculptural Ottoman Set: three plum-burgundy velvet cushioned cubes; blush plaster dressing room or lounge, round mirror, soft glow.
+8. Aurelia Radiant Wood Credenza: dark walnut sideboard with a sunburst marquetry door, thin marble top; moody dining room, lamp and art above.
+9. Vero Sculptural End Table: small round smoked-glass top on crossing gold wire legs; beside a cream sofa in a sunlit corner with a big palm.
+10. Orion Luxe TV Console: long low black lacquer console with brass diagonal accents; modern media wall in fluted walnut, evening light.
+11. Vela Marble Dining Table: dark Emperador-brown marble top on brushed-brass slab legs; dramatic dining room, sculptural pendant, tall windows at dusk.
+12. Obsidian Luxe Foyer Table: round black-and-gold marble top on black marble cylinder legs; grand round foyer, curved stair, skylight.
