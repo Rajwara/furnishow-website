@@ -24,8 +24,8 @@ export default function AboutPage() {
       <AnnouncementBar />
       <Navbar />
       <main>
-        <AboutHero />
         <Handmade />
+        <AboutHero />
         <Philosophy />
         <Timeline />
         <Numbers />

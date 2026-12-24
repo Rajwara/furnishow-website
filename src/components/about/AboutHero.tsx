@@ -15,9 +15,9 @@ export default function AboutHero() {
       <div className="container-x grid items-center gap-12 md:grid-cols-[1.15fr_1fr]">
         <div>
           <Eyebrow className="!text-[11.5px] !leading-[1.2] !tracking-[0.16em]">About Furnishow</Eyebrow>
-          <h1 data-split data-delay="0.35" className="mt-5 font-heading text-[44px] font-bold leading-[1.2] tracking-[-0.03em] text-ink sm:text-[56px] lg:text-[68px] xl:text-[80px]">
+          <h2 data-split data-delay="0.35" className="mt-5 font-heading text-[44px] font-bold leading-[1.2] tracking-[-0.03em] text-ink sm:text-[56px] lg:text-[68px] xl:text-[80px]">
             Furniture Worth Keeping, Made To Be Handed Down.
-          </h1>
+          </h2>
           <p data-reveal data-delay="0.6" className="mt-6 max-w-lg text-[18px] leading-[1.5] text-ink">
             For sixteen years we&rsquo;ve designed and handcrafted pieces that carry{" "}
             warmth, character and lasting quality into homes across more than 40
