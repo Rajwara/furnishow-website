@@ -54,3 +54,56 @@ Goal: the product styled in a real room, wide enough for the 1422 × 543 slidesh
 
 - Upload the product's shop photo as a reference image (most tools accept one) so the generated piece matches the real product.
 - Keep the same light ("warm natural afternoon light") and lens in every prompt so the slides look like one shoot.
+
+---
+
+## Contact 2 page (`/contact-2`)
+
+Change the file paths in `src/lib/contact.ts` (`CONTACT_IMAGES`) once the images are uploaded.
+
+### 1. Room photo behind the heading → `public/images/contact-room.webp` (2400 × 1500, landscape)
+
+> Bright, airy Scandinavian-style interior, wide shot of an empty room with tall white panelled double
+> doors standing open onto a sunlit hallway, pale oak herringbone floor, warm white walls, soft morning
+> daylight from the left, a slim brass floor lamp in the corner, generous empty floor space in the
+> lower right third (a chair will be placed there later), calm and minimal, warm neutral palette of
+> cream, oak and soft grey, editorial interior photography, shot on a 35mm lens at eye level,
+> natural shadows, no people, no text, photorealistic.
+
+### 2. Chair in front of the photo → `public/images/contact-chair.webp` (1400 × 1800, transparent PNG/WebP)
+
+> A single mid-century modern dining chair with a curved upholstered shell in burnt orange
+> wool bouclé and four tapered solid walnut legs, three-quarter front view, studio product shot,
+> isolated on a plain transparent background (or flat #E4DEDA background for easy removal), soft even
+> studio lighting, subtle contact shadow only, sharp focus, photorealistic, no props, no text.
+
+### 3. Optional plant beside the form → `public/images/contact-plant.webp` (1000 × 1800, transparent)
+
+> A tall fiddle-leaf fig plant in a round woven seagrass basket, full plant visible from the basket
+> to the top leaves, side view, isolated on a transparent background, soft studio light, photorealistic.
+
+Then set `plant: "/images/contact-plant.webp"` in `src/lib/contact.ts`.
+
+---
+
+## Test page: "Create your space with us" cards
+
+Tall portrait rooms, **1200 × 1800 (2:3)**, saved as `public/images/spaces/<name>.webp`.
+Use this base and swap the bracketed part:
+
+> Editorial interior photograph, tall portrait framing, **[ROOM]**, handcrafted solid wood furniture
+> and natural fabrics, warm neutral palette (cream, oak, walnut, soft clay), soft natural daylight
+> from a large window, calm and uncluttered, a clear darker area at the bottom of the frame for white
+> text, shot on a 35mm lens, photorealistic, no people, no text, no logos.
+
+| File | [ROOM] |
+|---|---|
+| `living.webp` | a living room with a deep cream bouclé sofa, an oval oak coffee table and a wool rug |
+| `dining.webp` | a dining room with a long solid oak table, six curved upholstered chairs and a paper pendant lamp |
+| `bedroom.webp` | a bedroom with a low oak platform bed, linen bedding and walnut bedside tables |
+| `reading.webp` | a reading corner with an ochre velvet arm chair, a brass floor lamp and a small side table |
+| `office.webp` | a home office with a solid oak desk, a woven-seat chair and open shelves |
+| `storage.webp` | a wall with a long walnut sideboard with fluted doors, ceramics and a framed print above |
+| `lounge.webp` | a lounge with a sculpted curved sofa in warm terracotta fabric and a round travertine table |
+
+Then change each `img` in `src/components/test/SpaceFan.tsx` to `/images/spaces/<name>.webp`.

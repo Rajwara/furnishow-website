@@ -3,6 +3,7 @@ import AnnouncementBar from "@/components/promo/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
+import SpaceFan from "@/components/test/SpaceFan";
 import CraftedHero from "@/components/test/CraftedHero";
 import Guarantees from "@/components/Guarantees";
 import Testimonials from "@/components/Testimonials";
@@ -26,6 +27,7 @@ export default function TestPage() {
       <Navbar />
       <main>
         <CraftedHero />
+        <SpaceFan />
         <DesignedBeyondTrends />
         <IdeasIntoSpaces />
         <MarqueeHero />
