@@ -1,6 +1,6 @@
 import AnnouncementBar from "@/components/promo/AnnouncementBar";
 import HeroSlider from "@/components/promo/HeroSlider";
-import { HERO } from "@/components/home-v2/data";
+import { HOME_BANNER } from "@/lib/homeBanner";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrowseBySpace from "@/components/BrowseBySpace";
@@ -22,7 +22,7 @@ export default function Home() {
       <main>
         {/* 36px announcement bar + 64px menu above the slideshow */}
         {/* edge matches .container-x (1470px wide, 24px padding) so the text lines up with the menu */}
-        <HeroSlider slides={HERO} label="Featured" priority offset="100px" edge="max(24px, calc((100% - 1470px) / 2 + 24px))" cta="arrow" ctaLabel="Shop the collection" />
+        <HeroSlider slides={HOME_BANNER} label="Featured" priority offset="100px" edge="max(24px, calc((100% - 1470px) / 2 + 24px))" cta="arrow" ctaLabel="Shop the collection" />
         <Hero />
         <Marquee />
         <BrowseBySpace />
