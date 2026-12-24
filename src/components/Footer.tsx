@@ -1,58 +1,93 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUp, Lock, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { ArrowUp, Clock, Lock, Mail, MapPin, Phone, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import Logo from "./Logo";
 import SubHeading from "./SubHeading";
-import ArrowButton from "./ArrowButton";
 import SocialIcon from "./SocialIcon";
+import Newsletter from "./footer/Newsletter";
 import { CONTACT } from "@/lib/contact";
 
 const perks = [
-  { icon: Truck, label: "Free white-glove delivery" },
-  { icon: ShieldCheck, label: "10-year warranty" },
-  { icon: RotateCcw, label: "30-day easy returns" },
-  { icon: Lock, label: "Secure checkout" },
+  { icon: Truck, label: "Free white-glove delivery", note: "Placed in the room you choose" },
+  { icon: ShieldCheck, label: "10-year warranty", note: "On every frame we make" },
+  { icon: RotateCcw, label: "30-day easy returns", note: "If it doesn't feel like home" },
+  { icon: Lock, label: "Secure checkout", note: "Encrypted, card or transfer" },
 ];
 
-const cols = [
-  { title: "Shop", links: [["All Products", "/shop"], ["Sofas", "/shop?category=sofa-sets"], ["Beds", "/shop?category=beds"], ["Dining Tables", "/shop?category=dining-tables"], ["Credenzas", "/shop?category=credenza"]] },
-  { title: "Company", links: [["Home", "/"], ["About Us", "/about"], ["Contact Us", "/contact"], ["Blog", "/blog"]] },
-  { title: "Utility Pages", links: [["Password Protected", "#"], ["Page Not Found", "#"], ["Style Guide", "#"], ["Changelog", "#"], ["Licenses", "#"]] },
+const cols: { title: string; links: [string, string][] }[] = [
+  {
+    title: "Shop",
+    links: [
+      ["All products", "/shop"],
+      ["Sofas", "/shop?category=sofa-sets"],
+      ["Arm chairs", "/shop?category=arm-chairs"],
+      ["Beds", "/shop?category=beds"],
+      ["Dining tables", "/shop?category=dining-tables"],
+      ["Best sellers", "/shop?only=best"],
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      ["Our story", "/about"],
+      ["How it's made", "/about#process"],
+      ["Journal", "/blog"],
+      ["Contact us", "/contact"],
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      ["Custom furniture", "/custom-furniture"],
+      ["Book a studio visit", "/contact"],
+      ["Pieces in 3D", "/shop?only=3d"],
+      ["On sale", "/shop?only=sale"],
+    ],
+  },
 ];
 
+const linkClass = "font-heading text-[14.5px] font-medium tracking-[-0.01em] text-white/60 transition-colors hover:text-white";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-ink text-white">
+    <footer id="contact" className="overflow-hidden bg-ink text-white">
       <div className="container-x">
-        <ul data-stagger className="grid grid-cols-2 gap-4 border-b border-white/10 py-5 md:grid-cols-4">
-          {perks.map((p, i) => (
-            <li key={p.label} className={`flex items-center gap-2 text-[13.5px] font-semibold leading-[16.2px] tracking-[-0.135px] ${i === 3 ? "md:justify-end" : ""}`}>
-              <p.icon className="h-3.5 w-3.5 text-accent" /> {p.label}
+        {/* Newsletter */}
+        <div data-reveal className="grid gap-8 border-b border-white/10 py-14 md:py-16 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:items-center lg:gap-16">
+          <div>
+            <SubHeading className="!text-white/70">The Furnishow letter</SubHeading>
+            <h2 className="mt-4 max-w-[640px] font-heading text-[clamp(30px,4vw,54px)] font-bold uppercase leading-[0.98] tracking-[-0.05em]">
+              New pieces, studio stories &amp; early sale access
+            </h2>
+          </div>
+          <div className="min-w-0">
+            <Newsletter />
+            <p className="pl-6 text-[12.5px] text-white/40">One letter a month. Unsubscribe any time.</p>
+          </div>
+        </div>
+
+        {/* Perks */}
+        <ul data-stagger className="grid grid-cols-2 gap-x-6 gap-y-6 border-b border-white/10 py-8 lg:grid-cols-4">
+          {perks.map((p) => (
+            <li key={p.label} className="flex items-start gap-3.5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/[0.07] text-tan">
+                <p.icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden />
+              </span>
+              <span>
+                <span className="block text-[14px] font-semibold leading-[1.25]">{p.label}</span>
+                <span className="mt-1 block text-[12.5px] leading-[1.35] text-white/45">{p.note}</span>
+              </span>
             </li>
           ))}
         </ul>
 
-        <div data-stagger className="grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+        {/* Brand, links and visit */}
+        <div data-stagger className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.3fr] lg:gap-x-10">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Logo dark />
-            <p className="mt-4 max-w-[300px] text-[16px] leading-6 text-white/55">
+            <p className="mt-5 max-w-[320px] text-[15px] leading-[1.6] text-white/55">
               Handcrafted furniture designed to bring warmth, character and lasting quality to every home.
             </p>
-            <ArrowButton href="/shop" light className="mt-6">
-              Shop the collection
-            </ArrowButton>
-            <SubHeading className="mt-7 !text-white">Join our newsletter</SubHeading>
-            <form className="mt-3 flex max-w-[240px] items-center rounded-full bg-white/10 p-1 pl-4">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="w-full bg-transparent text-[14px] placeholder:text-white/40 focus:outline-none"
-              />
-              <button type="submit" aria-label="Subscribe" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-ink">
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </form>
-            <div className="mt-6 flex gap-2">
+            <div className="mt-7 flex gap-2">
               {CONTACT.socials.map((s) => (
                 <a
                   key={s.label}
@@ -60,40 +95,73 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-white hover:bg-white hover:text-ink"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-white hover:bg-white hover:text-ink"
                 >
-                  <SocialIcon name={s.label} className="h-[15px] w-[15px]" />
+                  <SocialIcon name={s.label} className="h-4 w-4" />
                 </a>
               ))}
             </div>
           </div>
+
           {cols.map((c) => (
-            <div key={c.title}>
-              <p className="font-heading text-[16px] font-bold uppercase leading-[21px] tracking-[-0.03em] text-white">{c.title}</p>
-              <ul className="mt-4 space-y-2.5">
+            <nav key={c.title} aria-label={c.title}>
+              <p className="font-heading text-[13px] font-bold uppercase tracking-[0.06em] text-white/40">{c.title}</p>
+              <ul className="mt-5 space-y-3">
                 {c.links.map(([l, href]) => (
                   <li key={l}>
-                    <Link href={href} className="font-heading text-[14px] font-medium leading-[16.8px] tracking-[-0.14px] text-white/[0.72] hover:text-white">{l}</Link>
+                    <Link href={href} className={linkClass}>
+                      {l}
+                    </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
+
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+            <p className="font-heading text-[13px] font-bold uppercase tracking-[0.06em] text-white/40">Visit the studio</p>
+            <ul className="mt-5 space-y-3.5 text-[14px] leading-[1.45] text-white/70">
+              <li className="flex gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-tan" aria-hidden />
+                <span>{CONTACT.address.slice(1).join(", ")}</span>
+              </li>
+              <li className="flex gap-3">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-tan" aria-hidden />
+                <span>{CONTACT.hours}</span>
+              </li>
+              <li className="flex gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-tan" aria-hidden />
+                <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className="hover:text-white">
+                  {CONTACT.phone}
+                </a>
+              </li>
+              <li className="flex gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-tan" aria-hidden />
+                <a href={`mailto:${CONTACT.email}`} className="hover:text-white">
+                  {CONTACT.email}
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
+        {/* Wordmark */}
         <p
-          data-split
+          data-reveal
           aria-hidden
-          className="select-none text-center text-[17vw] font-heading font-bold leading-[0.85] tracking-[-0.06em] text-white/[0.06] xl:text-[210px]"
+          className="pointer-events-none -mb-[0.16em] select-none text-center font-heading text-[15.4vw] font-bold leading-[0.8] tracking-[-0.07em] bg-gradient-to-b from-white/[0.18] to-white/[0.02] bg-clip-text text-transparent min-[1470px]:text-[244px]"
         >
           FURNISHOW
         </p>
-        <div className="flex items-center justify-between border-t border-white/10 py-5 text-[12px] leading-[18px] text-white/55">
-          <p>© 2026 Furnishow — All rights reserved.</p>
-          <a href="#top" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-heading font-semibold uppercase leading-[14.4px] tracking-[0.02em] text-white/70 hover:text-white">
+      </div>
+
+      <div className="relative border-t border-white/10 bg-ink">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4 py-5 text-[12.5px] text-white/50">
+          <p>© 2026 Furnishow. Handmade with care.</p>
+          <a href="#top" className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap font-heading font-semibold uppercase tracking-[0.04em] text-white/70 hover:text-white">
             Back to top
-            <span className="grid h-6 w-6 place-items-center rounded-full border border-white/20">
-              <ArrowUp className="h-3 w-3" />
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-white/20 transition-colors group-hover:border-white group-hover:bg-white group-hover:text-ink">
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden />
             </span>
           </a>
         </div>

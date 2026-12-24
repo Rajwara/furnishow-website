@@ -89,6 +89,9 @@ body {
   visibility: hidden;
 }
 .split-line { padding-bottom: 0.06em; margin-bottom: -0.06em; }
+/* Headline masks hide the rising line above and below only, so tightly tracked letters at
+   either end of a line never lose their edges. */
+.split-line-mask { overflow: visible !important; clip-path: inset(-0.1em -0.3em 0 -0.3em); }
 
 /* Lenis smooth-scroll recommended styles */
 html.lenis, html.lenis body { height: auto; }

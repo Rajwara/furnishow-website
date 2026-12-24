@@ -20,17 +20,16 @@ export default function ShopPage() {
       <AnnouncementBar />
       <Navbar />
       <main>
-        <section className="bg-ivory pb-10 pt-14 sm:pt-20">
-          <div className="container-x grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">
-            <div>
-              <SubHeading data-reveal>The collection</SubHeading>
-              <h1 data-split data-delay="0.2" className="mt-5 font-heading text-[clamp(44px,7vw,104px)] font-bold uppercase leading-[0.92] tracking-[-0.05em] text-ink">
-                Shop all pieces
-              </h1>
-            </div>
-            <p data-reveal data-delay="0.4" className="text-[16px] leading-[1.6] text-body">
-              {products.length} handcrafted pieces across sofas, seating, beds, tables and storage. Filter by category, price or colour, or start with our
-              best sellers.
+        <section className="overflow-hidden bg-ivory pb-12 pt-12 text-center sm:pb-16 sm:pt-16">
+          <div className="container-x">
+            <SubHeading data-reveal className="justify-center">
+              {products.length} handcrafted pieces
+            </SubHeading>
+            <h1 data-split data-delay="0.15" className="mt-4 font-heading text-[clamp(64px,15vw,230px)] font-bold uppercase leading-[0.86] tracking-[-0.06em] text-ink">
+              The shop
+            </h1>
+            <p data-reveal data-delay="0.35" className="mx-auto mt-6 max-w-[520px] text-[15.5px] leading-[1.6] text-body">
+              Sofas, seating, beds, tables and storage, each made by hand to be lived with. Filter by room, material or finish to find yours.
             </p>
           </div>
         </section>

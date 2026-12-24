@@ -12,7 +12,7 @@
 .badge { padding: 3px 6px; border-radius: 2px; font-size: 12px; font-weight: 600; line-height: 1.3; background: var(--color-ink); color: #fff; }
 .badge.sale { background: #ba0f26; }
 .badge.best { background: var(--color-tan); color: var(--color-ink); }
-.badge.d3 { margin-left: auto; background: #fff; color: var(--color-ink); }
+.badge.d3 { background: #fff; color: var(--color-ink); }
 
 .qv { position: absolute; z-index: 3; inset: auto 0 0; display: flex; height: var(--qv); align-items: center; justify-content: center; gap: 10px; border-radius: 4px;
   background: var(--color-ink); color: #fff; font-size: 14px; font-weight: 600; opacity: 0; transform: translateY(calc(100% + 16px)); cursor: pointer;
@@ -52,4 +52,24 @@
   .pi s { margin-left: 0; font-size: 12.5px; }
   .dots { padding-top: 4px; }
   .dots i { width: 9px; height: 9px; }
+}
+
+/* Save and quick-shop buttons, top right of the photo */
+.badges { right: 84px; flex-wrap: wrap; }
+.tools { position: absolute; z-index: 3; top: 8px; right: 8px; display: flex; gap: 6px; }
+.tool {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92); color: var(--color-ink); box-shadow: 0 2px 8px rgba(12, 11, 10, 0.08);
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+.tool:hover { background: var(--color-ink); color: #fff; transform: scale(1.06); }
+.tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.tool.on { background: var(--color-ink); color: #fff; }
+.tool.on svg { fill: currentColor; }
+.tool:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .badges { right: 70px; }
+  .tools { top: 6px; right: 6px; gap: 4px; }
+  .tool { width: 28px; height: 28px; }
+  .tool svg { width: 14px; height: 14px; }
 }

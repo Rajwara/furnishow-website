@@ -73,3 +73,67 @@ export const BEST_SELLERS = [
 export const isBestSeller = (p: Product) => BEST_SELLERS.includes(p.slug);
 export const colorsOf = (p: Product): ColorId[] => productColors[p.slug] ?? [];
 export const priceOf = (p: Product) => p.salePrice ?? p.price ?? 0;
+
+/** Material families for the shop's Material filter, tagged from the product photos and details. */
+export const MATERIALS = [
+  { id: "wood", label: "Solid wood" },
+  { id: "fabric", label: "Fabric" },
+  { id: "boucle", label: "Bouclé" },
+  { id: "velvet", label: "Velvet" },
+  { id: "leather", label: "Leather" },
+  { id: "stone", label: "Marble & stone" },
+  { id: "metal", label: "Metal & brass" },
+] as const;
+
+export type MaterialId = (typeof MATERIALS)[number]["id"];
+
+export const productMaterials: Record<string, MaterialId[]> = {
+  "arden-contemporary-sofa": ["fabric", "wood"],
+  "elara-sculpted-sofa": ["boucle", "metal"],
+  "soren-lounge-sofa": ["fabric"],
+  "aurelia-dining-chair": ["fabric", "wood", "metal"],
+  "valora-signature-dining-chair": ["fabric", "wood"],
+  "celeste-quilted-dining-chair": ["leather", "metal"],
+  "luma-curved-arm-chair": ["velvet", "metal"],
+  "orion-frame-arm-chair": ["fabric", "wood"],
+  "nola-contour-arm-chair": ["boucle", "metal"],
+  "aveline-panel-bed": ["fabric", "wood"],
+  "valencia-geometric-bed": ["fabric", "wood"],
+  "milano-curved-panel-bed": ["fabric"],
+  "arlo-sculptural-console-table": ["wood"],
+  "luna-geometric-console-table": ["stone", "wood", "metal"],
+  "vela-sculptural-console-table": ["stone", "wood", "metal"],
+  "arco-nesting-coffee-table-set": ["stone", "wood"],
+  "forma-modular-coffee-table-set": ["stone", "metal"],
+  "terra-sculptural-coffee-table": ["wood", "metal"],
+  "luna-sculptural-ottoman-set": ["velvet"],
+  "arden-wooden-frame-ottoman-bench": ["fabric", "wood"],
+  "verona-modular-ottoman-bench": ["fabric", "metal"],
+  "aurelia-radiant-wood-credenza": ["wood", "metal"],
+  "elara-contemporary-storage-credenza": ["wood", "metal"],
+  "vento-geometric-wood-credenza": ["wood", "metal"],
+  "vero-sculptural-end-table": ["metal"],
+  "aurelia-round-accent-end-table": ["wood", "metal"],
+  "aurelia-marble-accent-end-table": ["stone", "metal"],
+  "orion-luxe-tv-console": ["wood", "metal"],
+  "nova-rounded-tv-console": ["wood"],
+  "axis-contemporary-tv-console": ["wood"],
+  "arco-sculptural-dining-table": ["stone", "wood"],
+  "vela-marble-dining-table": ["stone", "wood", "metal"],
+  "nocturne-parquet-dining-table": ["wood", "metal"],
+  "obsidian-luxe-foyer-table": ["stone", "metal"],
+  "eclipse-noir-foyer-table": ["stone", "metal"],
+  "obsidian-trio-nesting-foyer-tables": ["wood", "stone"],
+};
+
+export const materialsOf = (p: Product): MaterialId[] => productMaterials[p.slug] ?? [];
+export const onSale = (p: Product) => p.salePrice != null && p.price != null && p.salePrice < p.price;
+
+/** "Show only" toggles. */
+export const ONLY = [
+  { id: "stock", label: "In stock", test: (p: Product) => p.inStock !== false },
+  { id: "sale", label: "On sale", test: onSale },
+  { id: "best", label: "Best sellers", test: isBestSeller },
+  { id: "3d", label: "View in 3D", test: (p: Product) => !!p.model },
+] as const;
+export type OnlyId = (typeof ONLY)[number]["id"];

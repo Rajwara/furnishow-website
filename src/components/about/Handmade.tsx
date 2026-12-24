@@ -58,7 +58,7 @@ export default function Handmade() {
           className="hm-word select-none text-center font-heading whitespace-nowrap text-[clamp(56px,20.5vw,340px)] font-bold lowercase leading-[0.86] tracking-[-0.065em] text-ink"
         >
           {WORD.split("").map((c, i) => (
-            <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.06em] align-top">
+            <span key={i} aria-hidden className="inline-block pb-[0.06em] align-top [clip-path:inset(-0.1em_-0.25em_0_-0.25em)]">
               <span className="hm-ch inline-block">{c}</span>
             </span>
           ))}

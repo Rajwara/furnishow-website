@@ -48,8 +48,8 @@ export const shopGroups: { title: string; links: (MenuLink & { image: string })[
 
 export const shopQuick: MenuLink[] = [
   { label: "All products", href: "/shop", note: String(products.length) },
-  { label: "Biggest savings", href: "/shop" },
-  { label: "Pieces in 3D", href: "/shop", note: String(products.filter((p) => p.model).length) },
+  { label: "Biggest savings", href: "/shop?only=sale&sort=price-asc" },
+  { label: "Pieces in 3D", href: "/shop?only=3d", note: String(products.filter((p) => p.model).length) },
 ];
 
 /** The two products shown on the right of the Shop menu. */

@@ -1,0 +1,7 @@
+/* Slow drifting glows behind the glass form */
+.blob { animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift {
+  50% { transform: translate(6%, -4%) scale(1.08); }
+  100% { transform: translate(-4%, 5%) scale(0.95); }
+}
+@media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
