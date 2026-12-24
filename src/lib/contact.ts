@@ -1,11 +1,12 @@
 /**
  * Studio contact details, shown on the Contact 2 page.
- * ⚠ Replace these placeholders with your real details. The form sends enquiries to `email`.
+ * ⚠ The address and phone are still placeholders. `email` is real: the Contact 2 form and the
+ * Custom Furniture quiz send to it.
  */
 export const CONTACT = {
   name: "Furnishow Studio",
   address: ["Furnishow Studio", "Unit 1, The Workshop Yard", "London"],
-  email: "hello@furnishow.com",
+  email: "info@furnishow.com",
   phone: "+44 20 0000 0000",
   hours: "Monday – Saturday: 10:00 AM to 6:00 PM",
   socials: [
