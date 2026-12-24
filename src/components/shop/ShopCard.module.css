@@ -1,0 +1,55 @@
+/* Product card (the Home v2 card): on hover the photo slides up, Quick View rises into the gap
+   and the second photo fades in. On touch screens Quick View is a round + button instead. */
+.pc { --qv: 46px; --card: #e4deda; --ease: cubic-bezier(.215, .61, .355, 1); position: relative; animation: up .5s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes up { from { opacity: 0; transform: translateY(24px); } }
+.top { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; }
+.pm { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 4px; background: var(--card); transition: transform .3s ease-in-out; }
+.art { position: absolute; inset: 0; }
+.art img { object-fit: cover; }
+.art.b { opacity: 0; transition: opacity .3s ease-in-out; }
+
+.badges { position: absolute; z-index: 2; inset: 8px 8px auto 8px; display: flex; gap: 6px; pointer-events: none; }
+.badge { padding: 3px 6px; border-radius: 2px; font-size: 12px; font-weight: 600; line-height: 1.3; background: var(--color-ink); color: #fff; }
+.badge.sale { background: #ba0f26; }
+.badge.best { background: var(--color-tan); color: var(--color-ink); }
+.badge.d3 { margin-left: auto; background: #fff; color: var(--color-ink); }
+
+.qv { position: absolute; z-index: 3; inset: auto 0 0; display: flex; height: var(--qv); align-items: center; justify-content: center; gap: 10px; border-radius: 4px;
+  background: var(--color-ink); color: #fff; font-size: 14px; font-weight: 600; opacity: 0; transform: translateY(calc(100% + 16px)); cursor: pointer;
+  transition: transform .3s ease-in-out, opacity .3s ease-in-out, background-color .3s; }
+.qv:hover { background: #2a2622; }
+@media (hover: hover) {
+  .pc:hover .pm { transform: translateY(calc(-1 * var(--qv) - 6px)); }
+  .pc:hover .art.b { opacity: 1; }
+  .pc:hover .qv { opacity: 1; transform: none; }
+}
+.pc:focus-within .pm { transform: translateY(calc(-1 * var(--qv) - 6px)); }
+.pc:focus-within .qv { opacity: 1; transform: none; }
+@media (hover: none) {
+  .pc .pm, .pc:focus-within .pm { transform: none; }
+  .pc .qv, .pc:focus-within .qv { inset: auto 8px 8px auto; width: 40px; height: 40px; border-radius: 50%; opacity: 1; transform: none; font-size: 0; }
+  .qv::after { content: "+"; font-size: 22px; font-weight: 400; line-height: 1; }
+}
+
+.pi { padding: 10px 8px 0; font-size: 15px; font-weight: 500; color: var(--color-ink); }
+.pi h3 { font: inherit; }
+.pi a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.pi s { margin-left: 6px; font-weight: 400; color: var(--color-body); }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(12 11 10 / .14); }
+
+@media (prefers-reduced-motion: reduce) { .pc { animation: none; } }
+
+/* Phones: smaller badges and text so two cards fit side by side without wrapping. */
+.badge { white-space: nowrap; }
+@media (max-width: 640px) {
+  .badges { inset: 6px 6px auto 6px; gap: 4px; }
+  .badge { padding: 2px 5px; font-size: 10.5px; }
+  .pi { padding: 8px 2px 0; font-size: 14px; }
+  .row { align-items: flex-start; }
+  .row p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; }
+  .pi s { margin-left: 0; font-size: 12.5px; }
+  .dots { padding-top: 4px; }
+  .dots i { width: 9px; height: 9px; }
+}

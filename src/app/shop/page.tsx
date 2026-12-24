@@ -4,6 +4,7 @@ import AnnouncementBar from "@/components/promo/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
+import SubHeading from "@/components/SubHeading";
 import { ShopGrid, ShopGridFromUrl } from "@/components/shop/ShopGrid";
 import { products } from "@/lib/products";
 
@@ -19,21 +20,22 @@ export default function ShopPage() {
       <AnnouncementBar />
       <Navbar />
       <main>
-        <section className="bg-gradient-to-b from-sand-light to-sand-dark pb-16 pt-20 text-center">
-          <div className="container-x">
-            <span className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase leading-[1.2] tracking-[0.16em] text-accent">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> The Collection
-            </span>
-            <h1 data-split data-delay="0.35" className="mt-5 font-heading text-[44px] font-bold leading-[1.2] tracking-[-0.03em] text-ink sm:text-[56px] lg:text-[68px] xl:text-[80px]">
-              Shop All Pieces
-            </h1>
-            <p data-reveal data-delay="0.7" className="t-body mx-auto mt-6 max-w-md">
-              {products.length} pieces across sofas, seating, beds, tables and storage — each one made to be lived with.
+        <section className="bg-ivory pb-10 pt-14 sm:pt-20">
+          <div className="container-x grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">
+            <div>
+              <SubHeading data-reveal>The collection</SubHeading>
+              <h1 data-split data-delay="0.2" className="mt-5 font-heading text-[clamp(44px,7vw,104px)] font-bold uppercase leading-[0.92] tracking-[-0.05em] text-ink">
+                Shop all pieces
+              </h1>
+            </div>
+            <p data-reveal data-delay="0.4" className="text-[16px] leading-[1.6] text-body">
+              {products.length} handcrafted pieces across sofas, seating, beds, tables and storage. Filter by category, price or colour, or start with our
+              best sellers.
             </p>
           </div>
         </section>
 
-        <section className="bg-ivory py-16">
+        <section className="bg-ivory pb-24">
           <div className="container-x">
             <Suspense fallback={<ShopGrid />}>
               <ShopGridFromUrl />
