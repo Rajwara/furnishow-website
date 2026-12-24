@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
 import Logo from "./Logo";
-import Button from "./Button";
+import ArrowButton from "./ArrowButton";
 import { formatPrice } from "@/lib/products";
 import { aboutImage, aboutLinks, blogLatest, blogLinks, rooms, shopFeatured, shopGroups, shopQuick, type MenuLink } from "@/lib/menu";
 
@@ -261,7 +261,7 @@ export default function Navbar() {
               <MLink
                 href={l.href}
                 onClick={close}
-                className={`flex items-center gap-1 whitespace-nowrap text-[14px] font-semibold leading-[16.8px] tracking-[-0.14px] text-ink transition-colors hover:text-accent ${
+                className={`flex items-center gap-1 whitespace-nowrap font-heading text-[14px] font-semibold leading-[16.8px] tracking-[-0.02em] text-ink transition-colors hover:text-accent ${
                   isActive(l.href) ? "underline decoration-accent decoration-2 underline-offset-[6px]" : ""
                 } ${l.mega && mega === l.mega ? "text-accent" : ""}`}
               >
@@ -282,7 +282,9 @@ export default function Navbar() {
             </span>
           </button>
           {/* hidden on small tablets, where the menu links need the room */}
-          <Button href="/shop" className="hidden sm:inline-flex md:hidden lg:inline-flex">Shop Now</Button>
+          <span className="hidden sm:inline-flex md:hidden lg:inline-flex">
+            <ArrowButton href="/shop">Shop now</ArrowButton>
+          </span>
           <button className="md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -320,7 +322,7 @@ export default function Navbar() {
               {l.mega ? (
                 <>
                   <button
-                    className="flex w-full items-center justify-between py-3 text-[15px] font-semibold"
+                    className="flex w-full items-center justify-between py-3 font-heading text-[15px] font-semibold uppercase tracking-[-0.02em]"
                     aria-expanded={mobileSection === l.mega}
                     onClick={() => setMobileSection(mobileSection === l.mega ? null : l.mega!)}
                   >
@@ -340,7 +342,7 @@ export default function Navbar() {
                   )}
                 </>
               ) : (
-                <MLink href={l.href} onClick={close} className="block py-3 text-[15px] font-semibold">
+                <MLink href={l.href} onClick={close} className="block py-3 font-heading text-[15px] font-semibold uppercase tracking-[-0.02em]">
                   {l.label}
                 </MLink>
               )}

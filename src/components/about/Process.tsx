@@ -5,6 +5,7 @@ import gsap from "gsap";
 import Photo from "../Photo";
 import { revealHeading, runAfterFonts } from "./headingReveal";
 import { aboutImages } from "@/lib/images";
+import SubHeading from "../SubHeading";
 
 const steps = [
   { n: "01", label: "Design & Source", title: "It starts with a sketch.", text: "Every collection begins on paper, then we choose sustainably harvested timber and premium textiles for how they age, feel and last.", chips: ["Sustainable timber", "Premium textiles"], img: aboutImages.step1, alt: "Floor lamp and side table" },
@@ -41,14 +42,11 @@ export default function Process() {
   );
 
   return (
-    <section id="process" ref={root} className="bg-ivory pb-40 pt-[60px]">
+    <section id="process" ref={root} className="overflow-x-clip bg-ivory pb-40 pt-[60px]">
       <div className="container-x">
         <div className="mx-auto mb-20 max-w-[720px] text-center">
-          <span className="rv-fade eyebrow">
-            <span className="num">06</span>
-            <span className="bar" /> How It&rsquo;s Made
-          </span>
-          <h2 className="rv-letters t-h2 mt-4 text-ink">Every Piece, Made by Hand.</h2>
+          <SubHeading className="rv-fade">How it&rsquo;s made</SubHeading>
+          <h2 className="rv-letters t-h2 mt-4 uppercase tracking-[-0.05em] text-ink">Every Piece, Made by Hand.</h2>
           <p className="rv-lines t-body mx-auto mt-5 max-w-[560px]">
             A slower, more considered way of making furniture — from the first sketch to your front door.
           </p>
@@ -68,12 +66,8 @@ export default function Process() {
             );
             const text = (
               <div className={`flow-txt${cls} relative flex flex-col justify-center rounded-3xl border border-line bg-sand p-8 sm:p-[50px]`}>
-                <div className="mb-6 flex items-center gap-4">
-                  <span className="text-[52px] font-bold leading-[1.5] tracking-[-0.05em] text-tan">{s.n}</span>
-                  <span className="h-px w-[60px] bg-ink/15" />
-                  <span className="text-[12px] font-semibold uppercase leading-[1.5] tracking-[0.12em] text-ink">{s.label}</span>
-                </div>
-                <h3 className="mb-[18px] font-heading text-[30px] font-bold leading-[1.2] tracking-[-0.05em] text-ink lg:text-[38px]">{s.title}</h3>
+                <SubHeading className="mb-5">{s.label}</SubHeading>
+                <h3 className="mb-[18px] font-heading text-[30px] font-bold uppercase leading-[1.1] tracking-[-0.05em] text-ink lg:text-[38px]">{s.title}</h3>
                 <p className="max-w-[460px] text-[16px] leading-[1.5] text-body">{s.text}</p>
                 <div className="mt-6 flex flex-wrap gap-2.5 border-t border-ink/10 pt-6">
                   {s.chips.map((c) => (

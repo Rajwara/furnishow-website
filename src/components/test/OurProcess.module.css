@@ -83,3 +83,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ready .steps, .ready .row { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* Brand variant (About page): homepage fonts and colours */
+.brand { --pr-accent: var(--color-tan); }
+.brand :is(h2, h3) { font-family: var(--font-heading), sans-serif; font-weight: 700; letter-spacing: -0.05em; }
+.brand .heading h2 { margin-top: 20px; line-height: 1; }
+.brand .body h3 { letter-spacing: -0.03em; }

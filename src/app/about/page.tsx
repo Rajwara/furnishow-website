@@ -25,8 +25,8 @@ export default function AboutPage() {
       <Navbar />
       <main>
         <Handmade />
-        <OurProcess images={ABOUT_PROCESS_IMAGES} arrowImg="/images/about/process-arrow.png" />
-        <IdeasIntoSpaces />
+        <OurProcess brand images={ABOUT_PROCESS_IMAGES} arrowImg="/images/about/process-arrow.png" />
+        <IdeasIntoSpaces brand />
         <Philosophy />
         <Promise />
         <Process />

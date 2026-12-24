@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { Sora } from "next/font/google";
 import s from "./OurProcess.module.css";
+import SubHeading from "../SubHeading";
 
 const sora = Sora({ subsets: ["latin"], weight: "600", variable: "--font-sora" });
 
@@ -50,7 +51,7 @@ function StepCard({ step, arrow, arrowImg }: { step: Step; arrow: boolean; arrow
  * scrolls into view it fades in and the whole column slides up into place.
  */
 /** `images` and `arrowImg` (a transparent arrow image) are optional; without them the defaults are used. */
-export default function OurProcess({ images, arrowImg }: { images?: ProcessImage[]; arrowImg?: string }) {
+export default function OurProcess({ images, arrowImg, brand = false }: { images?: ProcessImage[]; arrowImg?: string; brand?: boolean }) {
   const use = (st: Step): Step => {
     const im = images?.[Number(st.n) - 1];
     return im ? { ...st, img: im.src, alt: im.alt, pos: im.pos } : st;
@@ -77,15 +78,19 @@ export default function OurProcess({ images, arrowImg }: { images?: ProcessImage
   }, []);
 
   return (
-    <section ref={sectionRef} className={`${s.section} ${sora.variable}`}>
+    <section ref={sectionRef} className={`${s.section} ${sora.variable} ${brand ? s.brand : ""}`}>
       <div className={s.container}>
         <header className={s.heading}>
-          <p className={s.eyebrow}>
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <path d="M12 7 4 16l8 9 8-9zM20 7l-8 9 8 9 8-9z" />
-            </svg>
-            Our Process
-          </p>
+          {brand ? (
+            <SubHeading className="!text-white">Our process</SubHeading>
+          ) : (
+            <p className={s.eyebrow}>
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M12 7 4 16l8 9 8-9zM20 7l-8 9 8 9 8-9z" />
+              </svg>
+              Our Process
+            </p>
+          )}
           <h2>Our Design</h2>
         </header>
 

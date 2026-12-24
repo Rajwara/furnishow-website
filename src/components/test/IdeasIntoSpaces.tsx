@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { Geist } from "next/font/google";
 import s from "./IdeasIntoSpaces.module.css";
+import SubHeading from "../SubHeading";
 
 const geist = Geist({ subsets: ["latin"], weight: "400", variable: "--font-geist" });
 
@@ -31,7 +32,7 @@ const words = TITLE.split(/\s+/).map((word) => Array.from(word).map((ch) => ({ c
  * up past them), the stats settle, and the background slowly zooms as the
  * section scrolls by. Below 992px the stats become a looping strip.
  */
-export default function IdeasIntoSpaces() {
+export default function IdeasIntoSpaces({ brand = false }: { brand?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -73,11 +74,14 @@ export default function IdeasIntoSpaces() {
   }, []);
 
   return (
-    <section ref={sectionRef} className={`${s.ideas} ${geist.variable}`}>
+    <section ref={sectionRef} className={`${s.ideas} ${geist.variable} ${brand ? s.brand : ""}`}>
       <Image ref={bgRef} className={s.bg} src="/images/test/ideas-bg.webp" alt="" fill sizes="100vw" />
       <div className={s.overlay} />
 
       <div className={s.container}>
+        {brand && (
+          <SubHeading className="mb-5 !text-white">Our method</SubHeading>
+        )}
         <h2 ref={titleRef} className={s.title} aria-label={TITLE}>
           {words.map((letters, wi) => (
             <span key={wi}>

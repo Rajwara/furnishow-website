@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { Check, Home, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { revealHeading, runAfterFonts } from "./headingReveal";
+import SubHeading from "../SubHeading";
 
 const promises = [
   { icon: ShieldCheck, title: "10-Year Warranty", text: "Craftsmanship guaranteed on every single piece." },
@@ -47,11 +48,8 @@ export default function Promise() {
     <section id="promise" ref={root} className="bg-ivory pb-[130px] pt-[110px]">
       <div className="container-x">
         <div className="mx-auto mb-20 max-w-[720px] text-center">
-          <span className="rv-fade eyebrow">
-            <span className="num">05</span>
-            <span className="bar" /> Our Promise
-          </span>
-          <h2 className="rv-letters t-h2 mt-4 text-ink">Buy Once, Keep for Life.</h2>
+          <SubHeading className="rv-fade">Our promise</SubHeading>
+          <h2 className="rv-letters t-h2 mt-4 uppercase tracking-[-0.05em] text-ink">Buy Once, Keep for Life.</h2>
           <p className="rv-lines t-body mx-auto mt-5 max-w-[560px]">
             Built slowly, by hand, from honest materials — so every piece earns its place in your home for decades.
           </p>
@@ -68,7 +66,7 @@ export default function Promise() {
                   <Check className="h-2.5 w-2.5" strokeWidth={3} />
                 </span>
               </div>
-              <h3 className="mb-2.5 font-heading text-[18px] font-bold leading-[1.2] tracking-[-0.025em] text-ink">{p.title}</h3>
+              <h3 className="mb-2.5 font-heading text-[18px] font-bold uppercase leading-[1.2] tracking-[-0.03em] text-ink">{p.title}</h3>
               <p className="max-w-[220px] text-[14px] leading-[1.55] text-muted">{p.text}</p>
             </div>
           ))}

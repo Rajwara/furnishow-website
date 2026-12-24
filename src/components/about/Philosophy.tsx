@@ -1,4 +1,4 @@
-import { Eyebrow } from "../SectionHeading";
+import SubHeading from "../SubHeading";
 import RevealText from "./RevealText";
 
 const values = [
@@ -12,18 +12,16 @@ export default function Philosophy() {
     <section id="philosophy" className="bg-sand py-24">
       <div className="container-x">
         <div className="text-center">
-          <Eyebrow num="02">Our Philosophy</Eyebrow>
+          <SubHeading data-reveal>Our philosophy</SubHeading>
           <RevealText
-            className="mx-auto mt-4 max-w-[1000px] font-heading text-[28px] font-semibold leading-[1.3] tracking-[-0.03em] text-ink sm:text-[34px] lg:text-[42px]"
+            className="mx-auto mt-4 max-w-[1000px] font-heading text-[26px] font-bold uppercase leading-[1.15] tracking-[-0.05em] text-ink sm:text-[32px] lg:text-[42px]"
             text="We Believe a Home Should Be Built Slowly — From Honest Materials, by Real Hands, To Last Not Seasons but Generations."
           />
         </div>
         <div data-stagger className="mt-14 grid gap-4 md:grid-cols-3">
-          {values.map((v, i) => (
+          {values.map((v) => (
             <div key={v.title} className="rounded-2xl bg-card p-6">
-              <span className="text-[14px] font-bold leading-[21px] tracking-[0.06em] text-accent">0{i + 1}</span>
-              <span className="mt-3 block h-px w-5 bg-accent/60" />
-              <h3 className="mt-5 font-heading text-[20px] font-bold leading-[1.2] tracking-[-0.03em] text-ink">{v.title}</h3>
+              <h3 className="font-heading text-[length:var(--heading-4)] font-bold uppercase leading-[1.15] tracking-[-0.04em] text-ink">{v.title}</h3>
               <p className="mt-2 text-[14px] leading-[1.5] text-ink">{v.text}</p>
             </div>
           ))}

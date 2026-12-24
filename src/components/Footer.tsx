@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUp, Lock, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import Logo from "./Logo";
+import SubHeading from "./SubHeading";
+import ArrowButton from "./ArrowButton";
 
 const perks = [
   { icon: Truck, label: "Free white-glove delivery" },
@@ -35,7 +37,10 @@ export default function Footer() {
             <p className="mt-4 max-w-[300px] text-[16px] leading-6 text-white/55">
               Handcrafted furniture designed to bring warmth, character and lasting quality to every home.
             </p>
-            <p className="mt-7 text-[14px] font-medium uppercase leading-[16.8px] tracking-[1.4px]">Join our newsletter</p>
+            <ArrowButton href="/shop" light className="mt-6">
+              Shop the collection
+            </ArrowButton>
+            <SubHeading className="mt-7 !text-white">Join our newsletter</SubHeading>
             <form className="mt-3 flex max-w-[240px] items-center rounded-full bg-white/10 p-1 pl-4">
               <input
                 type="email"
@@ -56,11 +61,11 @@ export default function Footer() {
           </div>
           {cols.map((c) => (
             <div key={c.title}>
-              <p className="font-heading text-[14px] font-semibold uppercase leading-[21px] tracking-[1.4px] text-white">{c.title}</p>
+              <p className="font-heading text-[16px] font-bold uppercase leading-[21px] tracking-[-0.03em] text-white">{c.title}</p>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map(([l, href]) => (
                   <li key={l}>
-                    <Link href={href} className="text-[14px] font-medium leading-[16.8px] tracking-[-0.14px] text-white/[0.72] hover:text-white">{l}</Link>
+                    <Link href={href} className="font-heading text-[14px] font-medium leading-[16.8px] tracking-[-0.14px] text-white/[0.72] hover:text-white">{l}</Link>
                   </li>
                 ))}
               </ul>
@@ -77,7 +82,7 @@ export default function Footer() {
         </p>
         <div className="flex items-center justify-between border-t border-white/10 py-5 text-[12px] leading-[18px] text-white/55">
           <p>© 2026 Furnishow — All rights reserved.</p>
-          <a href="#top" className="flex items-center gap-2 font-semibold leading-[14.4px] text-white/70 hover:text-white">
+          <a href="#top" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-heading font-semibold uppercase leading-[14.4px] tracking-[0.02em] text-white/70 hover:text-white">
             Back to top
             <span className="grid h-6 w-6 place-items-center rounded-full border border-white/20">
               <ArrowUp className="h-3 w-3" />
