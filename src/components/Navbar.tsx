@@ -18,7 +18,7 @@ const links: { label: string; href: string; mega?: MegaKey; pill?: boolean }[] =
   { label: "Custom Furniture", href: "/custom-furniture", pill: true },
   { label: "About", href: "/about", mega: "about" },
   { label: "Blog", href: "/blog", mega: "blog" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** Same-page "#..." links stay plain anchors so the smooth scroller handles them. */
@@ -224,7 +224,7 @@ function AccountMenu() {
           <p className="font-heading text-[15px] font-bold uppercase tracking-[-0.03em] text-ink">Your account</p>
           <p className="mt-2 text-[13px] leading-[1.5] text-body">Online accounts are coming soon. Until then, we&rsquo;re happy to help with orders and custom pieces.</p>
           <div className="mt-4 flex flex-col gap-1 text-[13.5px] font-semibold">
-            <Link href="/contact-2" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-lg px-2 py-2 text-ink hover:bg-sand">
+            <Link href="/contact" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-lg px-2 py-2 text-ink hover:bg-sand">
               Help with an order <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
             <Link href="/custom-furniture" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-lg px-2 py-2 text-ink hover:bg-sand">

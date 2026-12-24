@@ -20,7 +20,7 @@ export default function Hero() {
               Modern Living <HeroProductSwap />
             </h1>
             <div className="mt-7" data-reveal data-delay="0.8">
-              <ArrowButton href="#contact">Book a Studio Visit</ArrowButton>
+              <ArrowButton href="/contact">Book a Studio Visit</ArrowButton>
             </div>
           </div>
 

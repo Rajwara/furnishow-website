@@ -1,5 +1,5 @@
 /**
- * Studio contact details, shown on the Contact 2 page.
+ * Studio contact details, shown on the Contact page.
  * ⚠ The address and phone are still placeholders. `email` is real: the Contact 2 form and the
  * Custom Furniture quiz send to it.
  */

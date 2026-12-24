@@ -112,7 +112,7 @@ export default function SpaceFan() {
                       onSubmit={(e) => {
                         e.preventDefault();
                         const email = new FormData(e.currentTarget).get("email");
-                        router.push(`/contact-2?room=${encodeURIComponent(s.title)}&email=${encodeURIComponent(String(email))}`);
+                        router.push(`/contact?room=${encodeURIComponent(s.title)}&email=${encodeURIComponent(String(email))}`);
                       }}
                     >
                       <input name="email" type="email" required tabIndex={on ? 0 : -1} placeholder="Enter your e-mail" className="min-w-0 flex-1 bg-transparent text-[13px] text-white outline-none placeholder:text-white/70" />

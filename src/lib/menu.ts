@@ -68,7 +68,7 @@ export const aboutLinks: MenuLink[] = [
   { label: "Our Philosophy", href: "/about#philosophy", note: "Honest materials, real hands" },
   { label: "Our Promise", href: "/about#promise", note: "Buy once, keep for life" },
   { label: "How It's Made", href: "/about#process", note: "Every piece, made by hand" },
-  { label: "Contact Us", href: "#contact", note: "Questions, visits and orders" },
+  { label: "Contact Us", href: "/contact", note: "Questions, visits and orders" },
 ];
 export const aboutImage = aboutImages.hero;
 

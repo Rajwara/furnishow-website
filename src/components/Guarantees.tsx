@@ -65,7 +65,7 @@ export default function Guarantees() {
               <p data-count className="text-[24px] font-bold leading-9 tracking-[-1.08px]">98%</p>
               <p className="text-[12px] font-medium uppercase leading-[18px] tracking-[0.96px] text-muted">Would recommend</p>
             </div>
-            <Button href="#contact">Talk to our team</Button>
+            <Button href="/contact">Talk to our team</Button>
           </div>
         </div>
       </div>

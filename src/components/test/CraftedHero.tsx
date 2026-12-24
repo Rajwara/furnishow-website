@@ -20,7 +20,7 @@ export default function CraftedHero() {
               <br />
               Modern Living
             </h1>
-            <Button href="#contact" className="mt-7" data-reveal data-delay="0.8">Book a Studio Visit</Button>
+            <Button href="/contact" className="mt-7" data-reveal data-delay="0.8">Book a Studio Visit</Button>
           </div>
 
           <div className="w-full max-w-[250px]" data-reveal data-delay="0.6">

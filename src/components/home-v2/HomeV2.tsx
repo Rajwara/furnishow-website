@@ -579,7 +579,7 @@ export default function HomeV2() {
             [
               ["Shop", MENU.Shop.slice(0, 5)],
               ["Company", [["About us", "/about"], ["Journal", "/blog"], ["Classic home", "/"]]],
-              ["Help", [["Delivery", "#faqs"], ["Returns", "#faqs"], ["Contact", "/#contact"]]],
+              ["Help", [["Delivery", "#faqs"], ["Returns", "#faqs"], ["Contact", "/contact"]]],
             ] as [string, [string, string][]][]
           ).map(([t, ls]) => (
             <div key={t}>
