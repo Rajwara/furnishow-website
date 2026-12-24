@@ -107,3 +107,24 @@ Use this base and swap the bracketed part:
 | `lounge.webp` | a lounge with a sculpted curved sofa in warm terracotta fabric and a round travertine table |
 
 Then change each `img` in `src/components/test/SpaceFan.tsx` to `/images/spaces/<name>.webp`.
+
+---
+
+## About page: "Our process" (5 step strips)
+
+Wide 21:9 or 16:9 (e.g. 2400 × 1030), subject in the middle band (shown as a thin 4:1 strip).
+Upload to `public/images/about/` as `process-1` … `process-5`, then change each `img` in `src/lib/aboutProcess.ts`.
+
+> Cinematic wide-angle interior photograph, **[SCENE]**. Low-key moody lighting with warm golden light
+> from one side and deep soft shadows, rich warm palette of walnut, oak, cream, terracotta and brushed
+> brass against dark tones, shallow depth of field, fine film grain, the main subject centred in the
+> middle horizontal band of the frame with calm space on both sides, premium handcrafted furniture brand
+> editorial style, photorealistic, no people's faces, no text, no logos.
+
+| File | Step | [SCENE] |
+|---|---|---|
+| `process-1` | Discovery | a calm, empty minimalist living room at golden hour, a single low oak sideboard against a soft grey wall, a small potted bonsai tree, long light beams across a pale floor |
+| `process-2` | Concept design | a designer's dark walnut desk seen close up with furniture sketches on paper, fabric swatches in cream bouclé and terracotta linen, oak and walnut wood samples, a brass desk lamp casting a warm pool of light |
+| `process-3` | Planning | close-up of a craftsman's workbench with a technical chair drawing, a steel ruler, a pencil and a measuring tape, a stack of fine oak planks and brass fittings, warm side light in a dark workshop |
+| `process-4` | Handcrafting | a softly lit woodworking studio, hands sanding the curved arm of a solid oak chair frame, fine sawdust floating in a warm beam of light, hand tools hanging on a dark wall behind |
+| `process-5` | Final touch | a finished serene living room at dusk, a curved cream bouclé sofa with a walnut side table, a ceramic lamp glowing warm, an olive tree in a terracotta pot, soft evening light through linen curtains |
