@@ -81,6 +81,7 @@ export default function HeroStage() {
             priority={i === 0}
             sizes={prod.room ? "(min-width:1470px) 1422px, 100vw" : "(min-width:768px) 600px, 100vw"}
             className={prod.room ? "object-cover" : "object-contain"}
+            style={prod.room && prod.focus != null ? { objectPosition: `${prod.focus}% 50%` } : undefined}
           />
         </div>
       </div>
@@ -101,7 +102,7 @@ export default function HeroStage() {
         {count > 1 && slide(next, false)}
         {slide(idx, true)}
 
-        <div className="hs-card absolute bottom-5 left-5 z-[2] w-[270px] rounded-[18px] bg-[rgba(249,246,241,0.94)] px-[26px] py-6 shadow-[0_26px_64px_-30px_rgba(12,11,10,.6)] backdrop-blur-[14px] max-sm:w-[220px] max-sm:px-[20px] max-sm:py-[18px] sm:bottom-8 sm:left-8">
+        <div className="hs-card absolute bottom-5 left-5 z-[2] w-[270px] rounded-[18px] bg-[rgba(249,246,241,0.94)] px-[26px] py-6 shadow-[0_26px_64px_-30px_rgba(12,11,10,.6)] backdrop-blur-[14px] max-sm:bottom-auto max-sm:left-4 max-sm:top-4 max-sm:w-[200px] max-sm:px-[18px] max-sm:py-4 sm:bottom-8 sm:left-8">
           <div key={p.slug} className="hs-card-swap" aria-live="polite">
             <p className="border-b border-ink/[0.09] pb-4 font-heading text-[20px] font-bold leading-[26px] tracking-[-1px] max-[479px]:text-[length:var(--heading-4)]">{p.name}</p>
             <p className="mt-4 flex flex-col gap-[5px] font-heading text-[24px] font-bold leading-[28.8px] tracking-[-1.2px] max-[479px]:text-[length:var(--body-large)]">

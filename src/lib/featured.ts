@@ -5,9 +5,8 @@ import { getProduct, productCategories, products, type Product } from "./product
  * Swap a slug (the end of the product's URL, /shop/<slug>) to feature a different piece.
  * The card shows its name, category and price, and "View Product" opens its page.
  *
- * Photos: a product with an entry in heroRoomImages shows that room photo; the rest show their
- * first studio photo from the shop. Room images for the remaining products will be designed once
- * the homepage is final (image prompts to follow) — add each one to heroRoomImages when it's ready.
+ * Photos: each product shows its room photo, public/images/featured/featured-<slug>.webp
+ * (prompts in docs/image-prompts.md). If you feature a new slug, upload a photo with that name.
  */
 export const heroFeatured = [
   "arden-contemporary-sofa", // Sofa Sets
@@ -38,15 +37,31 @@ export const heroSwapImages = Array.from({ length: Math.max(...byCategory.map((l
   .filter((p): p is Product => !!p)
   .map((p) => `/images/cutouts/${p.slug}.webp`);
 
-/** Room photos (in /public/images) for featured products. Stand-ins for now, from the old slideshow. */
-export const heroRoomImages: Record<string, string> = {
-  "arden-contemporary-sofa": "/images/hero-2.webp",
-  "luma-curved-arm-chair": "/images/hero-4.webp",
-  "forma-modular-coffee-table-set": "/images/hero-3.webp",
-  "vero-sculptural-end-table": "/images/hero-1.webp",
+/** Room photos for the featured products, in /public/images/featured/ (one per slug). */
+export const heroRoomImages: Record<string, string> = Object.fromEntries(
+  heroFeatured.map((slug) => [slug, `/images/featured/featured-${slug}.webp`]),
+);
+
+/**
+ * Where the product sits across each room photo (0 = left edge, 100 = right edge).
+ * Phones show only a slice of the photo, so this keeps the furniture in view there.
+ */
+export const heroRoomFocus: Record<string, number> = {
+  "arden-contemporary-sofa": 68,
+  "aurelia-dining-chair": 66,
+  "luma-curved-arm-chair": 60,
+  "aveline-panel-bed": 62,
+  "arlo-sculptural-console-table": 72,
+  "forma-modular-coffee-table-set": 74,
+  "luna-sculptural-ottoman-set": 60,
+  "aurelia-radiant-wood-credenza": 62,
+  "vero-sculptural-end-table": 70,
+  "orion-luxe-tv-console": 50,
+  "vela-marble-dining-table": 58,
+  "obsidian-luxe-foyer-table": 72,
 };
 
-export const heroProducts: (Product & { room?: string })[] = heroFeatured
+export const heroProducts: (Product & { room?: string; focus?: number })[] = heroFeatured
   .map((slug) => getProduct(slug))
   .filter((p): p is Product => !!p)
-  .map((p) => ({ ...p, room: heroRoomImages[p.slug] }));
+  .map((p) => ({ ...p, room: heroRoomImages[p.slug], focus: heroRoomFocus[p.slug] }));
