@@ -1,13 +1,12 @@
 /**
  * Studio contact details, shown on the Contact page.
- * ⚠ The address and phone are still placeholders. `email` is real: the Contact 2 form and the
- * Custom Furniture quiz send to it.
+ * The contact form and the Custom Furniture quiz send to `email`.
  */
 export const CONTACT = {
   name: "Furnishow Studio",
-  address: ["Furnishow Studio", "Unit 1, The Workshop Yard", "London"],
+  address: ["Furnishow Studio", "138, CCA, Sector DD, Phase 4", "DHA, Lahore, Pakistan"],
   email: "info@furnishow.com",
-  phone: "+44 20 0000 0000",
+  phone: "+92 300 7778889",
   hours: "Monday – Saturday: 10:00 AM to 6:00 PM",
   socials: [
     { label: "Instagram", short: "IG", href: "https://instagram.com" },
