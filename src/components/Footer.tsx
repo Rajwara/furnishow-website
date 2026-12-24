@@ -3,6 +3,8 @@ import { ArrowRight, ArrowUp, Lock, RotateCcw, ShieldCheck, Truck } from "lucide
 import Logo from "./Logo";
 import SubHeading from "./SubHeading";
 import ArrowButton from "./ArrowButton";
+import SocialIcon from "./SocialIcon";
+import { CONTACT } from "@/lib/contact";
 
 const perks = [
   { icon: Truck, label: "Free white-glove delivery" },
@@ -17,7 +19,6 @@ const cols = [
   { title: "Utility Pages", links: [["Password Protected", "#"], ["Page Not Found", "#"], ["Style Guide", "#"], ["Changelog", "#"], ["Licenses", "#"]] },
 ];
 
-const socials = ["IG", "PN", "IN", "X"];
 
 export default function Footer() {
   return (
@@ -52,9 +53,16 @@ export default function Footer() {
               </button>
             </form>
             <div className="mt-6 flex gap-2">
-              {socials.map((s) => (
-                <a key={s} href="#" className="grid h-7 w-7 place-items-center rounded-full border border-white/15 text-[8px] font-semibold text-white/70 hover:bg-white/10">
-                  {s}
+              {CONTACT.socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-white hover:bg-white hover:text-ink"
+                >
+                  <SocialIcon name={s.label} className="h-[15px] w-[15px]" />
                 </a>
               ))}
             </div>

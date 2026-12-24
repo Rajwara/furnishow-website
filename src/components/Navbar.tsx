@@ -4,17 +4,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import Logo from "./Logo";
-import ArrowButton from "./ArrowButton";
+import SearchField from "./SearchField";
 import { formatPrice } from "@/lib/products";
 import { aboutImage, aboutLinks, blogLatest, blogLinks, rooms, shopFeatured, shopGroups, shopQuick, type MenuLink } from "@/lib/menu";
 
 type MegaKey = "shop" | "rooms" | "about" | "blog";
-const links: { label: string; href: string; mega?: MegaKey }[] = [
+/** `pill`: shown as a small black rounded button to make it stand out. */
+const links: { label: string; href: string; mega?: MegaKey; pill?: boolean }[] = [
   { label: "Shop", href: "/shop", mega: "shop" },
   { label: "Rooms", href: "/#spaces", mega: "rooms" },
-  { label: "Custom Furniture", href: "/custom-furniture" },
+  { label: "Custom Furniture", href: "/custom-furniture", pill: true },
   { label: "About", href: "/about", mega: "about" },
   { label: "Blog", href: "/blog", mega: "blog" },
   { label: "Contact", href: "#contact" },
@@ -197,8 +198,49 @@ const mobileSections: Record<MegaKey, MenuLink[]> = {
   blog: blogLinks,
 };
 
+/** Profile icon with a small panel. There are no customer accounts yet, so it points to help instead. */
+function AccountMenu() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", off);
+    document.addEventListener("keydown", off);
+    return () => {
+      document.removeEventListener("mousedown", off);
+      document.removeEventListener("keydown", off);
+    };
+  }, [open]);
+  return (
+    <div ref={box} className="relative">
+      <button aria-label="Account" aria-expanded={open} onClick={() => setOpen(!open)} className="grid h-9 w-9 place-items-center rounded-full text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink">
+        <UserRound className="h-[19px] w-[19px]" />
+      </button>
+      {open && (
+        <div className="absolute right-0 top-[calc(100%+10px)] z-[60] w-[260px] rounded-2xl border border-line bg-white p-5 shadow-[0_30px_70px_-30px_rgba(12,11,10,.45)]">
+          <p className="font-heading text-[15px] font-bold uppercase tracking-[-0.03em] text-ink">Your account</p>
+          <p className="mt-2 text-[13px] leading-[1.5] text-body">Online accounts are coming soon. Until then, we&rsquo;re happy to help with orders and custom pieces.</p>
+          <div className="mt-4 flex flex-col gap-1 text-[13.5px] font-semibold">
+            <Link href="/contact-2" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-lg px-2 py-2 text-ink hover:bg-sand">
+              Help with an order <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link href="/custom-furniture" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-lg px-2 py-2 text-ink hover:bg-sand">
+              Design a custom piece <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [phoneSearch, setPhoneSearch] = useState(false);
+  const [searching, setSearching] = useState(false);
   const [mega, setMega] = useState<MegaKey | null>(null);
   const [mobileSection, setMobileSection] = useState<MegaKey | null>(null);
   const pathname = usePathname();
@@ -245,55 +287,89 @@ export default function Navbar() {
     <header
       onMouseLeave={hide}
       className={`sticky top-0 z-50 border-b transition-[transform,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${
-        hidden && !open && !mega ? "-translate-y-full" : "translate-y-0"
+        hidden && !open && !mega && !searching && !phoneSearch ? "-translate-y-full" : "translate-y-0"
       } ${mega ? "border-black/[0.06] bg-white" : scrolled ? "border-black/[0.06] bg-cream/80 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.25)] backdrop-blur" : "border-black/[0.04] bg-cream/90 backdrop-blur"}`}
     >
-      <nav className={`container-x flex items-center justify-between transition-[height] duration-500 ${scrolled ? "h-14" : "h-16"}`}>
-        <Logo />
-        <ul className="hidden h-full items-stretch gap-4 md:flex lg:gap-7">
-          {links.map((l) => (
-            <li
-              key={l.label}
-              className="flex items-center"
-              onMouseEnter={() => (l.mega ? show(l.mega) : hide())}
-              onFocus={() => l.mega && setMega(l.mega)}
-            >
-              <MLink
-                href={l.href}
-                onClick={close}
-                className={`flex items-center gap-1 whitespace-nowrap font-heading text-[14px] font-semibold leading-[16.8px] tracking-[-0.02em] text-ink transition-colors hover:text-accent ${
-                  isActive(l.href) ? "underline decoration-accent decoration-2 underline-offset-[6px]" : ""
-                } ${l.mega && mega === l.mega ? "text-accent" : ""}`}
-              >
-                {l.label}
-                {l.mega && <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${mega === l.mega ? "rotate-180" : ""}`} />}
-              </MLink>
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center gap-4" onMouseEnter={hide}>
-          <button aria-label="Search" className="text-ink/80 hover:text-ink">
-            <Search className="h-[18px] w-[18px]" />
-          </button>
-          <button aria-label="Cart" className="relative text-ink/80 hover:text-ink">
-            <ShoppingBag className="h-[18px] w-[18px]" />
-            <span className="absolute -right-1.5 -top-1.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-accent text-[8px] font-medium text-white">
-              2
-            </span>
-          </button>
-          {/* hidden on small tablets, where the menu links need the room */}
-          <span className="hidden sm:inline-flex md:hidden lg:inline-flex">
-            <ArrowButton href="/shop">Shop now</ArrowButton>
-          </span>
-          <button className="md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+      {/* Pages on the left, logo in the centre, search, account and cart on the right */}
+      <nav className={`container-x grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4 transition-[height] duration-500 ${scrolled ? "h-14" : "h-16"}`}>
+        <div className="flex h-full min-w-0 items-center justify-self-start">
+          <button
+            className="-ml-2 grid h-9 w-9 place-items-center rounded-full hover:bg-ink/5 xl:hidden"
+            aria-label="Menu"
+            aria-expanded={open}
+            onClick={() => {
+              setOpen(!open);
+              setPhoneSearch(false);
+            }}
+          >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+          <ul className="hidden h-full items-stretch gap-5 xl:flex min-[1400px]:gap-7">
+            {links.map((l) => (
+              <li
+                key={l.label}
+                className="flex items-center"
+                onMouseEnter={() => (l.mega ? show(l.mega) : hide())}
+                onFocus={() => l.mega && setMega(l.mega)}
+              >
+                <MLink
+                  href={l.href}
+                  onClick={close}
+                  className={
+                    l.pill
+                      ? `flex items-center whitespace-nowrap rounded-full bg-ink px-4 py-2 font-heading text-[13.5px] font-semibold leading-none tracking-[-0.02em] text-white transition-colors hover:bg-accent ${
+                          isActive(l.href) ? "bg-accent" : ""
+                        }`
+                      : `flex items-center gap-1 whitespace-nowrap font-heading text-[14px] font-semibold leading-[16.8px] tracking-[-0.02em] text-ink transition-colors hover:text-accent ${
+                          isActive(l.href) ? "underline decoration-accent decoration-2 underline-offset-[6px]" : ""
+                        } ${l.mega && mega === l.mega ? "text-accent" : ""}`
+                  }
+                >
+                  {l.label}
+                  {l.mega && <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${mega === l.mega ? "rotate-180" : ""}`} />}
+                </MLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="justify-self-center" onMouseEnter={hide}>
+          <Logo />
+        </div>
+
+        <div className="flex items-center justify-self-end gap-1.5 sm:gap-2.5" onMouseEnter={hide}>
+          <SearchField className="hidden w-[230px] lg:block min-[1400px]:w-[250px]" onOpenChange={setSearching} />
+          <button
+            aria-label="Search"
+            aria-expanded={phoneSearch}
+            onClick={() => {
+              setPhoneSearch(!phoneSearch);
+              setOpen(false);
+            }}
+            className="grid h-9 w-9 place-items-center rounded-full text-ink/80 hover:bg-ink/5 hover:text-ink lg:hidden"
+          >
+            {phoneSearch ? <X className="h-[18px] w-[18px]" /> : <Search className="h-[18px] w-[18px]" />}
+          </button>
+          <div className="hidden sm:block">
+            <AccountMenu />
+          </div>
+          <button aria-label="Cart, 2 items" className="relative grid h-9 w-9 place-items-center rounded-full text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink">
+            <ShoppingBag className="h-[19px] w-[19px]" />
+            <span className="absolute right-0.5 top-0.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-accent text-[8px] font-medium text-white">2</span>
           </button>
         </div>
       </nav>
 
+      {/* Phone and tablet: the search field opens as a full-width row under the bar */}
+      {phoneSearch && (
+        <div className="container-x pb-3 lg:hidden">
+          <SearchField autoFocus onDone={() => setPhoneSearch(false)} />
+        </div>
+      )}
+
       {/* Desktop mega menus */}
       <div
-        className={`absolute inset-x-0 top-full hidden border-b border-black/[0.06] bg-white shadow-[0_30px_60px_-30px_rgba(60,40,20,0.35)] transition-[opacity,visibility,translate] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] md:block ${
+        className={`absolute inset-x-0 top-full hidden border-b border-black/[0.06] bg-white shadow-[0_30px_60px_-30px_rgba(60,40,20,0.35)] transition-[opacity,visibility,translate] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] xl:block ${
           mega ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
         onMouseEnter={() => clearTimeout(timer.current)}
@@ -312,11 +388,11 @@ export default function Navbar() {
       <div
         aria-hidden
         onMouseEnter={hide}
-        className={`absolute inset-x-0 top-full -z-10 hidden h-screen bg-ink/25 transition-opacity duration-300 md:block ${mega ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`absolute inset-x-0 top-full -z-10 hidden h-screen bg-ink/25 transition-opacity duration-300 xl:block ${mega ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
 
       {open && (
-        <ul className="container-x flex max-h-[calc(100svh-4rem)] flex-col gap-1 overflow-y-auto pb-5 md:hidden" data-lenis-prevent>
+        <ul className="container-x flex max-h-[calc(100svh-4rem)] flex-col gap-1 overflow-y-auto pb-5 xl:hidden" data-lenis-prevent>
           {links.map((l) => (
             <li key={l.label} className="border-b border-line last:border-0">
               {l.mega ? (
@@ -343,7 +419,7 @@ export default function Navbar() {
                 </>
               ) : (
                 <MLink href={l.href} onClick={close} className="block py-3 font-heading text-[15px] font-semibold uppercase tracking-[-0.02em]">
-                  {l.label}
+                  {l.pill ? <span className="inline-flex rounded-full bg-ink px-3.5 py-1.5 text-white">{l.label}</span> : l.label}
                 </MLink>
               )}
             </li>
