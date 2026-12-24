@@ -16,11 +16,18 @@ export default function ArrowButton({
   children,
   light,
   className = "",
+  type = "button",
+  onClick,
+  disabled,
 }: {
-  href: string;
+  /** A link when given; otherwise a <button> (use `type` and `onClick`). */
+  href?: string;
   children: React.ReactNode;
   light?: boolean;
   className?: string;
+  type?: "button" | "submit";
+  onClick?: () => void;
+  disabled?: boolean;
 }) {
   const cls = `${s.btn} ${light ? s.light : ""} ${className}`;
   const inner = (
@@ -35,6 +42,12 @@ export default function ArrowButton({
       </span>
     </>
   );
+  if (!href)
+    return (
+      <button type={type} onClick={onClick} disabled={disabled} className={`${cls} cursor-pointer disabled:cursor-not-allowed disabled:opacity-50`}>
+        {inner}
+      </button>
+    );
   return href.startsWith("#") ? (
     <a href={href} className={cls}>
       {inner}

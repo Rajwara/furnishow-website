@@ -3,16 +3,13 @@ import AnnouncementBar from "@/components/promo/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMotion from "@/components/motion/PageMotion";
-import JournalContact from "@/components/test/JournalContact";
-import { CONTACT } from "@/lib/contact";
+import CustomQuiz from "@/components/custom/CustomQuiz";
 
 export const metadata: Metadata = {
   title: "Custom Furniture",
-  description: "Commission a piece made to your space: tell us about your room and we'll design and handcraft it for you.",
+  description: "Design a piece made for your space: answer six quick questions and our makers will reply with ideas and a quote.",
   alternates: { canonical: "/custom-furniture" },
 };
-
-const TYPES = ["Sofa", "Arm chair", "Dining table & chairs", "Bed", "Storage & credenza", "Coffee or side table", "Something else"];
 
 export default function CustomFurniturePage() {
   return (
@@ -20,8 +17,7 @@ export default function CustomFurniturePage() {
       <AnnouncementBar />
       <Navbar />
       <main>
-        <h1 className="sr-only">Custom Furniture</h1>
-        <JournalContact enquiryOnly types={TYPES} mailTo={CONTACT.email} />
+        <CustomQuiz />
       </main>
       <Footer />
       <PageMotion />
