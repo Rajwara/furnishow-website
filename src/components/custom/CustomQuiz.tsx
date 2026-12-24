@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { ClipboardList, Hammer, PenTool } from "lucide-react";
 import ArrowButton from "@/components/ArrowButton";
 import SubHeading from "@/components/SubHeading";
 import { lenisStore } from "@/components/motion/MotionProvider";
@@ -301,36 +302,57 @@ export default function CustomQuiz() {
 
         <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-start lg:gap-8">
           {/* Quiz card */}
-          <div ref={card} className="rounded-[28px] border border-line bg-white/70 p-5 shadow-[0_30px_80px_-50px_rgba(12,11,10,.35)] sm:p-10">
-            {/* Progress */}
-            <div className="mb-8">
-              <div className="flex items-center justify-between gap-4 text-[13px]">
-                <span className="font-heading font-bold uppercase tracking-[-0.02em] text-ink">
-                  {done ? "Brief ready" : `Step ${step + 1} of ${STEPS.length}`}
-                  {!done && <span className="ml-2 font-sans font-medium normal-case tracking-normal text-muted">· {STEPS[step]}</span>}
-                </span>
-                <span className="tabular-nums text-muted">{pct}%</span>
+          <div ref={card} className="rounded-[28px] border border-line bg-white p-5 shadow-[0_40px_90px_-60px_rgba(12,11,10,.45)] sm:p-10">
+            {/* Progress: a numbered stepper (a bar on phones). Finished steps can be revisited. */}
+            <div className="mb-9" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Quiz progress">
+              <div className="sm:hidden">
+                <div className="flex items-center justify-between gap-4 text-[13px]">
+                  <span className="font-heading font-bold uppercase tracking-[-0.02em] text-ink">
+                    {done ? "Brief ready" : `Step ${step + 1} of ${STEPS.length}`}
+                    {!done && <span className="ml-2 font-sans font-medium normal-case tracking-normal text-muted">· {STEPS[step]}</span>}
+                  </span>
+                  <span className="tabular-nums text-muted">{pct}%</span>
+                </div>
+                <div className="mt-3 h-[3px] overflow-hidden rounded-full bg-line">
+                  <div className="h-full rounded-full bg-ink transition-[width] duration-500 ease-out" style={{ width: `${pct}%` }} />
+                </div>
               </div>
-              <div className="mt-3 h-[3px] overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Quiz progress">
-                <div className="h-full rounded-full bg-ink transition-[width] duration-500 ease-out" style={{ width: `${pct}%` }} />
-              </div>
-              {/* Step names: completed ones can be revisited */}
-              <ol className="mt-4 hidden gap-1 sm:flex">
+              <ol className="hidden sm:flex">
                 {STEPS.map((n, i) => {
-                  const reach = !done && i < step;
+                  const finished = done || i < step;
+                  const current = !done && i === step;
                   return (
-                    <li key={n} className="flex-1">
+                    <li key={n} className="relative flex flex-1 flex-col items-center">
+                      {i > 0 && (
+                        <span className="absolute left-[-50%] right-1/2 top-4 h-[2px] -translate-y-1/2 overflow-hidden bg-line" aria-hidden>
+                          <span className={`block h-full bg-ink transition-transform duration-500 ease-out ${finished || current ? "translate-x-0" : "-translate-x-full"}`} />
+                        </span>
+                      )}
                       <button
                         type="button"
-                        disabled={!reach}
+                        disabled={done || i >= step}
                         onClick={() => go(i)}
-                        aria-current={!done && i === step ? "step" : undefined}
-                        className={`w-full truncate text-left text-[11.5px] font-semibold uppercase tracking-[0.08em] transition-colors ${
-                          !done && i === step ? "text-ink" : reach || done ? "cursor-pointer text-accent hover:text-ink" : "text-muted/70"
-                        } disabled:cursor-default`}
+                        aria-current={current ? "step" : undefined}
+                        aria-label={`${n}${finished ? " (done)" : ""}`}
+                        className={`relative z-[1] grid h-8 w-8 place-items-center rounded-full text-[12px] font-bold transition-[background-color,border-color,color,box-shadow] duration-300 disabled:cursor-default ${
+                          finished
+                            ? "cursor-pointer bg-ink text-white enabled:hover:bg-accent"
+                            : current
+                              ? "border-2 border-ink bg-white text-ink shadow-[0_0_0_6px_rgba(12,11,10,.06)]"
+                              : "border border-line bg-white text-muted"
+                        }`}
                       >
-                        {n}
+                        {finished ? (
+                          <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden>
+                            <path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        ) : (
+                          i + 1
+                        )}
                       </button>
+                      <span className={`mt-2.5 text-center text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.08em] ${current ? "text-ink" : finished ? "text-accent" : "text-muted/80"}`}>
+                        {n}
+                      </span>
                     </li>
                   );
                 })}
@@ -375,16 +397,24 @@ export default function CustomQuiz() {
                       <StepHead ref={heading} title="What would you like made?" text="Pick the piece closest to your idea. Everything after this is tailored to it." />
                       <fieldset>
                         <legend className="sr-only">Piece</legend>
-                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 xl:grid-cols-5">
                           {PIECES.map((p) => (
                             <label key={p.id} className="group relative block cursor-pointer">
                               <input type="radio" name="piece" value={p.id} checked={a.piece === p.id} onChange={() => choosePiece(p.id)} className="peer sr-only" />
-                              <span className="flex h-full flex-col rounded-2xl border border-line bg-white p-2.5 transition-[border-color,box-shadow] duration-200 hover:border-ink/35 peer-checked:border-ink peer-checked:shadow-[0_0_0_1px_var(--color-ink)] peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2">
-                                <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-sand transition-colors group-has-[input:checked]:bg-cream">
-                                  <Image src={p.img} alt="" fill sizes="(min-width:1280px) 160px, (min-width:640px) 30vw, 45vw" className="object-contain p-2.5 transition-transform duration-500 group-hover:scale-[1.06]" />
+                              <span className="relative flex h-full flex-col rounded-[20px] border border-line bg-white p-2 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_18px_40px_-24px_rgba(12,11,10,.45)] peer-checked:border-ink peer-checked:shadow-[0_0_0_1px_var(--color-ink),0_18px_40px_-24px_rgba(12,11,10,.45)] peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2">
+                                <span className="relative block aspect-[5/4] overflow-hidden rounded-[14px] bg-gradient-to-b from-cream to-sand transition-colors">
+                                  <Image src={p.img} alt="" fill sizes="(min-width:1280px) 170px, (min-width:640px) 30vw, 45vw" className="object-contain p-3 drop-shadow-[0_10px_10px_rgba(60,40,20,.12)] transition-transform duration-500 group-hover:scale-[1.07]" />
+                                  {/* selected tick */}
+                                  <span className="absolute right-2 top-2 grid h-6 w-6 scale-50 place-items-center rounded-full bg-ink text-white opacity-0 transition-[opacity,transform] duration-300 group-has-[input:checked]:scale-100 group-has-[input:checked]:opacity-100" aria-hidden>
+                                    <svg viewBox="0 0 12 12" className="h-3 w-3">
+                                      <path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                  </span>
                                 </span>
-                                <span className="mt-3 px-1 font-heading text-[13.5px] font-bold uppercase leading-[1.15] tracking-[-0.03em] text-ink">{p.label}</span>
-                                <span className="mt-1 px-1 pb-1 text-[12px] leading-[1.35] text-muted">{p.note}</span>
+                                <span className="px-1.5 pb-1.5 pt-3.5">
+                                  <span className="block font-heading text-[13.5px] font-bold uppercase leading-[1.15] tracking-[-0.03em] text-ink">{p.label}</span>
+                                  <span className="mt-1 block text-[12px] leading-[1.4] text-muted">{p.note}</span>
+                                </span>
                               </span>
                             </label>
                           ))}
@@ -570,7 +600,15 @@ export default function CustomQuiz() {
                       Back
                     </button>
                   ) : (
-                    <span />
+                    <span className="text-[13.5px] text-muted">
+                      {piece ? (
+                        <>
+                          Selected: <strong className="font-semibold text-ink">{piece.label}</strong>
+                        </>
+                      ) : (
+                        "Choose a piece to continue"
+                      )}
+                    </span>
                   )}
                   <ArrowButton type="submit">{step === LAST ? "Send my brief" : "Continue"}</ArrowButton>
                 </div>
@@ -581,27 +619,78 @@ export default function CustomQuiz() {
           {/* The brief so far */}
           <aside className="lg:sticky lg:top-28" aria-label="Your brief so far">
             <div className="rounded-[28px] bg-sand p-5 sm:p-7">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-cream">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-b from-cream to-[#efe7dc]">
                 {piece ? (
                   <Image key={piece.id} src={piece.img} alt={piece.label} fill sizes="(min-width:1024px) 400px, 90vw" className={`object-contain p-6 ${s.pop}`} />
                 ) : (
-                  <div className="absolute inset-0 grid place-items-center p-6 text-center">
-                    <p className="max-w-[240px] text-[14px] leading-[1.5] text-muted">Choose a piece to start your brief. It builds here as you answer.</p>
+                  // A few pieces float here until one is chosen
+                  <div className="absolute inset-0" aria-hidden>
+                    {(
+                      [
+                        [PIECES[1].img, "left-[6%] top-[14%] w-[34%]", 0],
+                        [PIECES[7].img, "right-[5%] top-[10%] w-[36%]", 1.2],
+                        [PIECES[0].img, "bottom-[20%] left-1/2 w-[62%] -translate-x-1/2", 0.6],
+                      ] as const
+                    ).map(([src, pos, delay]) => (
+                      <span key={src} className={`absolute aspect-square ${pos}`}>
+                        <span className={`absolute inset-0 ${s.float}`} style={{ animationDelay: `${delay}s` }}>
+                          <Image src={src} alt="" fill sizes="200px" className="object-contain drop-shadow-[0_12px_12px_rgba(60,40,20,.12)]" />
+                        </span>
+                      </span>
+                    ))}
+                    <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-3.5 py-1.5 text-[12px] font-semibold text-ink shadow-sm">
+                      Your piece appears here
+                    </span>
                   </div>
                 )}
               </div>
-              <div className="mt-6 flex items-center justify-between">
-                <SubHeading>Your brief</SubHeading>
-                <span className="text-[12px] font-medium text-muted">{brief.length ? `${brief.length} answer${brief.length > 1 ? "s" : ""}` : "Empty"}</span>
-              </div>
-              <dl className="mt-4 divide-y divide-ink/10 border-t border-ink/10">
-                {(brief.length ? brief : [["Piece", "—"] as [string, string]]).map(([k, v]) => (
-                  <div key={k} className="flex items-baseline justify-between gap-4 py-2.5">
-                    <dt className="shrink-0 text-[12.5px] text-muted">{k}</dt>
-                    <dd className="min-w-0 break-words text-right font-heading text-[13.5px] font-semibold tracking-[-0.02em] text-ink">{v}</dd>
+
+              {brief.length ? (
+                <>
+                  <div className="mt-6 flex items-center justify-between">
+                    <SubHeading>Your brief</SubHeading>
+                    <span className="text-[12px] font-medium text-muted">{`${brief.length} answer${brief.length > 1 ? "s" : ""}`}</span>
                   </div>
-                ))}
-              </dl>
+                  <dl className="mt-4 divide-y divide-ink/10 border-t border-ink/10">
+                    {brief.map(([k, v]) => (
+                      <div key={k} className={`flex items-baseline justify-between gap-4 py-2.5 ${s.row}`}>
+                        <dt className="shrink-0 text-[12.5px] text-muted">{k}</dt>
+                        <dd className="min-w-0 break-words text-right font-heading text-[13.5px] font-semibold tracking-[-0.02em] text-ink">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              ) : (
+                <>
+                  <SubHeading className="mt-6">How it works</SubHeading>
+                  <ol className="mt-4 space-y-4">
+                    {(
+                      [
+                        [ClipboardList, "Answer six quick questions", "About two minutes. We mark the usual choices as you go."],
+                        [PenTool, "We sketch and quote", "Within two working days, with material samples if you'd like them."],
+                        [Hammer, "Made by hand, then delivered", "Built in our workshop, delivered and placed in your home."],
+                      ] as const
+                    ).map(([Icon, t, d]) => (
+                      <li key={t} className="flex gap-3.5">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-ink shadow-sm">
+                          <Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden />
+                        </span>
+                        <span>
+                          <span className="block font-heading text-[14px] font-bold uppercase tracking-[-0.03em] text-ink">{t}</span>
+                          <span className="mt-0.5 block text-[13px] leading-[1.5] text-body">{d}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                  <ul className="mt-6 flex flex-wrap gap-1.5 border-t border-ink/10 pt-5">
+                    {["Free consultation", "10-year warranty", "White-glove delivery"].map((t) => (
+                      <li key={t} className="rounded-full bg-white/70 px-3 py-1 text-[12px] font-medium text-ink">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
               <p className="mt-5 text-[12.5px] leading-[1.5] text-muted">
                 Prefer to talk? Call {CONTACT.phone} or email{" "}
                 <a href={`mailto:${CONTACT.email}`} className="font-semibold text-ink hover:text-accent">

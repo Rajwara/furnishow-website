@@ -9,3 +9,13 @@
 .none { background: linear-gradient(135deg, transparent 46%, rgb(12 11 10 / 0.35) 46% 54%, transparent 54%), #fff; }
 
 @media (prefers-reduced-motion: reduce) { .step, .pop { animation: none; } }
+
+/* Pieces drifting gently in the empty "your piece" panel */
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px) rotate(-1deg); } }
+
+/* New answers slide into the brief */
+.row { animation: rowIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes rowIn { from { opacity: 0; transform: translateX(8px); } }
+
+@media (prefers-reduced-motion: reduce) { .float, .row { animation: none; } }
