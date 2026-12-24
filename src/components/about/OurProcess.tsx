@@ -33,10 +33,11 @@ export default function OurProcess() {
         tl.from(step.querySelector(".op-dot"), { scale: 0, duration: 0.4, ease: "back.out(3)" }, "<0.2")
           .from(step.querySelector(".op-label"), { x: -14, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, "<")
           .fromTo(step.querySelector(".op-img"), { clipPath: "inset(0 100% 0 0 round 14px)" }, { clipPath: "inset(0 0% 0 0 round 14px)", duration: 1.1, ease: "expo.inOut" }, "<0.1")
-          .from(step.querySelector(".op-img img"), { scale: 1.35, duration: 1.6, ease: "expo.out" }, "<")
+          .fromTo(step.querySelector(".op-img img"), { scale: 1.45 }, { scale: 1.18, duration: 1.6, ease: "expo.out" }, "<")
           .from(step.querySelectorAll(".op-title, .op-text"), { y: 24, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 }, "<0.5");
         // slow drift of the photo inside its strip while scrolling
-        gsap.fromTo(step.querySelector(".op-img img"), { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: step, start: "top bottom", end: "bottom top", scrub: true } });
+        // (kept slightly zoomed so the drift never shows an edge)
+        gsap.fromTo(step.querySelector(".op-img img"), { yPercent: -7 }, { yPercent: 7, ease: "none", scrollTrigger: { trigger: step, start: "top bottom", end: "bottom top", scrub: true } });
       });
     }, el);
     return () => ctx.revert();
@@ -76,7 +77,7 @@ export default function OurProcess() {
                           <path d="M-3.5 100 L1 107 L5.5 100" stroke="rgba(255,255,255,.35)" strokeWidth="1.2" />
                         </svg>
                         <div className="op-img relative aspect-[4/1] overflow-hidden rounded-[14px] bg-white/5">
-                          <Image src={s.img} alt={s.title} fill sizes="(min-width:1024px) 26vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                          <Image src={s.img} alt={s.title} fill sizes="(min-width:1024px) 26vw, (min-width:640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: s.pos }} />
                         </div>
                       </div>
                       <h3 className="op-title mt-8 font-heading text-[length:var(--heading-4)] font-bold uppercase tracking-[-0.03em] lg:mt-12">{s.title}</h3>
