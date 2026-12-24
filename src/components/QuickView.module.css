@@ -1,4 +1,7 @@
 /* Quick view drawer (design from Home v2): photos on the left, details on the right. */
+/* full-screen layer that clips the closed drawer, so it never widens the page */
+.layer { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; }
+.layer.on { pointer-events: auto; }
 .veil { position: fixed; inset: 0; z-index: 90; background: transparent; visibility: hidden; transition: background-color .3s ease-in-out, backdrop-filter .3s, visibility .3s; }
 .veil.on { visibility: visible; background: rgb(0 0 0 / .2); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
 .dr { --ease: cubic-bezier(.215, .61, .355, 1); position: fixed; z-index: 91; inset: 0 0 0 auto; display: grid; width: min(860px, 56%); grid-template-columns: 1.06fr 1fr;

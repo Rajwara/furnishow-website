@@ -124,3 +124,6 @@ background:var(--bg);color:var(--ink);font:400 14px/1.4 var(--body);overflow-x:c
 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--gap)}
 @media(max-width:1000px){.dr{width:100%}.quick{width:min(860px,92%)}.panel{padding-left:var(--gut)}}
 @media(max-width:700px){.quick{width:100%;display:block;overflow-y:auto}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gal>div{flex:0 0 86%;scroll-snap-align:start}.inf{padding:24px 16px;overflow:visible}.x{background:#fffc;color:#111114;border-radius:50%!important}}
+/* closed drawers leave the layout entirely (so they never widen the page) and still slide in and out */
+.dr{transition:transform .45s var(--ease),visibility .45s,display .45s allow-discrete}.dr:not(.on){display:none}
+@starting-style{.dr.on{transform:translateX(100%)}}

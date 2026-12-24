@@ -280,7 +280,8 @@ export default function Navbar() {
               2
             </span>
           </button>
-          <Button href="/shop" className="hidden sm:inline-flex">Shop Now</Button>
+          {/* hidden on small tablets, where the menu links need the room */}
+          <Button href="/shop" className="hidden sm:inline-flex md:hidden lg:inline-flex">Shop Now</Button>
           <button className="md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

@@ -57,7 +57,7 @@ export default function QuickView({ product, onClose }: { product: Product | nul
   if (!mounted) return null;
   const p = product;
   return createPortal(
-    <>
+    <div className={`${s.layer} ${open ? s.on : ""}`}>
       <div className={`${s.veil} ${open ? s.on : ""}`} onClick={onClose} />
       <aside ref={dr} className={`${s.dr} ${open ? s.on : ""}`} role="dialog" aria-modal="true" aria-label="Quick view" inert={!open} data-lenis-prevent>
         {p && (
@@ -104,7 +104,7 @@ export default function QuickView({ product, onClose }: { product: Product | nul
           </>
         )}
       </aside>
-    </>,
+    </div>,
     document.body,
   );
 }

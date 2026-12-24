@@ -40,9 +40,9 @@ export default function Story() {
             responsibly sourced timber and natural fabrics — designed to bring warmth and lasting quality to the way you
             live.
           </p>
-          <dl data-stagger className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <dl data-stagger className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4">
             {stats.map((s, i) => (
-              <div key={s.l} className={i ? "sm:border-l sm:border-black/10 sm:pl-6" : ""}>
+              <div key={s.l} className={i ? `sm:border-l sm:border-black/10 sm:pl-6 ${i === 2 ? "md:border-l-0 md:pl-0 lg:border-l lg:pl-6" : ""}` : ""}>
                 <dt data-count className="font-heading text-[56px] font-bold leading-none tracking-[-2.8px] max-md:text-[34px]">{s.v}</dt>
                 <span className="mt-2 block h-px w-4 bg-ink/40" />
                 <dd className="mt-2 text-[12px] font-semibold uppercase leading-[18px] tracking-[0.96px] text-body">{s.l}</dd>

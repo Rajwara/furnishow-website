@@ -9,10 +9,10 @@ import ArrowButton from "../ArrowButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WORD = "handmade";
+const WORD = "furnishow";
 
 /**
- * About page: a huge word with a cut-out chair standing in front of it, the mission
+ * About page: a huge "furnishow" with a cut-out chair standing in front of it, the mission
  * on the left and a "full collection" card on the right.
  * Motion: the letters rise in one by one, the chair lifts into place, then the word and
  * the chair drift apart slightly as you scroll.
@@ -42,7 +42,7 @@ export default function Handmade() {
         {/* the word: one mask per letter so each can rise in */}
         <h2
           aria-label={WORD}
-          className="hm-word select-none text-center font-heading whitespace-nowrap text-[clamp(52px,18.6vw,292px)] font-bold lowercase leading-[0.86] tracking-[-0.065em] text-ink"
+          className="hm-word select-none text-center font-heading whitespace-nowrap text-[clamp(56px,20.5vw,340px)] font-bold lowercase leading-[0.86] tracking-[-0.065em] text-ink"
         >
           {WORD.split("").map((c, i) => (
             <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.06em] align-top">
