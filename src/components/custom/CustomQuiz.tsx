@@ -273,7 +273,7 @@ export default function CustomQuiz() {
   const pct = done ? 100 : Math.round(((step + 1) / STEPS.length) * 100);
 
   return (
-    <section className="bg-ivory pb-24 pt-12 sm:pb-32 sm:pt-16">
+    <section className="bg-ivory sec-b pt-12 sm:pt-16">
       <div className="container-x">
         {/* Intro */}
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end">

@@ -42,7 +42,7 @@ export default function Collections() {
   const [shown, setShown] = useState(STEP);
   const left = rows.length - shown;
   return (
-    <section id="collections" className="bg-ivory py-24">
+    <section id="collections" className="bg-ivory sec-y">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>

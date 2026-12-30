@@ -121,7 +121,7 @@ export default function ContactTwo() {
   };
 
   return (
-    <section className="c2 relative overflow-hidden bg-cream pb-24">
+    <section className="c2 relative overflow-hidden bg-cream sec-b">
       <div className="container-x relative">
         {/* ---- top: photo, chair and heading ---- */}
         <div className="relative h-[clamp(420px,46vw,640px)]">

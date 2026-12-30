@@ -16,7 +16,7 @@ export default function CheckoutPage() {
       <AnnouncementBar />
       <Navbar />
       <main className="bg-ivory">
-        <div className="container-x pb-24 pt-12 sm:pt-16">
+        <div className="container-x sec-b pt-12 sm:pt-16">
           <Checkout />
         </div>
       </main>

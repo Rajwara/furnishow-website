@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <AnnouncementBar />
       <Navbar />
       <main className="bg-ivory">
-        <div className="container-x pb-20 pt-8">
+        <div className="container-x sec-b pt-8">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-body">
             <Link href="/" className="hover:text-ink">Home</Link>
             <ChevronRight className="h-3.5 w-3.5 text-faint" />
@@ -124,7 +124,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
 
-        <section className="border-t border-line py-20">
+        <section className="border-t border-line sec-y">
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>

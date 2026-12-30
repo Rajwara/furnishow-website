@@ -42,7 +42,7 @@ export default function Process() {
   );
 
   return (
-    <section id="process" ref={root} className="overflow-x-clip bg-ivory pb-40 pt-[60px]">
+    <section id="process" ref={root} className="overflow-x-clip bg-ivory sec-b pt-0">
       <div className="container-x">
         <div className="mx-auto mb-20 max-w-[720px] text-center">
           <SubHeading className="rv-fade">How it&rsquo;s made</SubHeading>

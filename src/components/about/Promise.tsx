@@ -45,7 +45,7 @@ export default function Promise() {
   );
 
   return (
-    <section id="promise" ref={root} className="bg-ivory pb-[130px] pt-[110px]">
+    <section id="promise" ref={root} className="bg-ivory sec-y">
       <div className="container-x">
         <div className="mx-auto mb-20 max-w-[720px] text-center">
           <SubHeading className="rv-fade">Our promise</SubHeading>

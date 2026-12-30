@@ -38,7 +38,7 @@ export default function EveryAngle() {
   const closeQuick = useCallback(() => setQuick(null), []);
 
   return (
-    <section id="every-angle" className={`bg-cream py-24 ${ps.sec}`}>
+    <section id="every-angle" className={`bg-cream sec-y ${ps.sec}`}>
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>

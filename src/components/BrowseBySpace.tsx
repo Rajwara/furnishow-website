@@ -86,7 +86,7 @@ export default function BrowseBySpace() {
   }, []);
 
   return (
-    <section id="spaces" ref={root} className="bg-ivory py-[70px] md:py-[90px] lg:py-[110px]">
+    <section id="spaces" ref={root} className="bg-ivory sec-y">
       <div className="container-x">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>

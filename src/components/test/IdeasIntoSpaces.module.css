@@ -1,5 +1,5 @@
 /* "Ideas into spaces" — ported from ideas-into-spaces.html */
-.ideas { position: relative; overflow: clip; padding: 100px 0; font: 400 16px/24px var(--font-geist), sans-serif; color: #121212; }
+.ideas { position: relative; overflow: clip; padding: clamp(56px, 4vw + 40px, 96px) 0; font: 400 16px/24px var(--font-geist), sans-serif; color: #121212; }
 .ideas *, .ideas *::before { box-sizing: border-box; }
 .ideas img { display: block; max-width: 100%; }
 .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -46,7 +46,7 @@
   .track, .track[aria-hidden] { display: grid; flex: none; width: max(100%, 800px); animation: loop 18s linear infinite; }
 }
 @media (max-width: 767px) {
-  .ideas { padding: 70px 0; }
+
   .line { margin-bottom: 40px; }
   .cardPlan { padding: 10px; }
   .ideas .photo { height: auto; }

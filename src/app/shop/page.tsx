@@ -34,7 +34,7 @@ export default function ShopPage() {
           </div>
         </section>
 
-        <section className="bg-ivory pb-24">
+        <section className="bg-ivory sec-b">
           <div className="container-x">
             <Suspense fallback={<ShopGrid />}>
               <ShopGridFromUrl />

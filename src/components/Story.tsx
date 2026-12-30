@@ -12,7 +12,7 @@ const stats = [
 
 export default function Story() {
   return (
-    <section id="story" className="bg-gradient-to-b from-sand-light to-sand-dark py-24">
+    <section id="story" className="bg-gradient-to-b from-sand-light to-sand-dark sec-y">
       <div className="container-x grid items-center gap-12 md:grid-cols-[340px_1fr] md:items-stretch lg:gap-16">
         {/* Image column stretches to the text column's height; the photo fills what the button leaves. */}
         <div className="flex flex-col">
@@ -28,7 +28,7 @@ export default function Story() {
         <div>
           <div className="flex flex-wrap items-center gap-6 text-[12px] text-ink">
             <SubHeading>Our story</SubHeading>
-            <span className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-body">Est. 2010 · London</span>
+            <span className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-body">Est. 2010 · Lahore</span>
           </div>
           <h2 data-split className="mt-4 font-heading text-[length:var(--heading-2)] font-bold uppercase leading-[1.1] tracking-[-0.05em] max-md:text-[30px]">
             {/* in uppercase the comma and full stop sit too far from the word: pull them in */}

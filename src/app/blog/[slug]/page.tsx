@@ -49,7 +49,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <Navbar />
       <main className="bg-ivory">
         <article>
-          <header className="bg-gradient-to-b from-sand-light to-sand-dark pb-20 pt-20 text-center">
+          <header className="bg-gradient-to-b from-sand-light to-sand-dark sec-y text-center">
             <div className="container-x">
               <SubHeading data-reveal className="justify-center">
                 {post.category}
@@ -65,13 +65,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
           </header>
 
-          <div className="container-x pt-16">
+          <div className="container-x pt-10 sm:pt-14">
             <div data-img-reveal className="relative aspect-[16/9] overflow-hidden rounded-2xl lg:aspect-[16/7]">
               <Photo src={post.image} alt={post.title} priority sizes="(min-width:1470px) 1422px, 100vw" />
             </div>
           </div>
 
-          <div className="container-x grid gap-12 py-16 lg:grid-cols-[minmax(0,930px)_1fr] lg:gap-16">
+          <div className="container-x grid gap-12 pt-10 sm:pt-14 sec-b lg:grid-cols-[minmax(0,930px)_1fr] lg:gap-16">
             <div data-stagger className="min-w-0">
               {post.body.map((b, i) => (
                 <div key={i}>
@@ -103,7 +103,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
         </article>
 
-        <section className="border-t border-line py-24">
+        <section className="border-t border-line sec-y">
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>

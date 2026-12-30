@@ -124,7 +124,7 @@ export default function Products() {
   const closeQuick = useCallback(() => setQuick(null), []);
   const list = products.filter((p) => TABS[tab].includes(p.category));
   return (
-    <section id="products" className={`bg-sand py-24 ${s.sec}`}>
+    <section id="products" className={`bg-sand sec-y ${s.sec}`}>
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>

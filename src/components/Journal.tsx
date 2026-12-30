@@ -10,7 +10,7 @@ const posts = latestPosts.slice(0, 3);
 
 export default function Journal() {
   return (
-    <section id="journal" className="bg-ivory pb-24">
+    <section id="journal" className="bg-ivory sec-b">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>

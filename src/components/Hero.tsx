@@ -7,7 +7,7 @@ import { images } from "@/lib/images";
 
 export default function Hero() {
   return (
-    <section className="hero-grain relative overflow-hidden bg-cream pb-24 pt-14">
+    <section className="hero-grain relative overflow-hidden bg-cream sec-b pt-14">
       <div className="container-x relative">
         {/* sub-heading in the test page style: spinning asterisk + uppercase label */}
         <SubHeading data-reveal>Furnishow · Handcrafted Furniture</SubHeading>

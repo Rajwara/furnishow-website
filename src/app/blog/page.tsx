@@ -25,7 +25,7 @@ export default function BlogPage() {
       <AnnouncementBar />
       <Navbar />
       <main>
-        <section className="relative overflow-hidden bg-gradient-to-b from-sand-light to-sand-dark py-24 text-center">
+        <section className="relative overflow-hidden bg-gradient-to-b from-sand-light to-sand-dark sec-y text-center">
           <DustField color="#b8834f" count={400} opacity={0.5} className="mix-blend-multiply" />
           <div className="container-x relative">
             <SubHeading data-reveal className="justify-center">
@@ -40,7 +40,7 @@ export default function BlogPage() {
           </div>
         </section>
 
-        <section className="bg-ivory py-20">
+        <section className="bg-ivory sec-y">
           <div className="container-x">
             <Link
               href={`/blog/${f.slug}`}

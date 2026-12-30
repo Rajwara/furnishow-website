@@ -8,7 +8,7 @@ import DustField from "./motion/DustField";
 
 export default function Cta() {
   return (
-    <section className="bg-ivory pb-24">
+    <section className="bg-ivory sec-b">
       <div className="container-x">
         <div data-img-reveal className="relative overflow-hidden rounded-3xl bg-ink text-white">
           <DustField count={500} />
